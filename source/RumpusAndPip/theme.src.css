@@ -1,0 +1,699 @@
+/* ==========================================================================
+   Rumpus and Pip: a chase, drawn by a cartoonist who has had something
+   The cat (Rumpus) and the mouse (Pip) are original characters.
+
+   1 Fonts       4 Frame: tabs, sidebars, files    7 Marks: lists, quotes, code
+   2 Dials       5 Page: new tab, blank page       8 The chase
+   3 Palette     6 Headings                        9 Artwork (generated)
+
+   One rule runs through it: things trail echoes, and each gap is wider than
+   the last, so even what stands still looks as if it is speeding up.
+   Everything is embedded. Nothing loads from the network.
+   ========================================================================== */
+
+/* @settings
+name: Rumpus and Pip
+id: rumpus-and-pip
+settings:
+  - { id: rp-no-chase, title: Call off the chase, description: Nothing runs across the screen, type: class-toggle }
+  - { id: rp-sober, title: Sober up, description: No pattern in the sidebars and no drips, type: class-toggle }
+  - { id: rp-lap, title: Time between chases, description: Seconds for one full round of both chases, type: variable-number-slider, default: 60, min: 24, max: 300, step: 6, format: s }
+  - { id: rp-size, title: Size of the runners, type: variable-number-slider, default: 1, min: 0.5, max: 2, step: 0.1 }
+*/
+
+/* --- 1 Fonts ------------------------------------------------------------- */
+
+/*! Shrikhand: Copyright (c) 2015 Jonny Pinhorn. Bitter: Copyright 2011 The Bitter Project Authors. Grandstander: Copyright 2020 The Grandstander Project Authors. All SIL Open Font License 1.1 (scripts.sil.org/OFL) */
+{{FONTS}}
+
+/* --- 2 Dials ------------------------------------------------------------- */
+
+body {
+  --rp-lap: 60s;           /* one round of both chases; shorter = rowdier */
+  --rp-size: 1;
+
+  --rp-poster: "RP Shrikhand", "Cooper Black", "Marker Felt", fantasy;
+  --rp-toon: "RP Grandstander", "Chalkboard SE", "Comic Sans MS", sans-serif;
+  --rp-read: "RP Bitter", "Rockwell", Georgia, serif;
+  --rp-blob: 14px 20px 12px 22px / 20px 12px 22px 14px;
+  --rp-spring: cubic-bezier(0.3, 1.9, 0.5, 0.9);   /* overshoots, then settles */
+
+  --font-text-theme: var(--rp-read);
+  --font-interface-theme: var(--rp-toon);
+  --font-monospace-theme: ui-monospace, "SF Mono", Menlo, Consolas, monospace;
+  --line-height-normal: 1.62;
+  --bold-weight: 700;
+
+  --h1-font: var(--rp-poster); --h2-font: var(--rp-poster); --h3-font: var(--rp-poster);
+  --h4-font: var(--rp-toon); --h5-font: var(--rp-toon); --h6-font: var(--rp-toon);
+  --h1-weight: 400; --h2-weight: 400; --h3-weight: 400;
+  --h4-weight: 700; --h5-weight: 700; --h6-weight: 700;
+  --h1-size: 2.7em;  --h1-line-height: 1.12;
+  --h2-size: 2.05em; --h2-line-height: 1.15;
+  --h3-size: 1.55em; --h3-line-height: 1.2;
+  --h4-size: 1.3em;  --h4-line-height: 1.3;
+  --h5-size: 1.14em; --h5-line-height: 1.35;
+  --h6-size: 1em;    --h6-line-height: 1.4;
+  --h3-color: var(--text-accent);
+  --h5-color: var(--color-cyan);
+  --h6-color: var(--text-muted);
+  --inline-title-font: var(--rp-poster);
+  --inline-title-weight: 400;
+  --inline-title-size: 3.2em;
+  --inline-title-line-height: 1.08;
+
+  --radius-s: 6px; --radius-m: 10px; --radius-l: 14px; --radius-xl: 18px;
+  --button-radius: var(--rp-blob);
+  --input-radius: 10px;
+  --tag-radius: 12px 7px 13px 6px;
+  --checkbox-radius: 6px 8px 5px 9px;
+  --checkbox-size: 18px;
+  --checkbox-border-color: var(--text-normal);
+  --checkbox-border-color-hover: var(--text-accent);
+  --checkbox-color: transparent;
+  --checkbox-color-hover: transparent;
+  --checkbox-marker-color: var(--rp-hot);
+  --checklist-done-color: var(--text-muted);
+
+  --link-color: var(--text-accent);
+  --link-color-hover: var(--text-accent-hover);
+  --link-decoration-thickness: 2px;
+  --link-unresolved-color: var(--text-muted);
+  --link-unresolved-opacity: 1;
+  --link-unresolved-decoration-style: dashed;
+  --link-unresolved-decoration-color: var(--text-muted);
+  --caret-color: var(--rp-hot);
+  --list-marker-color: var(--text-accent);
+  --background-modifier-border-focus: var(--text-accent);
+
+  --tag-color: var(--text-normal);
+  --tag-color-hover: var(--text-normal);
+  --tag-background: var(--rp-tag);
+  --tag-background-hover: var(--rp-tag-hover);
+  --tag-border-width: 0px;
+
+  --blockquote-border-thickness: 0;
+  --blockquote-color: var(--text-normal);
+  --callout-border-width: 0;
+  --callout-radius: 16px 10px 18px 12px;
+  --callout-blend-mode: normal;
+  --callout-title-weight: 700;
+
+  --code-normal: var(--text-normal);
+  --code-comment: var(--text-muted);
+  --code-keyword: var(--color-pink);
+  --code-tag: var(--color-red);
+  --code-function: var(--color-cyan);
+  --code-property: var(--color-blue);
+  --code-string: var(--color-green);
+  --code-value: var(--color-purple);
+  --code-important: var(--color-orange);
+  --code-operator: var(--text-normal);
+  --code-punctuation: var(--text-muted);
+
+  --table-header-font: var(--rp-toon);
+  --table-header-weight: 700;
+  --table-border-color: var(--text-normal);
+  --table-header-border-color: var(--text-normal);
+
+  --tab-curve: 0px;
+  --tab-radius-active: 0;
+  --tab-outline-width: 0px;
+  --tab-divider-color: transparent;
+  --nav-item-radius: 10px;
+  --nav-item-weight-active: 700;
+  --nav-indentation-guide-width: 2px;
+  --icon-opacity: 1;
+  --vault-profile-font-weight: 700;
+
+  --graph-node: var(--text-normal);
+  --graph-node-focused: var(--rp-hot);
+  --graph-node-tag: var(--color-orange);
+  --graph-node-attachment: var(--color-cyan);
+  --graph-node-unresolved: var(--text-faint);
+  --graph-line: var(--text-faint);
+}
+
+/* --- 3 Palette: a concert poster that has been through the wash -------------
+   --rp-tide is the band across the top, --rp-wall the sidebars.               */
+
+.theme-light {
+  --accent-h: 17; --accent-s: 94%; --accent-l: 34%;
+  --rp-tide: #0B6A68; --rp-tide-ink: #FFF4DC; --rp-wall: #EFB737; --rp-ink: #2A1216;
+  --rp-hot: #C81C62; --rp-tag: #F6D287; --rp-tag-hover: #F0B323;
+  --rp-echo-1: #F0408A; --rp-echo-2: #F0B323; --rp-echo-3: #8FCBC2;
+
+  --color-base-00: #FCF3DF; --color-base-05: #F8ECD1; --color-base-10: #F4E5C4;
+  --color-base-20: #F2E0B9; --color-base-25: #EAD5A8; --color-base-30: #DDC493;
+  --color-base-35: #C6AA79; --color-base-40: #A1855B; --color-base-50: #7A5F42;
+  --color-base-60: #6B5038; --color-base-70: #593E2E; --color-base-100: #2A1216;
+  --mono-100: #2A1216; --mono-rgb-100: 42, 18, 22;
+
+  --background-primary: #FCF3DF;
+  --background-primary-alt: #F6E8C8;
+  --background-secondary: #EFB737;
+  --background-secondary-alt: #E9AA28;
+  --background-modifier-border: #DDC493;
+  --background-modifier-hover: rgba(42, 18, 22, 0.09);
+  --text-normal: #2A1216;
+  --text-muted: #593E2E;
+  --text-faint: #6F543B;
+  --text-accent: #A83205;
+  --text-accent-hover: #A81450;
+  --text-error: #AD1B1B;
+  --text-on-accent: #FFFAF0;
+  --interactive-accent: #A83205;
+  --interactive-accent-hover: #8A2703;
+  --interactive-normal: #FFFAF0;
+  --interactive-hover: #F6D287;
+  --divider-color: #2A1216;
+  --text-selection: rgba(240, 64, 138, 0.28);
+  --text-highlight-bg: #FFD04A;
+
+  --color-red: #AD1B1B;    --color-red-rgb: 173, 27, 27;
+  --color-orange: #A83F05; --color-orange-rgb: 168, 63, 5;
+  --color-yellow: #7D5B00; --color-yellow-rgb: 125, 91, 0;
+  --color-green: #54640F;  --color-green-rgb: 84, 100, 15;
+  --color-cyan: #0B6A68;   --color-cyan-rgb: 11, 106, 104;
+  --color-blue: #1C5688;   --color-blue-rgb: 28, 86, 136;
+  --color-purple: #7A2C7C; --color-purple-rgb: 122, 44, 124;
+  --color-pink: #B3185A;   --color-pink-rgb: 179, 24, 90;
+{{LIGHT}}
+}
+
+.theme-dark {
+  --accent-h: 24; --accent-s: 100%; --accent-l: 66%;
+  --rp-tide: #B23C10; --rp-tide-ink: #FFF4DC; --rp-wall: #0C3A3D; --rp-ink: #170C10;
+  --rp-hot: #FF5FA0; --rp-tag: #5A2438; --rp-tag-hover: #7D2B4B;
+  --rp-echo-1: #D42C74; --rp-echo-2: #C2480F; --rp-echo-3: #0E6F6C;
+
+  --color-base-00: #211117; --color-base-05: #27151B; --color-base-10: #2D1920;
+  --color-base-20: #331D25; --color-base-25: #3D242C; --color-base-30: #4E3038;
+  --color-base-35: #65434A; --color-base-40: #866167; --color-base-50: #B29A86;
+  --color-base-60: #C2AB92; --color-base-70: #D3BD9F; --color-base-100: #FBE9C6;
+  --mono-100: #FBE9C6; --mono-rgb-100: 251, 233, 198;
+
+  --background-primary: #211117;
+  --background-primary-alt: #2F1A22;
+  --background-secondary: #0C3A3D;
+  --background-secondary-alt: #0F4649;
+  --background-modifier-border: #4E3038;
+  --background-modifier-hover: rgba(251, 233, 198, 0.1);
+  --text-normal: #FBE9C6;
+  --text-muted: #D3BD9F;
+  --text-faint: #B7A08B;
+  --text-accent: #FF9B52;
+  --text-accent-hover: #FF85B5;
+  --text-error: #FF8371;
+  --text-on-accent: #211117;
+  --interactive-accent: #FF9B52;
+  --interactive-accent-hover: #FFB47C;
+  --interactive-normal: #3A2029;
+  --interactive-hover: #5A2438;
+  --divider-color: #170C10;
+  --text-selection: rgba(255, 95, 160, 0.34);
+  --text-highlight-bg: #F5BC2F;
+
+  --color-red: #FF8371;    --color-red-rgb: 255, 131, 113;
+  --color-orange: #FF9B52; --color-orange-rgb: 255, 155, 82;
+  --color-yellow: #F5BC2F; --color-yellow-rgb: 245, 188, 47;
+  --color-green: #BACB58;  --color-green-rgb: 186, 203, 88;
+  --color-cyan: #5CCFC3;   --color-cyan-rgb: 92, 207, 195;
+  --color-blue: #8DBDEB;   --color-blue-rgb: 141, 189, 235;
+  --color-purple: #DB9DDD; --color-purple-rgb: 219, 157, 221;
+  --color-pink: #FF85B5;   --color-pink-rgb: 255, 133, 181;
+{{DARK}}
+}
+
+/* --- 4 Frame ----------------------------------------------------------------- */
+
+/* A tide of paint across the top. It has started to run. */
+body {
+  --tab-container-background: var(--rp-tide);
+  --titlebar-background: var(--rp-tide);
+  --titlebar-background-focused: var(--rp-tide);
+  --titlebar-text-color: var(--rp-tide-ink);
+  --titlebar-text-color-focused: var(--rp-tide-ink);
+  --tab-background-active: transparent;
+  --tab-text-color: var(--rp-tide-ink);
+  --tab-text-color-active: var(--rp-tide-ink);
+  --tab-text-color-focused: var(--rp-tide-ink);
+  --tab-text-color-focused-active: var(--rp-tide-ink);
+  --tab-text-color-focused-active-current: var(--rp-tide-ink);
+  --ribbon-background: var(--rp-wall);
+  --ribbon-background-collapsed: var(--rp-wall);
+}
+.workspace-tab-header-container,
+.workspace-ribbon::before {
+  background-color: var(--rp-tide) !important;
+  border-color: transparent !important;
+}
+.workspace-tab-header-container {
+  position: relative;
+  --icon-color: var(--rp-tide-ink);
+  --icon-color-hover: var(--rp-tide-ink);
+  --icon-color-active: var(--rp-tide-ink);
+  --icon-color-focused: var(--rp-tide-ink);
+  --text-muted: var(--rp-tide-ink);
+  --background-modifier-hover: rgba(255, 244, 220, 0.18);
+}
+body:not(.rp-sober) .workspace-split:is(.mod-left-split, .mod-right-split, .mod-root) .workspace-tab-header-container::after {
+  content: "";
+  position: absolute;
+  z-index: 3;
+  top: calc(100% - 1px);
+  left: 0;
+  right: 0;
+  height: 30px;
+  pointer-events: none;
+  background: var(--rp-drips) left top / 420px 30px repeat-x;
+}
+/* Over the page it only just runs, so it never reaches a word. */
+body:not(.rp-sober) .workspace-split.mod-root .workspace-tab-header-container::after { height: 13px; background-size: 420px 13px; }
+
+/* Tabs lean into it. The open one is already moving. */
+.workspace-tab-header { position: relative; }
+.workspace-tab-header::before,
+.workspace-tab-header .workspace-tab-header-inner::after { display: none !important; }
+.workspace .workspace-tab-header.is-active { background: transparent; box-shadow: none; }
+.mod-root .workspace-tab-header.is-active .workspace-tab-header-inner {
+  background: var(--background-primary);
+  border-radius: 12px 16px 10px 14px / 14px 10px 16px 12px;
+  box-shadow: -4px 0 0 var(--rp-echo-1), -10px 0 0 var(--rp-echo-2);
+  transform: skewX(-9deg);
+}
+.mod-root .workspace-tab-header.is-active .workspace-tab-header-inner > * { transform: skewX(9deg); }
+.mod-root .workspace-tab-header.is-active {
+  --icon-color: var(--text-normal);
+  --icon-color-hover: var(--text-normal);
+  --tab-text-color-active: var(--text-normal);
+  --tab-text-color-focused-active: var(--text-normal);
+  --tab-text-color-focused-active-current: var(--text-normal);
+  --background-modifier-hover: var(--rp-tag);
+}
+.mod-root .workspace-tab-header.is-active .workspace-tab-header-inner-title { font-weight: 700; }
+.workspace .mod-sidedock .workspace-tab-header.is-active .workspace-tab-header-inner {
+  background: var(--text-highlight-bg);
+  border-radius: 9px 12px 8px 13px;
+}
+.workspace .mod-sidedock .workspace-tab-header.is-active { --icon-color: #2A1216; --icon-color-hover: #2A1216; --icon-color-active: #2A1216; --icon-color-focused: #2A1216; }
+
+/* The walls breathe. */
+body:not(.rp-sober) :is(.workspace-split.mod-left-split, .workspace-split.mod-right-split) .workspace-tabs .workspace-leaf,
+body:not(.rp-sober) .workspace-ribbon {
+  background: var(--rp-waves) left top / 360px 360px;
+}
+:is(.mod-left-split, .mod-right-split) .workspace-leaf-content,
+:is(.mod-left-split, .mod-right-split) .workspace-leaf-content > .view-content,
+:is(.mod-left-split, .mod-right-split) .nav-header { background: transparent; }
+:is(.mod-left-split, .mod-right-split, .workspace-ribbon) {
+  --nav-item-color: var(--text-normal);
+  --nav-item-color-hover: var(--text-normal);
+  --nav-item-color-active: #2A1216;
+  --nav-item-background-active: transparent;
+  --nav-item-background-hover: transparent;
+  --nav-collapse-icon-color: var(--text-normal);
+  --nav-collapse-icon-color-collapsed: var(--text-normal);
+  --icon-color: var(--text-normal);
+  --icon-color-hover: var(--text-normal);
+  --icon-color-active: var(--text-normal);
+}
+.theme-light :is(.mod-left-split, .mod-right-split, .workspace-ribbon) {
+  --text-muted: #46251F; --text-faint: #4F2D22; --text-accent: #7A1A33; --text-accent-hover: #5A0F24;
+  --nav-indentation-guide-color: rgba(42, 18, 22, 0.35);
+}
+.workspace-sidedock-vault-profile .workspace-drawer-vault-name { color: var(--rp-tide-ink); }
+.theme-dark :is(.mod-left-split, .mod-right-split, .workspace-ribbon) { --text-faint: #C6B19A; --nav-indentation-guide-color: rgba(251, 233, 198, 0.3); }
+body:not(.rp-sober) .workspace-split:is(.mod-left-split, .mod-right-split) .workspace-leaf-content { padding-top: 26px; }
+.workspace-ribbon.mod-left { border-color: transparent; }
+body:not(.is-mobile) .workspace-split.mod-left-split .workspace-sidedock-vault-profile.workspace-sidedock-vault-profile { background: var(--rp-tide); color: var(--rp-tide-ink); border-top: 0; --text-muted: var(--rp-tide-ink); --text-faint: var(--rp-tide-ink); --text-normal: var(--rp-tide-ink); --icon-color: var(--rp-tide-ink); --icon-color-hover: var(--rp-tide-ink); --background-modifier-hover: rgba(255, 244, 220, 0.18); }
+
+/* The seam: four lanes of ribbon wobbling faster, slower, faster. */
+.workspace-split:is(.mod-left-split, .mod-right-split) { position: relative; }
+.workspace-split:is(.mod-left-split, .mod-right-split)::after {
+  content: "";
+  position: absolute;
+  z-index: 4;
+  top: var(--header-height);
+  bottom: 0;
+  width: 18px;
+  pointer-events: none;
+  background: var(--rp-edge) center top / 18px 252px repeat-y;
+}
+.workspace-split.mod-left-split::after { inset-inline-end: -9px; }
+.workspace-split.mod-right-split::after { inset-inline-start: -9px; }
+.workspace-split.is-sidedock-collapsed::after { display: none; }
+.workspace-split:is(.mod-left-split, .mod-right-split) > .workspace-leaf-resize-handle { border-color: transparent; }
+
+/* Folders are the posters, files are the crowd. Files dodge the pointer. */
+.nav-folder-title-content,
+.workspace-drawer-vault-name,
+.empty-state-title,
+.modal-title,
+.vertical-tab-header-group-title,
+.setting-item-heading .setting-item-name,
+.metadata-properties-title { font-family: var(--rp-poster); font-weight: 400; }
+.nav-folder-title-content { font-size: 1.16em; line-height: 1.25; }
+.workspace-drawer-vault-name { font-size: 1.15em; }
+.modal-title { font-size: 1.9em; line-height: 1.15; }
+.setting-item-heading .setting-item-name, .metadata-properties-title { font-size: 1.25em; }
+.vertical-tab-header-group-title { font-size: 1.1em; color: var(--text-accent); }
+
+.nav-file-title { position: relative; isolation: isolate; }
+.nav-file-title::before {
+  content: "";
+  position: absolute;
+  z-index: -1;
+  inset: -2px -4px -2px 0;
+  pointer-events: none;
+  background-color: #FFF4DC;
+  -webkit-mask: var(--rp-swipe) left center / 100% 100% no-repeat;
+  mask: var(--rp-swipe) left center / 100% 100% no-repeat;
+  clip-path: inset(0 100% 0 0);
+}
+.nav-file-title.is-active::before { clip-path: inset(0); }
+.nav-file-title.is-active { --nav-tag-color: #2A1216; --nav-tag-color-active: #2A1216; }
+.nav-file-title:not(.is-active):hover .nav-file-title-content { transform: translateX(8px) skewX(-8deg); }
+.nav-folder-title:hover .nav-folder-title-content { transform: translateX(4px) skewX(-5deg); }
+
+/* Bottom of the file list: the safest place to stand is on him. */
+.workspace-leaf-content[data-type="file-explorer"] .nav-files-container::after {
+  content: "";
+  display: block;
+  width: 150px;
+  max-width: 70%;
+  aspect-ratio: 240 / 262;
+  margin: 44px auto 10px;
+  pointer-events: none;
+  background: var(--rp-duo) center bottom / contain no-repeat;
+}
+
+.status-bar { border-width: 0; background: var(--rp-tide); color: var(--rp-tide-ink); --status-bar-text-color: var(--rp-tide-ink); --icon-color: var(--rp-tide-ink); --background-modifier-hover: rgba(255, 244, 220, 0.18); border-radius: 14px 0 0 0; }
+
+/* Things that pop up arrive with their echoes. */
+.modal, .prompt, .menu, .popover.hover-popover, .suggestion-container {
+  --background-secondary: var(--background-primary-alt);
+  border: 3px solid var(--rp-ink);
+  border-radius: 18px 12px 20px 14px;
+  box-shadow: -5px 4px 0 var(--rp-echo-1), -12px 9px 0 var(--rp-echo-2), -23px 17px 0 var(--rp-echo-3);
+}
+.menu, .suggestion-container { border-width: 2.5px; border-radius: 12px 9px 13px 10px; box-shadow: -3px 3px 0 var(--rp-echo-1), -8px 7px 0 var(--rp-echo-2); }
+.modal.mod-settings { box-shadow: none; }
+.suggestion-item.is-selected,
+.menu-item.selected:not(.is-warning) {
+  background-color: var(--text-highlight-bg);
+  color: #2A1216;
+  --text-normal: #2A1216; --text-muted: #46251F; --text-faint: #46251F; --text-accent: #7A1A33; --icon-color: #2A1216;
+}
+
+button:not(.clickable-icon):not(.mod-warning) { border: 2px solid var(--text-normal); box-shadow: none; font-weight: 700; }
+button:not(.clickable-icon):not(.mod-warning):hover { box-shadow: -3px 0 0 var(--rp-echo-1), -8px 0 0 var(--rp-echo-2); }
+.theme-dark .checkbox-container.is-enabled::after { background-color: #211117; }
+
+:is(button, a, .clickable-icon, .tree-item-self, .workspace-tab-header, .nav-action-button):focus-visible {
+  outline: 3px solid var(--rp-hot);
+  outline-offset: 2px;
+}
+.workspace-tab-header-container :focus-visible { outline-color: var(--rp-tide-ink); }
+
+/* --- 5 Page: calm on purpose --------------------------------------------------- */
+
+/* New tab. The choices sit above it; the art gives up height before it touches them. */
+.mod-root .empty-state {
+  justify-content: flex-start;
+  background: var(--rp-poster-art) center bottom 24px / auto clamp(0px, calc(100% - 320px), 560px) no-repeat;
+}
+.mod-root .empty-state-container { margin-top: 36px; }
+.empty-state-title { font-size: 2.2em; line-height: 1.1; }
+.empty-state-title:empty { display: none; }
+
+/* The blank page. They go once you start. */
+.markdown-source-view.mod-cm6 .cm-scroller { position: relative; }
+.mod-root .markdown-source-view.mod-cm6 .cm-scroller:has(.cm-content > .cm-line:only-child > br:only-child) {
+  background:
+    var(--rp-mouse-still) calc(50% + 190px) calc(100% - 46px) / 120px auto no-repeat,
+    var(--rp-cat-still) calc(50% - 60px) calc(100% - 36px) / 340px auto no-repeat;
+}
+
+/* --- 6 Headings: the letters left a second ago ------------------------------------ */
+
+.inline-title,
+.markdown-rendered h1,
+.markdown-source-view.mod-cm6 .cm-line.HyperMD-header-1 {
+  text-wrap: balance;
+  text-shadow: -0.045em 0.02em 0 var(--rp-echo-1), -0.115em 0.05em 0 var(--rp-echo-2), -0.23em 0.1em 0 var(--rp-echo-3);
+}
+.inline-title { padding-bottom: 0.36em; background: var(--rp-stripe) left bottom / 100% 0.3em no-repeat; }
+.markdown-rendered h2,
+.markdown-source-view.mod-cm6 .cm-line.HyperMD-header-2 {
+  text-wrap: balance;
+  text-shadow: -0.05em 0.025em 0 var(--rp-echo-1), -0.13em 0.06em 0 var(--rp-echo-2);
+}
+/* Text you select has to be readable, so the echoes step aside. */
+:is(.inline-title, h1, h2, .cm-line)::selection, :is(h1, h2, .cm-line) *::selection { text-shadow: none; }
+:is(.HyperMD-header-1, .HyperMD-header-2) .cm-formatting-header { text-shadow: none; }
+
+/* --- 7 Marks ------------------------------------------------------------------------ */
+
+/* A rule is a chase seen from the side. */
+.markdown-rendered hr,
+.markdown-source-view.mod-cm6 hr {
+  height: 54px;
+  border: none;
+  background:
+    var(--rp-mouse-still) right 2px bottom 5px / 50px auto no-repeat,
+    var(--rp-cat-still) right 74px bottom 1px / 104px auto no-repeat,
+    var(--rp-trail) left bottom 16px / calc(100% - 188px) 12px no-repeat;
+}
+
+:is(.markdown-rendered, .markdown-source-view.mod-cm6) :is(a.internal-link, a.external-link, .cm-hmd-internal-link .cm-underline, .cm-link .cm-underline) {
+  text-decoration-line: underline;
+  text-decoration-thickness: 2px;
+  text-underline-offset: 3px;
+}
+:is(.markdown-rendered, .markdown-source-view.mod-cm6) :is(a.internal-link, a.external-link, .cm-hmd-internal-link .cm-underline, .cm-link .cm-underline):hover {
+  text-decoration-style: wavy;
+  text-decoration-color: var(--rp-hot);
+}
+
+.markdown-rendered mark,
+.markdown-source-view.mod-cm6 .cm-highlight {
+  color: #2A1216;
+  background-color: var(--text-highlight-bg);
+  border-radius: 7px 4px 8px 3px;
+  padding: 0.08em 0.28em;
+  -webkit-box-decoration-break: clone;
+  box-decoration-break: clone;
+}
+:is(.markdown-rendered mark, .cm-highlight) a { color: #7A1A33; }
+
+/* Bullets are paw prints. */
+.markdown-rendered ul > li > .list-bullet::after,
+.markdown-source-view.mod-cm6 .cm-formatting-list-ul .list-bullet::after {
+  width: 14px;
+  height: 14px;
+  border-radius: 0;
+  transform: rotate(14deg);
+  background-color: var(--list-marker-color);
+  -webkit-mask: var(--rp-paw) center / contain no-repeat;
+  mask: var(--rp-paw) center / contain no-repeat;
+}
+
+.markdown-source-view.mod-cm6 .cm-formatting-list-ul .list-bullet::after { width: 12px; height: 12px; margin-inline-start: -5px; }
+
+/* Done means clawed. */
+input[type="checkbox"] { border-width: 2px; position: relative; overflow: visible; }
+input[type="checkbox"]:checked::after {
+  inset: -6px -7px -5px -5px;
+  width: auto;
+  height: auto;
+  background-color: var(--checkbox-marker-color);
+  -webkit-mask: var(--rp-claws) center / 100% 100% no-repeat;
+  mask: var(--rp-claws) center / 100% 100% no-repeat;
+}
+input[type="checkbox"]:checked::before {
+  content: "";
+  position: absolute;
+  inset: -16px;
+  pointer-events: none;
+  opacity: 0;
+  background-color: var(--rp-echo-2);
+  -webkit-mask: var(--rp-star) center / contain no-repeat;
+  mask: var(--rp-star) center / contain no-repeat;
+}
+
+.markdown-rendered blockquote {
+  padding-inline-start: 30px;
+  background: var(--rp-bar) left top / 18px 180px repeat-y;
+}
+.markdown-source-view.mod-cm6 .cm-line.HyperMD-quote::before { border-inline-start: 6px solid var(--rp-echo-1); }
+
+.callout {
+  margin-inline-start: 18px;
+  background-color: color-mix(in srgb, var(--callout-color) 13%, var(--background-primary));
+  border: 2.5px solid var(--text-normal);
+  box-shadow: -4px 0 0 var(--callout-color), -10px 0 0 color-mix(in srgb, var(--callout-color) 55%, var(--background-primary)), -18px 0 0 color-mix(in srgb, var(--callout-color) 25%, var(--background-primary));
+  overflow: visible;
+}
+.callout-title { font-family: var(--rp-toon); font-size: 1.14em; }
+
+.markdown-rendered pre { border: 2px solid var(--text-normal); border-radius: 14px 10px 16px 11px; }
+.markdown-rendered table,
+.markdown-source-view.mod-cm6 .cm-table-widget table { font-variant-numeric: tabular-nums; }
+.markdown-rendered thead tr > th:nth-child(n),
+.markdown-source-view.mod-cm6 .cm-table-widget thead tr > th:nth-child(n) { background-color: var(--rp-tag); }
+.markdown-rendered img:not(.emoji) { border: 3px solid var(--text-normal); border-radius: 14px 10px 16px 11px; }
+.tag, .cm-hashtag { font-family: var(--rp-toon); }
+
+/* --- 8 The chase ----------------------------------------------------------------------
+   Two chases a lap, then peace. Everything moves by transform alone, can't be
+   clicked, stays under menus and dialogs, and obeys "reduce motion".
+
+   First:  Pip stops dead and doubles back. Rumpus leaps where Pip was, meets the
+           wall, and returns as a ball.
+   Later:  back and forth three times, each pass twice as fast. By the last one
+           nobody is sure who is chasing whom.                                        */
+
+@media (prefers-reduced-motion: no-preference) {
+  .nav-file-title::before { transition: clip-path 240ms cubic-bezier(0.2, 0.8, 0.3, 1); }
+  .nav-file-title-content, .nav-folder-title-content { transition: transform 260ms var(--rp-spring); }
+  button:not(.clickable-icon) { transition: transform 240ms var(--rp-spring), box-shadow 120ms ease-out; }
+  button:not(.clickable-icon):hover { transform: translateX(3px) skewX(-4deg); }
+  button:not(.clickable-icon):active { transform: translateX(6px) scale(1.06, 0.9); }
+  .clickable-icon svg { transition: transform 280ms var(--rp-spring); }
+  .clickable-icon:hover svg { transform: rotate(-14deg) scale(1.14); }
+  .clickable-icon:active svg { transform: rotate(20deg) scale(0.85); }
+  .mod-root .workspace-tab-header .workspace-tab-header-inner { transition: transform 260ms var(--rp-spring); }
+  .mod-root .workspace-tab-header:not(.is-active):hover .workspace-tab-header-inner { transform: translateX(4px) skewX(-9deg); }
+  input[type="checkbox"]:checked::before { animation: rp-pow 420ms cubic-bezier(0.1, 0.8, 0.3, 1); }
+  input[type="checkbox"]:checked::after { animation: rp-claw 170ms ease-in; }
+
+  /* Pointing at a rule sets it off: Pip slips forward, Rumpus stretches after. */
+  .markdown-rendered hr, .markdown-source-view.mod-cm6 hr { transition: background-position 420ms var(--rp-spring), background-size 420ms var(--rp-spring); }
+  .markdown-rendered hr:hover, .markdown-source-view.mod-cm6 hr:hover {
+    background-position: right -4px bottom 20px, right 34px bottom 1px, left bottom 16px;
+    background-size: 50px auto, 104px auto, calc(100% - 148px) 12px;
+  }
+
+  body:not(.rp-no-chase, .is-popout-modal)::before,
+  body:not(.rp-no-chase, .is-popout-modal)::after,
+  body:not(.rp-no-chase, .is-popout-modal) .app-container::before,
+  body:not(.rp-no-chase, .is-popout-modal) .app-container::after {
+    content: "";
+    position: fixed;
+    z-index: 20;
+    left: 0;
+    bottom: 0;
+    pointer-events: none;
+    will-change: transform;
+    animation: var(--rp-lap) linear 3s infinite both;
+  }
+  body:not(.rp-no-chase, .is-popout-modal) {
+    --rp-cat-w: calc(330px * var(--rp-size));
+    --rp-mouse-w: calc(132px * var(--rp-size));
+    --rp-ball-w: calc(190px * var(--rp-size));
+  }
+  body:not(.rp-no-chase, .is-popout-modal)::before {
+    z-index: 21;
+    width: var(--rp-mouse-w);
+    aspect-ratio: 240 / 180;
+    background: var(--rp-mouse) center / 100% 100% no-repeat;
+    transform-origin: 50% 100%;
+    animation-name: rp-pip;
+  }
+  body:not(.rp-no-chase, .is-popout-modal)::after {
+    width: var(--rp-cat-w);
+    aspect-ratio: 500 / 250;
+    background: var(--rp-cat) center / 100% 100% no-repeat;
+    transform-origin: 50% 100%;
+    animation-name: rp-rumpus;
+  }
+  body:not(.rp-no-chase, .is-popout-modal) .app-container::before {
+    width: var(--rp-ball-w);
+    aspect-ratio: 1;
+    background: var(--rp-ball) center / 100% 100% no-repeat;
+    animation-name: rp-tumble;
+  }
+  body:not(.rp-no-chase, .is-popout-modal) .app-container::after {
+    width: calc(280px * var(--rp-size));
+    aspect-ratio: 1;
+    background: var(--rp-burst) center / 100% 100% no-repeat;
+    animation-name: rp-crash;
+  }
+}
+
+/* Offstage left is -400px-ish, offstage right is 110vw. Same function list every
+   time, so the browser can hand the whole thing to the compositor. */
+@keyframes rp-pip {
+  0%      { transform: translate3d(-150%, 0, 0) skewX(0deg) scale(1, 1); animation-timing-function: cubic-bezier(0.2, 0.6, 0.6, 1); }
+  2%      { transform: translate3d(34vw, 0, 0) skewX(-8deg) scale(1.05, 0.97); animation-timing-function: cubic-bezier(0.5, 0, 0.3, 1); }
+  /* stops dead */
+  3.6%    { transform: translate3d(68vw, 0, 0) skewX(14deg) scale(0.86, 1.14); }
+  4.1%    { transform: translate3d(68vw, 0, 0) skewX(0deg) scale(1, 1); }
+  4.4%    { transform: translate3d(68vw, 0, 0) skewX(0deg) scale(1.12, 0.82); }
+  /* and doubles back, underneath */
+  4.45%   { transform: translate3d(68vw, 0, 0) skewX(0deg) scale(-1.12, 0.82); animation-timing-function: cubic-bezier(0.5, 0, 0.9, 0.7); }
+  6.6%    { transform: translate3d(-150%, 0, 0) skewX(10deg) scale(-1.3, 0.9); animation-timing-function: step-end; }
+
+  50%     { transform: translate3d(110vw, 0, 0) skewX(0deg) scale(-1, 1); animation-timing-function: linear; }
+  53.6%   { transform: translate3d(-150%, 0, 0) skewX(6deg) scale(-1.05, 1); animation-timing-function: step-end; }
+  /* second pass: now Pip is behind */
+  54.9%   { transform: translate3d(-150%, 0, 0) skewX(0deg) scale(1.1, 0.96); animation-timing-function: linear; }
+  56.7%   { transform: translate3d(110vw, 0, 0) skewX(-10deg) scale(1.2, 0.94); animation-timing-function: step-end; }
+  57.4%   { transform: translate3d(110vw, 0, 0) skewX(12deg) scale(-1.6, 0.86); animation-timing-function: linear; }
+  58.3%   { transform: translate3d(-200%, 0, 0) skewX(16deg) scale(-1.8, 0.82); animation-timing-function: step-end; }
+  58.4%, 100% { transform: translate3d(-150%, 0, 0) skewX(0deg) scale(1, 1); }
+}
+@keyframes rp-rumpus {
+  0%, 0.9% { transform: translate3d(-130%, 0, 0) rotate(0deg) scale(1, 1); animation-timing-function: linear; }
+  3.4%    { transform: translate3d(26vw, 0, 0) rotate(0deg) scale(1.04, 0.98); animation-timing-function: ease-out; }
+  /* winds up, then goes over the top of the mouse */
+  4%      { transform: translate3d(30vw, 0, 0) rotate(-6deg) scale(0.7, 1.2); animation-timing-function: cubic-bezier(0.2, 0.7, 0.5, 1); }
+  4.7%    { transform: translate3d(56vw, -19vh, 0) rotate(-12deg) scale(1.38, 0.8); animation-timing-function: cubic-bezier(0.5, 0, 0.9, 0.5); }
+  5.4%    { transform: translate3d(calc(100vw - 88%), -9vh, 0) rotate(14deg) scale(1.2, 0.9); animation-timing-function: linear; }
+  /* wall */
+  5.55%   { transform: translate3d(calc(100vw - 62%), -9vh, 0) rotate(14deg) scale(0.24, 1.4); animation-timing-function: step-end; }
+  5.7%    { transform: translate3d(110vw, 0, 0) rotate(0deg) scale(-1, 1); animation-timing-function: step-end; }
+
+  50.8%   { transform: translate3d(110vw, 0, 0) rotate(0deg) scale(-1.04, 1); animation-timing-function: linear; }
+  54.4%   { transform: translate3d(-130%, 0, 0) rotate(0deg) scale(-1.1, 0.98); animation-timing-function: step-end; }
+  54.5%   { transform: translate3d(-130%, 0, 0) rotate(0deg) scale(1.15, 0.94); animation-timing-function: linear; }
+  56.3%   { transform: translate3d(110vw, 0, 0) rotate(0deg) scale(1.25, 0.9); animation-timing-function: step-end; }
+  57.5%   { transform: translate3d(110vw, 0, 0) rotate(0deg) scale(-1.6, 0.8); animation-timing-function: linear; }
+  58.4%   { transform: translate3d(-150%, 0, 0) rotate(0deg) scale(-1.8, 0.76); animation-timing-function: step-end; }
+  58.5%, 100% { transform: translate3d(-130%, 0, 0) rotate(0deg) scale(1, 1); }
+}
+@keyframes rp-tumble {
+  0%, 5.6% { transform: translate3d(110vw, 0, 0) rotate(0deg) scale(1, 1); animation-timing-function: step-end; }
+  5.65%   { transform: translate3d(calc(100vw - 80%), -14vh, 0) rotate(20deg) scale(0.8, 1.2); animation-timing-function: cubic-bezier(0.6, 0, 1, 0.8); }
+  6.3%    { transform: translate3d(80vw, 6%, 0) rotate(-160deg) scale(1.1, 1); animation-timing-function: cubic-bezier(0, 0.4, 0.5, 1); }
+  6.9%    { transform: translate3d(63vw, -13vh, 0) rotate(-380deg) scale(1, 1); animation-timing-function: cubic-bezier(0.5, 0, 1, 0.6); }
+  7.5%    { transform: translate3d(46vw, 6%, 0) rotate(-600deg) scale(1.1, 1); animation-timing-function: cubic-bezier(0, 0.4, 0.5, 1); }
+  7.9%    { transform: translate3d(34vw, -6vh, 0) rotate(-760deg) scale(1, 1); animation-timing-function: cubic-bezier(0.5, 0, 1, 0.6); }
+  8.3%    { transform: translate3d(22vw, 6%, 0) rotate(-920deg) scale(1.05, 1); animation-timing-function: linear; }
+  9.3%    { transform: translate3d(-130%, 6%, 0) rotate(-1260deg) scale(1, 1); animation-timing-function: step-end; }
+  9.4%, 100% { transform: translate3d(110vw, 0, 0) rotate(0deg) scale(1, 1); }
+}
+@keyframes rp-crash {
+  0%, 5.45% { transform: translate3d(110vw, 0, 0) rotate(0deg) scale(0.1, 0.1); animation-timing-function: step-end; }
+  5.48%   { transform: translate3d(calc(100vw - 62%), -4vh, 0) rotate(-20deg) scale(0.2, 0.2); animation-timing-function: cubic-bezier(0.1, 0.9, 0.3, 1); }
+  5.8%    { transform: translate3d(calc(100vw - 62%), -4vh, 0) rotate(8deg) scale(1.15, 1.15); animation-timing-function: ease-in; }
+  6.3%    { transform: translate3d(calc(100vw - 62%), -4vh, 0) rotate(20deg) scale(0, 0); animation-timing-function: step-end; }
+  6.35%, 100% { transform: translate3d(110vw, 0, 0) rotate(0deg) scale(0, 0); }
+}
+@keyframes rp-pow {
+  0%   { transform: scale(0.2) rotate(-20deg); opacity: 1; }
+  60%  { transform: scale(1.35) rotate(12deg); opacity: 1; }
+  100% { transform: scale(1.5) rotate(18deg); opacity: 0; }
+}
+@keyframes rp-claw { from { clip-path: inset(0 0 100% 0); } to { clip-path: inset(0); } }
+
+@media print {
+  body::before, body::after, .app-container::before, .app-container::after { display: none !important; }
+}
+
+/* --- 9 Artwork: generated by source/RumpusAndPip/build.py -------------------------------- */
+
+body {
+{{SHARED}}
+}
