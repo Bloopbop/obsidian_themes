@@ -5,7 +5,7 @@ An Obsidian theme after Jackson Pollock's black pourings of 1951. Notes are raw 
 ![Light mode](images/light.png)
 ![Dark mode](images/dark.png)
 
-This folder is both the repository and an Obsidian vault for working on the theme. Open it as a vault and the theme is already on.
+This folder is both the repository and an Obsidian vault for working on the theme. It holds three themes: MyCustomTheme1, [RalphSteadman](#ralphsteadman) and [RumpusAndPip](#rumpusandpip). Open it as a vault and RalphSteadman is on; switch in **Settings → Appearance → Themes**.
 
 ## Install in another vault
 
@@ -30,6 +30,50 @@ Copy `.obsidian/themes/MyCustomTheme1` into that vault's `.obsidian/themes` fold
 - Headings use Phosphate, which ships with macOS and has only capitals. Other systems fall back to Impact or Arial Black.
 - Margin stains need space beside the text, so narrow panes don't show them.
 - Tested on Obsidian 1.16.2 for macOS. Not tested on phones or tablets, or with community plugins.
+
+---
+
+# RalphSteadman
+
+An unofficial homage to the pen-and-splatter drawings of Ralph Steadman. Notes are cartridge paper and Indian ink, headings are scrawled, and three monsters take turns crossing the screen.
+
+![Light mode, with a monster running along the bottom](images/ralph-steadman-light.png)
+![Dark mode, with a hound crossing the page](images/ralph-steadman-dark.png)
+![New tab, with a monster at a typewriter](images/ralph-steadman-new-tab.png)
+
+## Install RalphSteadman
+
+1. Copy `.obsidian/themes/RalphSteadman` into your vault's `.obsidian/themes` folder. Keep the folder name, or Obsidian won't list the theme.
+2. Choose **RalphSteadman** in **Settings → Appearance → Themes**.
+3. Clear any **Text font** and **Interface font** on the same page to see the theme's own lettering.
+
+## Adjust the monsters
+
+They stop if your system is set to reduce motion. The [Style Settings](https://github.com/mgmeyers/obsidian-style-settings) plugin gives you these controls:
+
+| Setting | Controls |
+|---|---|
+| Cage the monsters | Nothing runs across the screen |
+| Mop the floor | No spatter in the margins or behind headings |
+| Time between visits | Seconds for all three monsters to have had a turn, 60 by default |
+| Monster size | Half to double size |
+
+## Change RalphSteadman
+
+Edit `theme.src.css` (styles), `lettering.py` (the heading letters), `monsters.py` (the creatures) or `marks.py` (the splats) in `source/RalphSteadman/`, then run:
+
+```
+pip install shapely fonttools brotli pillow
+python3 source/RalphSteadman/build.py
+```
+
+## RalphSteadman limits
+
+- The monsters briefly cover text as they pass, and the hound crosses the middle of the page.
+- The heading letters are all capitals.
+- Margin spatter needs space beside the text, so narrow panes don't show it.
+
+All lettering and creatures are original; none is Ralph Steadman's artwork, and he has no connection with the theme. The embedded Courier Prime font is under the [SIL Open Font License](source/RalphSteadman/fonts/LICENSE).
 
 ---
 
