@@ -1,8 +1,8 @@
 {
-  "cssTheme": "RalphSteadman",
+  "cssTheme": "RumpusAndPip",
   "theme": "moonstone",
-  "interfaceFontFamily": "Gill Sans,Roboto",
-  "textFontFamily": "Noteworthy",
+  "interfaceFontFamily": "",
+  "textFontFamily": "",
   "baseFontSizeAction": true,
   "translucency": true,
   "accentColor": "",
