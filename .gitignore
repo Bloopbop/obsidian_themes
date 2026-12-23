@@ -11,3 +11,13 @@ __pycache__/
 .obsidian/themes/Prism/
 .obsidian/themes/Terminal/
 .obsidian/themes/Things/
+
+# Plugin code (reinstalled from Obsidian)
+.obsidian/plugins/*/main.js
+.obsidian/plugins/*/styles.css
+.obsidian/plugins/*/node_modules/
+.obsidian/plugins/*/tmp/
+
+# Lean Terminal: saved terminal output and shell history (private)
+.obsidian/plugins/lean-terminal/data.json
+.obsidian/plugins/lean-terminal/shell-integration/
