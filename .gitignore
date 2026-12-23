@@ -2,3 +2,12 @@
 .DS_Store
 __pycache__/
 .trash/
+
+# Third-party themes installed from Obsidian (shared by all vaults via symlink)
+.obsidian/themes/Cardstock/
+.obsidian/themes/GitHub Theme/
+.obsidian/themes/N2O Paper/
+.obsidian/themes/Nightly Wolf/
+.obsidian/themes/Prism/
+.obsidian/themes/Terminal/
+.obsidian/themes/Things/
