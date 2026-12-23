@@ -1,0 +1,10 @@
+{
+  "cssTheme": "MyCustomTheme1",
+  "theme": "moonstone",
+  "interfaceFontFamily": "Gill Sans,Roboto",
+  "textFontFamily": "Noteworthy",
+  "baseFontSizeAction": true,
+  "translucency": true,
+  "accentColor": "",
+  "showRibbon": true
+}

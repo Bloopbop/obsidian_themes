@@ -1,0 +1,567 @@
+/* ==========================================================================
+   MyCustomTheme1: ink into cloth
+   After Jackson Pollock's black pourings of 1951. Notes are raw canvas,
+   the app around them is black enamel, and the enamel is getting in.
+
+   1 Palette          4 Page: drips, margins, blank page    7 Motion
+   2 Frame            5 Headings                            8 Artwork
+   3 Tabs and files   6 Marks: lists, rules, quotes, code
+
+   Quick changes, all in section 1:
+     --mct-margin-ink   strength of the margin stains (0 turns them off)
+     --mct-frame-ink    strength of the drifting sidebar pours
+     --mct-drift        length of one drift (0s stops it)
+   ========================================================================== */
+
+@font-face { font-family: "MCT Poster"; src: local("Phosphate-Solid"), local("Phosphate Solid"); }
+
+/* How far the blank-page pour has receded: 0 wet, 1 gone. */
+@property --mct-veil { syntax: "<number>"; inherits: false; initial-value: 1; }
+
+/* --- 1 Palette ----------------------------------------------------------- */
+
+body {
+  --mct-ink: #14110F;
+  --mct-canvas: #E6DCC8;
+  --mct-frame: #14110F;
+  --mct-drift: 90s;
+  --mct-frame-ink: 0.1;
+  --mct-margin-ink: 0.92;
+  --mct-poster: "MCT Poster", "Phosphate", "Impact", "Arial Black", sans-serif;
+
+  --font-text-theme: "Noteworthy", "Gill Sans", sans-serif;
+  --font-interface-theme: "Gill Sans", "Gill Sans MT", sans-serif;
+
+  --accent-h: 13;
+  --accent-s: 77%;
+  --accent-l: 31%;
+
+  --radius-s: 2px;
+  --radius-m: 3px;
+  --radius-l: 5px;
+  --radius-xl: 8px;
+
+  --h1-font: var(--mct-poster);
+  --h2-font: var(--mct-poster);
+  --h3-font: var(--mct-poster);
+  --h4-font: var(--mct-poster);
+  --h5-font: var(--mct-poster);
+  --h6-font: var(--mct-poster);
+  --h1-weight: 400; --h2-weight: 400; --h3-weight: 400;
+  --h4-weight: 400; --h5-weight: 400; --h6-weight: 400;
+  --h1-size: 2.7em;  --h1-line-height: 1.08; --h1-letter-spacing: 0.005em;
+  --h2-size: 2em;    --h2-line-height: 1.12; --h2-letter-spacing: 0.01em;
+  --h3-size: 1.55em; --h3-line-height: 1.2;  --h3-letter-spacing: 0.015em;
+  --h4-size: 1.28em; --h4-letter-spacing: 0.025em;
+  --h5-size: 1.1em;  --h5-letter-spacing: 0.04em;
+  --h6-size: 1em;    --h6-letter-spacing: 0.06em;
+  --h5-color: var(--text-muted);
+  --h6-color: var(--text-muted);
+  --inline-title-size: 3.3em;
+  --inline-title-line-height: 1.02;
+
+  --link-decoration-thickness: 1.5px;
+  --link-unresolved-opacity: 1;
+  --link-unresolved-color: var(--text-muted);
+  --link-unresolved-decoration-style: dashed;
+  --link-unresolved-decoration-color: var(--text-faint);
+  --caret-color: var(--text-accent);
+  --background-modifier-border-focus: var(--text-accent);
+  --blockquote-border-thickness: 5px;
+  --blockquote-border-color: var(--text-normal);
+  --blockquote-color: var(--text-muted);
+  --callout-radius: 2px 16px 5px 11px;
+  --callout-border-width: 0;
+  --callout-blend-mode: normal;
+  --tag-radius: 7px 3px 8px 2px;
+  --tag-color: var(--text-normal);
+  --tag-color-hover: var(--text-normal);
+  --tag-background: var(--background-modifier-hover);
+  --tag-background-hover: var(--background-modifier-border-hover);
+  --checkbox-radius: 5px 3px 6px 2px;
+  --checkbox-border-color: var(--text-muted);
+  --hr-color: var(--text-normal);
+
+  --graph-node: var(--text-normal);
+  --graph-node-focused: var(--text-accent);
+  --graph-node-unresolved: var(--text-muted);
+  --graph-node-tag: var(--text-muted);
+  --graph-node-attachment: var(--text-faint);
+  --graph-line: color-mix(in srgb, var(--text-normal) 55%, var(--background-primary));
+
+  --workspace-background-translucent: color-mix(in srgb, var(--mct-frame) 95%, transparent);
+}
+
+.theme-light {
+  --color-base-00: #E6DCC8;
+  --color-base-05: #E1D6C1;
+  --color-base-10: #DED2BB;
+  --color-base-20: #DACDB4;
+  --color-base-25: #D3C5AA;
+  --color-base-30: #C6B798;
+  --color-base-35: #B5A585;
+  --color-base-40: #978769;
+  --color-base-50: #67594A;
+  --color-base-60: #64574A;
+  --color-base-70: #5C4F42;
+  --color-base-100: #14110F;
+
+  --mono-100: #14110F;
+  --mono-rgb-100: 20, 17, 15;
+
+  --text-normal: #14110F;
+  --text-muted: #5C4F42;
+  --text-faint: #5F5143;
+  --text-accent: #8A2B12;
+  --text-accent-hover: #64200D;
+  --text-error: #8A2B12;
+  --text-on-accent: #E6DCC8;
+  --text-on-accent-inverted: #14110F;
+  --interactive-normal: #E6DCC8;
+  --interactive-hover: #D3C5AA;
+  --interactive-accent: #14110F;
+  --interactive-accent-hover: #40352B;
+  --text-selection: rgba(92, 79, 66, 0.28);
+  --text-highlight-bg: rgba(92, 79, 66, 0.26);
+
+  /* Diluted enamels: tags, callouts, code and canvas cards need to differ,
+     so these lean a few degrees off black rather than becoming colours. */
+  --color-red: #8A2B12;    --color-red-rgb: 138, 43, 18;
+  --color-orange: #6E4524; --color-orange-rgb: 110, 69, 36;
+  --color-yellow: #645019; --color-yellow-rgb: 100, 80, 25;
+  --color-green: #48523A;  --color-green-rgb: 72, 82, 58;
+  --color-cyan: #41534F;   --color-cyan-rgb: 65, 83, 79;
+  --color-blue: #3D4C57;   --color-blue-rgb: 61, 76, 87;
+  --color-purple: #55444F; --color-purple-rgb: 85, 68, 79;
+  --color-pink: #70423F;   --color-pink-rgb: 112, 66, 63;
+
+  --mct-blank: var(--mct-art-blank-light);
+  --mct-drips: var(--mct-art-drips-light);
+  --mct-wash: var(--mct-art-wash-light);
+}
+
+.theme-dark {
+  --mct-frame: #0A0807;
+  --color-base-00: #14110F;
+  --color-base-05: #181512;
+  --color-base-10: #1C1815;
+  --color-base-20: #211C18;
+  --color-base-25: #28221D;
+  --color-base-30: #362E27;
+  --color-base-35: #483E34;
+  --color-base-40: #655848;
+  --color-base-50: #978A77;
+  --color-base-60: #9C8F7B;
+  --color-base-70: #A89A86;
+  --color-base-100: #E6DCC8;
+
+  --mono-100: #E6DCC8;
+  --mono-rgb-100: 230, 220, 200;
+
+  --text-normal: #E6DCC8;
+  --text-muted: #A89A86;
+  --text-faint: #978A77;
+  --text-accent: #D9714A;
+  --text-accent-hover: #EC9470;
+  --text-error: #D9714A;
+  --text-on-accent: #14110F;
+  --text-on-accent-inverted: #E6DCC8;
+  --interactive-normal: #28221D;
+  --interactive-hover: #362E27;
+  --interactive-accent: #E6DCC8;
+  --interactive-accent-hover: #C9BDA6;
+  --text-selection: rgba(168, 154, 134, 0.3);
+  --text-highlight-bg: rgba(168, 154, 134, 0.3);
+
+  --color-red: #D9714A;    --color-red-rgb: 217, 113, 74;
+  --color-orange: #C99468; --color-orange-rgb: 201, 148, 104;
+  --color-yellow: #C2AC6B; --color-yellow-rgb: 194, 172, 107;
+  --color-green: #A0AC8C;  --color-green-rgb: 160, 172, 140;
+  --color-cyan: #94ACA6;   --color-cyan-rgb: 148, 172, 166;
+  --color-blue: #97A8B4;   --color-blue-rgb: 151, 168, 180;
+  --color-purple: #B09CAA; --color-purple-rgb: 176, 156, 170;
+  --color-pink: #C99994;   --color-pink-rgb: 201, 153, 148;
+
+  --mct-margin-ink: 0.6;
+  --mct-blank: var(--mct-art-blank-dark);
+  --mct-drips: var(--mct-art-drips-dark);
+  --mct-wash: var(--mct-art-wash-dark);
+}
+
+/* --- 2 Frame: wet enamel in both modes ------------------------------------ */
+
+.titlebar,
+.workspace-ribbon,
+.workspace-split.mod-sidedock,
+.mod-root .workspace-tab-header-container,
+.mod-root .view-header,
+.status-bar {
+  color-scheme: dark;
+  color: var(--text-normal);
+
+  --text-normal: #E6DCC8;
+  --text-muted: #B5A892;
+  --text-faint: #A09380;
+  --text-accent: #D9714A;
+  --text-accent-hover: #EC9470;
+  --text-error: #D9714A;
+  --text-on-accent: #14110F;
+  --mono-100: #E6DCC8;
+  --mono-rgb-100: 230, 220, 200;
+  --background-primary: #1C1815;
+  --background-primary-alt: #211C18;
+  --background-secondary: var(--mct-frame);
+  --background-secondary-alt: #211C18;
+  --background-modifier-hover: rgba(230, 220, 200, 0.1);
+  --background-modifier-active-hover: rgba(230, 220, 200, 0.16);
+  --background-modifier-border: #362E27;
+  --background-modifier-border-hover: #483E34;
+  --background-modifier-border-focus: #D9714A;
+  --background-modifier-form-field: #28221D;
+  --background-modifier-form-field-hover: #362E27;
+  --interactive-normal: #28221D;
+  --interactive-hover: #362E27;
+  --interactive-accent: #E6DCC8;
+  --interactive-accent-hover: #C9BDA6;
+  --text-selection: rgba(168, 154, 134, 0.35);
+  --text-highlight-bg: rgba(168, 154, 134, 0.35);
+  --divider-color: #362E27;
+  --divider-color-hover: #E6DCC8;
+
+  --icon-color: var(--text-muted);
+  --icon-color-hover: var(--text-normal);
+  --icon-color-active: var(--text-normal);
+  --icon-color-focused: var(--text-normal);
+  --collapse-icon-color: var(--text-faint);
+  --collapse-icon-color-collapsed: var(--text-muted);
+  --nav-collapse-icon-color: var(--text-faint);
+  --nav-collapse-icon-color-collapsed: var(--text-muted);
+  --nav-item-color: var(--text-muted);
+  --nav-item-color-hover: var(--text-normal);
+  --nav-item-color-active: var(--text-normal);
+  --nav-item-color-selected: var(--text-normal);
+  --nav-item-color-highlighted: var(--text-accent);
+  --nav-item-background-hover: transparent;
+  --nav-item-background-active: rgba(230, 220, 200, 0.12);
+  --nav-item-background-selected: rgba(230, 220, 200, 0.16);
+  --nav-heading-color: var(--text-normal);
+  --nav-heading-color-hover: var(--text-normal);
+  --nav-heading-color-collapsed: var(--text-faint);
+  --nav-heading-color-collapsed-hover: var(--text-muted);
+  --tab-text-color: var(--text-faint);
+  --tab-text-color-active: var(--mct-ink);
+  --tab-text-color-focused: var(--text-muted);
+  --tab-text-color-focused-active: var(--mct-ink);
+  --tab-text-color-focused-active-current: var(--mct-ink);
+  --tab-divider-color: #483E34;
+  --link-color: var(--text-accent);
+  --link-color-hover: var(--text-accent-hover);
+  --link-external-color: var(--text-accent);
+  --link-unresolved-color: var(--text-muted);
+  --caret-color: var(--text-accent);
+  --tag-color: var(--text-normal);
+  --tag-background: var(--background-modifier-hover);
+  --input-placeholder-color: var(--text-faint);
+  --input-shadow: inset 0 0 0 1px #483E34;
+  --input-shadow-hover: inset 0 0 0 1px #655848;
+  --search-icon-color: var(--text-muted);
+  --search-clear-button-color: var(--text-muted);
+  --search-result-background: #1C1815;
+  --metadata-label-text-color: var(--text-muted);
+  --metadata-input-text-color: var(--text-normal);
+  --metadata-divider-color: #362E27;
+  --pill-color: var(--text-normal);
+  --blockquote-color: var(--text-muted);
+  --blockquote-border-color: var(--text-muted);
+  --checkbox-color: var(--interactive-accent);
+  --checkbox-border-color: var(--text-muted);
+  --checkbox-marker-color: var(--mct-ink);
+  --status-bar-background: var(--mct-frame);
+  --status-bar-text-color: var(--text-muted);
+  --status-bar-border-color: transparent;
+  --h5-color: var(--text-muted);
+  --h6-color: var(--text-muted);
+}
+
+body {
+  --titlebar-background: var(--mct-frame);
+  --titlebar-background-focused: var(--mct-frame);
+  --titlebar-text-color: #B5A892;
+  --titlebar-text-color-focused: #E6DCC8;
+  --ribbon-background: var(--mct-frame);
+  --ribbon-background-collapsed: var(--mct-frame);
+  --tab-container-background: var(--mct-frame);
+  --file-header-background: var(--mct-frame);
+  --file-header-background-focused: var(--mct-frame);
+  --file-header-border: none;
+  --tab-outline-width: 0px;
+  --status-bar-radius: 11px 0 0 0;
+  --vault-profile-color: #E6DCC8;
+  --vault-profile-color-hover: #E6DCC8;
+}
+
+/* Pours adrift in the sidebars. The art stops short of its own edges, so it can
+   move without clipping, and only transform changes, so nothing is repainted. */
+.workspace-split.mod-sidedock {
+  isolation: isolate;
+  background-color: var(--mct-frame);
+  --sidebar-tab-container-background: transparent;
+}
+.workspace-split.mod-sidedock .workspace-tabs,
+.workspace-split.mod-sidedock .workspace-leaf,
+.workspace-split.mod-sidedock .workspace-leaf-content,
+.workspace-split.mod-sidedock .nav-files-container { background-color: transparent; }
+
+.workspace-split.mod-sidedock::before {
+  content: "";
+  position: absolute;
+  inset: 5% 6%;
+  z-index: -1;
+  pointer-events: none;
+  background-color: #E6DCC8;
+  opacity: var(--mct-frame-ink);
+  -webkit-mask: var(--mct-art-skein) center / 100% 100% no-repeat;
+  mask: var(--mct-art-skein) center / 100% 100% no-repeat;
+}
+.workspace-split.mod-right-split::before { rotate: 180deg; }
+
+/* --- 3 Tabs and files ------------------------------------------------------ */
+
+/* The open tab is a scrap of the canvas, in both modes. */
+body {
+  --tab-background-active: var(--mct-canvas);
+  --tab-curve: 0px;
+  --tab-radius-active: 3px 9px 4px 7px;
+}
+.workspace-split.mod-root .workspace-tab-header-container .workspace-tab-header.is-active::before,
+.workspace-split.mod-root .workspace-tab-header-container .workspace-tab-header.is-active::after { display: none; }
+
+.workspace-tab-header.is-active {
+  --icon-color: var(--mct-ink);
+  --icon-color-hover: var(--mct-ink);
+  --icon-color-active: var(--mct-ink);
+  --background-modifier-hover: rgba(20, 17, 15, 0.14);
+}
+.workspace-tab-header.is-active .workspace-tab-header-inner { position: relative; isolation: isolate; }
+.workspace-tab-header.is-active .workspace-tab-header-inner::before {
+  content: "";
+  position: absolute;
+  z-index: -1;
+  inset-inline-end: 14px;
+  top: 50%;
+  width: 40px;
+  height: 40px;
+  margin-top: -20px;
+  pointer-events: none;
+  background-color: var(--mct-ink);
+  opacity: 0.22;
+  -webkit-mask: var(--mct-art-blot) center / contain no-repeat;
+  mask: var(--mct-art-blot) center / contain no-repeat;
+}
+.mod-sidedock .workspace-tab-header.is-active .workspace-tab-header-inner::before {
+  inset-inline-end: auto;
+  inset-inline-start: calc(50% - 20px);
+}
+.workspace-split.mod-sidedock .workspace-tab-header-container .workspace-tab-header.is-active { background-color: var(--mct-canvas); }
+body .workspace-split.mod-sidedock .workspace-tab-header-container .workspace-tab-header.is-active .workspace-tab-header-inner-icon { color: var(--mct-ink) !important; }
+.workspace-tab-header.is-active .workspace-tab-header-inner-close-button { color: var(--mct-ink); }
+
+/* Folders: contents hang from a run of paint that ends in a drop. */
+body { --nav-indentation-guide-width: 0px; }
+.mod-sidedock .tree-item-children {
+  background-image: var(--mct-art-drop), var(--mct-art-guide);
+  background-repeat: no-repeat, repeat-y;
+  background-size: 8px 14px, 8px 64px;
+  background-position: left bottom, left top;
+  background-origin: border-box;
+  padding-bottom: 13px;
+}
+.mod-sidedock .tree-item-children:empty,
+.mod-sidedock .graph-control-section .tree-item-children { background-image: none; padding-bottom: 0; }
+
+/* Hover: a drip runs down beside the name. The open file keeps its drip. */
+.mod-sidedock .tree-item-self.is-clickable::after {
+  content: "";
+  position: absolute;
+  z-index: 1;
+  top: 0;
+  inset-inline-start: 5px;
+  width: 8px;
+  height: 30px;
+  pointer-events: none;
+  background-color: #E6DCC8;
+  -webkit-mask: var(--mct-art-run) top / 8px 30px no-repeat;
+  mask: var(--mct-art-run) top / 8px 30px no-repeat;
+  clip-path: inset(0 0 100% 0);
+}
+.mod-sidedock .tree-item-self.is-clickable.mod-collapsible::after { inset-inline-start: 0; }
+.mod-sidedock .tree-item-self.is-clickable:hover::after,
+.mod-sidedock .tree-item-self.is-clickable.is-active::after { clip-path: inset(0 0 0 0); }
+
+/* --- 4 Page ---------------------------------------------------------------- */
+
+.mod-root .workspace-leaf-content { container-type: size; }
+.mod-root .workspace-leaf-content > .view-content { background-color: var(--background-primary); }
+
+/* Drips hang from the header and scroll away with the page. */
+.mod-root .workspace-leaf-content[data-type="markdown"] { --file-margins-y: 76px; }
+.mod-root .workspace-leaf-content[data-type="markdown"] > .view-content > .markdown-reading-view > .markdown-preview-view {
+  background: var(--mct-drips) left top / 1200px 72px repeat-x local;
+}
+
+/* The pour on an empty page. Obsidian keeps half a pane of space under the last
+   line, and the pour is shorter than that, so it can't reach the text. */
+.mod-root .workspace-leaf-content[data-type="markdown"] > .view-content > .markdown-source-view > .cm-editor > .cm-scroller {
+  --mct-veil: 0;
+  --mct-page: rgb(from var(--background-primary) r g b / var(--mct-veil));
+  background:
+    var(--mct-drips) left top / 1200px 72px repeat-x local,
+    linear-gradient(var(--mct-page), var(--mct-page)) center bottom / 100% 42cqh no-repeat local,
+    var(--mct-blank) center bottom / auto 42cqh no-repeat local;
+}
+.mod-root .workspace-leaf-content[data-type="markdown"] > .view-content > .markdown-source-view > .cm-editor > .cm-scroller:has(> .cm-sizer > .cm-contentContainer > .cm-content > :nth-child(4)) { --mct-veil: 0.6; }
+.mod-root .workspace-leaf-content[data-type="markdown"] > .view-content > .markdown-source-view > .cm-editor > .cm-scroller:has(> .cm-sizer > .cm-contentContainer > .cm-content > :nth-child(8)),
+.mod-root .workspace-leaf-content[data-type="markdown"] > .view-content > .markdown-source-view > .cm-editor > .cm-scroller:has(> .cm-sizer.has-backlinks) { --mct-veil: 1; }
+
+/* Margins: only as wide as the space beside the text column, so never under it. */
+.mod-root .workspace-leaf-content[data-type="markdown"] > .view-content { position: relative; isolation: isolate; }
+.mod-root .workspace-leaf-content[data-type="markdown"] > .view-content:has(> div:not([style*="display: none"]).is-readable-line-width, > .markdown-reading-view > .is-readable-line-width)::before,
+.mod-root .workspace-leaf-content[data-type="markdown"] > .view-content:has(> div:not([style*="display: none"]).is-readable-line-width, > .markdown-reading-view > .is-readable-line-width)::after {
+  content: "";
+  position: absolute;
+  z-index: -1;
+  top: 0;
+  bottom: 0;
+  left: 0;
+  width: clamp(0px, calc((100% - var(--file-line-width)) / 2 - 16px), 230px);
+  pointer-events: none;
+  background-color: var(--text-normal);
+  opacity: var(--mct-margin-ink);
+  -webkit-mask: var(--mct-art-margin) left top / 200px 900px repeat-y, linear-gradient(to right, #000 calc(100% - 20px), transparent);
+  mask: var(--mct-art-margin) left top / 200px 900px repeat-y, linear-gradient(to right, #000 calc(100% - 20px), transparent);
+  -webkit-mask-composite: source-in;
+  mask-composite: intersect;
+}
+.mod-root .workspace-leaf-content[data-type="markdown"] > .view-content::after {
+  left: auto !important;
+  right: 0;
+  transform: scaleX(-1);
+  -webkit-mask-position: left -430px, 0 0 !important;
+  mask-position: left -430px, 0 0 !important;
+}
+
+/* New tab: the studio floor. */
+.mod-root .empty-state { isolation: isolate; }
+.mod-root .empty-state::before {
+  content: "";
+  position: absolute;
+  z-index: -1;
+  inset: 0;
+  pointer-events: none;
+  background: var(--mct-drips) left top / 1200px 72px repeat-x, var(--mct-blank) center bottom / auto min(38%, 340px) no-repeat;
+}
+.show-view-header .mod-root .empty-state::before { top: calc(var(--header-height) - 3px); }
+.empty-state-title { font-family: var(--mct-poster); }
+
+/* Graph: thin poured lines and black pools over a faint skein. */
+.mod-root .workspace-leaf-content[data-type$="graph"] > .view-content { position: relative; isolation: isolate; }
+.mod-root .workspace-leaf-content[data-type$="graph"] > .view-content::before {
+  content: "";
+  position: absolute;
+  z-index: -1;
+  inset: 0;
+  pointer-events: none;
+  background-color: var(--text-normal);
+  opacity: 0.09;
+  -webkit-mask: var(--mct-art-skein) center / 100% 100% no-repeat;
+  mask: var(--mct-art-skein) center / 100% 100% no-repeat;
+}
+
+/* --- 5 Headings: wettest first ---------------------------------------------- */
+
+.inline-title:not(:focus),
+.markdown-rendered h1,
+.HyperMD-header-1:not(.cm-active) { filter: var(--mct-bleed-soaked); }
+.markdown-rendered h2,
+.HyperMD-header-2:not(.cm-active) { filter: var(--mct-bleed-damp); }
+.markdown-rendered h3,
+.HyperMD-header-3:not(.cm-active) { filter: var(--mct-bleed-dry); }
+
+.inline-title,
+.markdown-rendered h1,
+.markdown-rendered h2,
+.markdown-source-view.mod-cm6 .cm-line.HyperMD-header-1,
+.markdown-source-view.mod-cm6 .cm-line.HyperMD-header-2 {
+  background: var(--mct-wash) left center / auto min(100%, 84px) no-repeat;
+}
+
+/* --- 6 Marks ---------------------------------------------------------------- */
+
+.markdown-rendered hr,
+.markdown-source-view.mod-cm6 hr {
+  height: 20px;
+  border: none;
+  background-color: var(--hr-color);
+  -webkit-mask: var(--mct-art-rule) center / 100% 20px no-repeat;
+  mask: var(--mct-art-rule) center / 100% 20px no-repeat;
+}
+
+/* A ticked box keeps a few flecks. Ticking or hovering throws the splat again. */
+input[type="checkbox"]:checked::before {
+  content: "";
+  position: absolute;
+  z-index: -1;
+  inset: -9px;
+  pointer-events: none;
+  background-color: var(--checkbox-color);
+  -webkit-mask: var(--mct-art-splat) center / contain no-repeat;
+  mask: var(--mct-art-splat) center / contain no-repeat;
+}
+
+.callout { box-shadow: inset 5px 0 0 var(--callout-color); }
+.markdown-rendered blockquote { border-start-start-radius: 4px 40px; border-end-start-radius: 7px 22px; }
+
+:is(button, a, .clickable-icon, .tree-item-self, .workspace-tab-header, .nav-action-button):focus-visible {
+  outline: 2px solid var(--text-accent);
+  outline-offset: 1px;
+}
+
+/* --- 7 Motion --------------------------------------------------------------- */
+
+@media (prefers-reduced-motion: no-preference) {
+  .workspace-split.mod-sidedock::before { animation: mct-drift var(--mct-drift) ease-in-out infinite alternate; }
+  body:not(.is-focused) .workspace-split.mod-sidedock::before { animation-play-state: paused; }
+
+  .mod-sidedock .tree-item-self.is-clickable::after { transition: clip-path 160ms ease-in; }
+  .mod-sidedock .tree-item-self.is-clickable:hover::after { transition: clip-path 520ms cubic-bezier(0.3, 0, 0.25, 1); }
+
+  .workspace-tab-header.is-active .workspace-tab-header-inner::before { animation: mct-soak 620ms cubic-bezier(0.15, 0.7, 0.3, 1); }
+
+  input[type="checkbox"]:checked:hover::before { animation: mct-splat 380ms cubic-bezier(0.1, 0.8, 0.3, 1); }
+
+  .mod-root .workspace-leaf-content[data-type="markdown"] > .view-content > .markdown-source-view > .cm-editor > .cm-scroller { transition: --mct-veil 1400ms ease-out; }
+}
+
+@keyframes mct-drift {
+  from { transform: translate3d(-3%, -3%, 0) rotate(-1deg); }
+  to   { transform: translate3d(3%, 3%, 0) rotate(1.5deg); }
+}
+@keyframes mct-soak {
+  from { transform: scale(0.1); opacity: 0.6; }
+}
+@keyframes mct-splat {
+  0%   { transform: scale(0.2); }
+  55%  { transform: scale(1.7) rotate(14deg); }
+  100% { transform: scale(1); }
+}
+
+@media print {
+  .view-content::before, .view-content::after { display: none !important; }
+  .markdown-rendered :is(h1, h2, h3) { filter: none; background: none; }
+}
+
+/* --- 8 Artwork: embedded, nothing is loaded from the network ----------------- */
+
+body {
+/*@ART@*/
+}
