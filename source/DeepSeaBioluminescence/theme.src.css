@@ -1,0 +1,677 @@
+/* ==========================================================================
+   Deep Sea: Bioluminescence
+   Down here, light is what happens when something is touched.
+
+   1 Fonts       4 Frame: tabs, trench, sonar     7 Marks: callouts, tags, tasks
+   2 Dials       5 Water: the note                8 Motion
+   3 Palette     6 Headings                       9 Artwork (generated)
+
+   Plankton glow when the water moves. So typing stirs a line bright, and a line, a
+   file or a folder you have just left stays lit for a moment behind you: your wake.
+   Dark mode is the sea. Light mode is the laboratory: the same animals cleared and
+   stained on a light table, alcian blue for soft tissue and alizarin for bone.
+   Everything is embedded. Nothing loads from the network.
+   ========================================================================== */
+
+/* @settings
+name: "Deep Sea: Bioluminescence"
+id: deep-sea
+settings:
+  - { id: ds-still, title: Still water, description: The line you type on stays dark and leaves no wake, type: class-toggle }
+  - { id: ds-no-jelly, title: No jellyfish, description: Nothing swims in the sidebars or beside the note, type: class-toggle }
+  - { id: ds-no-colony, title: No siphonophore, description: Clear the animal from the margin of the note, type: class-toggle }
+  - { id: ds-no-ping, title: Silent running, description: The sonar in the status bar and the graph stops, type: class-toggle }
+  - { id: ds-no-depths, title: No soundings, description: Hide the depths beside folders, type: class-toggle }
+  - { id: ds-asleep, title: Let her sleep, description: A new tab shows the lure and nothing else, type: class-toggle }
+  - { id: ds-wake, title: Length of the wake, description: How long a touched line keeps glowing, type: variable-number-slider, default: 2.6, min: 0.4, max: 8, step: 0.2, format: s }
+*/
+
+/* --- 1 Fonts ------------------------------------------------------------- */
+
+/*! Sansita Swashed: Copyright 2020 The Sansita Swashed Project Authors. Rosario: Copyright 2019 The Rosario Project Authors. Cabin: Copyright 2018 The Cabin Project Authors. Sometype Mono: Copyright 2018 The Sometype Mono Project Authors. All SIL Open Font License 1.1 (scripts.sil.org/OFL) */
+{{FONTS}}
+
+/* --- 2 Dials ------------------------------------------------------------- */
+
+body {
+  --ds-wake: 2.6s;                                          /* how long a touched line keeps glowing */
+
+  --ds-swash: "DS Sansita", "Segoe Script", Georgia, serif;
+  --ds-book: "DS Rosario", "Optima", "Candara", sans-serif;
+  --ds-plain: "DS Cabin", "Gill Sans", "Segoe UI", sans-serif;
+
+  --font-text-theme: var(--ds-book);
+  --font-interface-theme: var(--ds-plain);
+  --font-monospace-theme: "DS Sometype", ui-monospace, Menlo, Consolas, monospace;
+  --font-ui-smaller: 12px;
+  --font-ui-small: 13.5px;
+  --font-ui-medium: 14.5px;
+  --font-medium: 600;
+  --font-semibold: 600;
+  --line-height-normal: 1.65;
+  --bold-weight: 700;
+
+  --h1-font: var(--ds-swash); --h2-font: var(--ds-swash); --h3-font: var(--ds-swash);
+  --h4-font: var(--ds-swash); --h5-font: var(--ds-plain); --h6-font: var(--ds-plain);
+  --h1-weight: 400; --h2-weight: 400; --h3-weight: 400; --h4-weight: 400; --h5-weight: 600; --h6-weight: 600;
+  --h1-size: 2.3em;  --h1-line-height: 1.12;
+  --h2-size: 1.82em; --h2-line-height: 1.18;
+  --h3-size: 1.48em; --h3-line-height: 1.25;
+  --h4-size: 1.24em; --h4-line-height: 1.35;
+  --h5-size: 1em;    --h5-line-height: 1.5;
+  --h6-size: 0.9em;  --h6-line-height: 1.5;
+  --h1-color: var(--ds-bright); --h2-color: var(--ds-bright); --h3-color: var(--color-purple);
+  --h4-color: var(--text-accent); --h5-color: var(--ds-bright); --h6-color: var(--text-muted);
+  --inline-title-font: var(--ds-swash);
+  --inline-title-weight: 400;
+  --inline-title-size: 3.3em;
+  --inline-title-line-height: 1.02;
+  --inline-title-color: var(--ds-bright);
+
+  --radius-s: 6px; --radius-m: 10px; --radius-l: 14px; --radius-xl: 18px;
+  --button-radius: 99px;
+  --input-radius: 10px;
+  --tab-radius: 0; --tab-radius-active: 0; --tab-curve: 0px; --tab-outline-width: 0px;
+  --tab-divider-color: transparent;
+  --nav-item-radius: 10px;
+  --nav-item-weight-active: 600;
+  --icon-opacity: 1;
+
+  --checkbox-radius: 50%;
+  --checkbox-size: 17px;
+  --checkbox-color: transparent;
+  --checkbox-color-hover: transparent;
+  --checkbox-border-color: var(--text-faint);
+  --checkbox-border-color-hover: var(--text-accent);
+  --checkbox-marker-color: transparent;
+  --checklist-done-color: var(--text-muted);
+
+  --link-color: var(--text-accent);
+  --link-color-hover: var(--text-accent-hover);
+  --link-external-color: var(--text-accent);
+  --link-external-color-hover: var(--text-accent-hover);
+  --link-decoration-thickness: 1px;
+  --link-unresolved-color: var(--color-purple);
+  --link-unresolved-opacity: 1;
+  --link-unresolved-decoration-style: dotted;
+  --link-unresolved-decoration-color: var(--color-purple);
+  --caret-color: var(--text-accent);
+  --list-marker-color: var(--text-accent);
+  --background-modifier-border-focus: var(--text-accent);
+
+  --blockquote-border-thickness: 2px;
+  --blockquote-border-color: var(--color-purple);
+  --blockquote-color: var(--text-normal);
+  --blockquote-style: italic;
+  --callout-border-width: 0;
+  --callout-radius: 14px;
+  --callout-padding: 14px 20px 30px;
+  --callout-blend-mode: normal;
+  --callout-title-weight: 400;
+  --callout-content-padding: 0;
+
+  --code-normal: var(--text-normal);
+  --code-comment: var(--text-muted);
+  --code-keyword: var(--color-purple);
+  --code-tag: var(--color-red);
+  --code-function: var(--color-blue);
+  --code-property: var(--color-cyan);
+  --code-string: var(--color-green);
+  --code-value: var(--color-yellow);
+  --code-important: var(--color-pink);
+  --code-operator: var(--text-normal);
+  --code-punctuation: var(--text-muted);
+
+  --table-header-font: var(--ds-plain);
+  --table-header-weight: 600;
+  --table-header-color: var(--ds-bright);
+  --table-header-background: transparent;
+  --table-border-color: var(--background-modifier-border);
+  --table-header-border-color: var(--background-modifier-border-hover);
+
+  --graph-node: var(--color-cyan);
+  --graph-node-focused: var(--color-yellow);
+  --graph-node-tag: var(--color-purple);
+  --graph-node-attachment: var(--color-green);
+  --graph-node-unresolved: var(--text-faint);
+  --graph-line: var(--background-modifier-border-hover);
+  --graph-text: var(--text-normal);
+}
+
+/* --- 3 Palette: abyss blue, cyan glow, jellyfish violet ------------------------ */
+
+.theme-dark {
+  --accent-h: 176; --accent-s: 73%; --accent-l: 63%;
+  --ds-bright: #EAFBFC; --ds-glow: 92, 230, 220; --ds-page: #050C19; --ds-frame: #030813; --ds-blend: screen;
+  --ds-halo: 0 0 26px rgba(92, 230, 220, 0.42);
+  --ds-water: radial-gradient(90% 70% at 50% 0, #0C2440, transparent), linear-gradient(#071529, #030813);
+  --ds-wall: linear-gradient(#081A30, #040B19 55%, #02050C);
+  --ds-deeper: rgba(0, 0, 0, 0.2);
+
+  --color-base-00: #030813; --color-base-05: #040A16; --color-base-10: #050C19;
+  --color-base-20: #030813; --color-base-25: #0F2136; --color-base-30: #193149;
+  --color-base-35: #26435E; --color-base-40: #3D5E7B; --color-base-50: #7F9DB4;
+  --color-base-60: #8CA9BE; --color-base-70: #9CB7CA; --color-base-100: #D2E3EC;
+  --mono-100: #D2E3EC; --mono-rgb-100: 210, 227, 236;
+
+  --background-primary: #050C19;
+  --background-primary-alt: #0A1728;
+  --background-secondary: #030813;
+  --background-secondary-alt: #02050C;
+  --background-modifier-border: #193149;
+  --background-modifier-border-hover: #3D5E7B;
+  --background-modifier-hover: rgba(92, 230, 220, 0.1);
+  --background-modifier-form-field: #071324;
+  --text-normal: #D2E3EC;
+  --text-muted: #9CB7CA;
+  --text-faint: #7F9DB4;
+  --text-accent: #5CE6DC;
+  --text-accent-hover: #B4FFF6;
+  --text-error: #FF8A8F;
+  --text-on-accent: #021418;
+  --interactive-accent: #45D3CA;
+  --interactive-accent-hover: #7DF0E6;
+  --interactive-normal: #0F2136;
+  --interactive-hover: #193149;
+  --divider-color: #0F2136;
+  --text-selection: rgba(125, 110, 255, 0.36);
+  --text-highlight-bg: #8FF5E4;
+
+  --color-red: #FF8A8F;    --color-red-rgb: 255, 138, 143;
+  --color-orange: #FFB27A; --color-orange-rgb: 255, 178, 122;
+  --color-yellow: #E9D97A; --color-yellow-rgb: 233, 217, 122;
+  --color-green: #86E8A6;  --color-green-rgb: 134, 232, 166;
+  --color-cyan: #5CE6DC;   --color-cyan-rgb: 92, 230, 220;
+  --color-blue: #82BBFF;   --color-blue-rgb: 130, 187, 255;
+  --color-purple: #C2A6FF; --color-purple-rgb: 194, 166, 255;
+  --color-pink: #FF9BD2;   --color-pink-rgb: 255, 155, 210;
+{{DARK}}
+}
+
+.theme-light {
+  --accent-h: 203; --accent-s: 87%; --accent-l: 29%;
+  --ds-bright: #0C2230; --ds-glow: 14, 116, 168; --ds-page: #FBFDFE; --ds-frame: #DCE7ED; --ds-blend: multiply;
+  --ds-halo: none;
+  --ds-water: radial-gradient(75% 85% at 50% 40%, #FFFFFF, #EDF4F8 70%, #DFEAF0);
+  --ds-wall: linear-gradient(#E6EFF4, #D9E5EC);
+  --ds-deeper: rgba(14, 90, 140, 0.055);
+
+  --color-base-00: #FFFFFF; --color-base-05: #FBFDFE; --color-base-10: #F1F6F9;
+  --color-base-20: #DCE7ED; --color-base-25: #D2DFE7; --color-base-30: #BFD0DA;
+  --color-base-35: #A6BBC8; --color-base-40: #7C95A4; --color-base-50: #49616F;
+  --color-base-60: #405765; --color-base-70: #374D5A; --color-base-100: #14242E;
+  --mono-100: #14242E; --mono-rgb-100: 20, 36, 46;
+
+  --background-primary: #FBFDFE;
+  --background-primary-alt: #EDF4F7;
+  --background-secondary: #DCE7ED;
+  --background-secondary-alt: #D0DEE6;
+  --background-modifier-border: #BFD0DA;
+  --background-modifier-border-hover: #7C95A4;
+  --background-modifier-hover: rgba(14, 90, 140, 0.09);
+  --background-modifier-form-field: #FFFFFF;
+  --text-normal: #14242E;
+  --text-muted: #374D5A;
+  --text-faint: #49616F;
+  --text-accent: #0A568A;
+  --text-accent-hover: #063556;
+  --text-error: #A91C2C;
+  --text-on-accent: #FFFFFF;
+  --interactive-accent: #0A568A;
+  --interactive-accent-hover: #0D699F;
+  --interactive-normal: #FFFFFF;
+  --interactive-hover: #EDF4F7;
+  --divider-color: #A6BBC8;
+  --text-selection: rgba(176, 24, 122, 0.18);
+  --text-highlight-bg: #F6C6E4;
+
+  --color-red: #A91C2C;    --color-red-rgb: 169, 28, 44;
+  --color-orange: #8E3F08; --color-orange-rgb: 142, 63, 8;
+  --color-yellow: #655100; --color-yellow-rgb: 101, 81, 0;
+  --color-green: #11603F;  --color-green-rgb: 17, 96, 63;
+  --color-cyan: #075B68;   --color-cyan-rgb: 7, 91, 104;
+  --color-blue: #0A568A;   --color-blue-rgb: 10, 86, 138;
+  --color-purple: #951467; --color-purple-rgb: 149, 20, 103;
+  --color-pink: #9C1458;   --color-pink-rgb: 156, 20, 88;
+{{LIGHT}}
+}
+/* Style Settings switches that only need a picture taken away. */
+body.ds-no-colony { --ds-colony: none; }
+
+/* --- 4 Frame ----------------------------------------------------------------- */
+
+body {
+  --tab-container-background: var(--ds-frame);
+  --titlebar-background: var(--ds-frame);
+  --titlebar-background-focused: var(--ds-frame);
+  --titlebar-text-color: var(--text-muted);
+  --titlebar-text-color-focused: var(--text-normal);
+  --tab-background-active: transparent;
+  --tab-text-color: var(--text-muted);
+  --tab-text-color-active: var(--text-normal);
+  --tab-text-color-focused: var(--text-muted);
+  --tab-text-color-focused-active: var(--text-normal);
+  --tab-text-color-focused-active-current: var(--ds-bright);
+  --ribbon-background: var(--ds-frame);
+  --ribbon-background-collapsed: var(--ds-frame);
+  --status-bar-background: var(--ds-frame);
+  --status-bar-border-width: 0;
+  --status-bar-text-color: var(--text-muted);
+  --nav-item-color: var(--text-muted);
+  --nav-item-color-hover: var(--ds-bright);
+  --nav-item-color-active: var(--ds-bright);
+  --nav-item-background-hover: transparent;
+  --nav-item-background-active: transparent;
+  --nav-indentation-guide-color: var(--background-modifier-border-hover);
+  --file-header-background: var(--ds-frame);
+  --file-header-background-focused: var(--ds-frame);
+}
+
+/* The open tab has a lanternfish's belly: a row of lights, and a pulse that runs along it. */
+.workspace-tab-header::before,
+.workspace-tab-header .workspace-tab-header-inner::after { display: none !important; }
+.workspace .workspace-tab-header.is-active { background: transparent; box-shadow: none; }
+.mod-root .workspace-tab-header.is-active .workspace-tab-header-inner { overflow: visible; }
+.mod-root .workspace-tab-header.is-active::after {
+  content: "";
+  position: absolute;
+  z-index: -1;
+  inset: 0 0 -2px;
+  width: auto;
+  height: auto;
+  border-radius: 0;
+  clip-path: none;
+  box-shadow: none !important;
+  pointer-events: none;
+  opacity: 0;
+  background: radial-gradient(50% 85% at 50% 100%, rgba(var(--ds-glow), 0.34), transparent);
+}
+.mod-root .workspace-tabs.mod-active .workspace-tab-header.is-active::after { opacity: 1; }
+.mod-root .workspace-tab-header.is-active .workspace-tab-header-inner::before {
+  content: "";
+  position: absolute;
+  inset: auto 10px 1px;
+  height: 9px;
+  pointer-events: none;
+  background: linear-gradient(100deg, transparent 42%, var(--ds-bright) 50%, transparent 58%) 130% 0 / 300% 100% no-repeat, var(--text-accent);
+  -webkit-mask: var(--ds-row-belly) left center / auto 9px repeat-x;
+  mask: var(--ds-row-belly) left center / auto 9px repeat-x;
+}
+.mod-root .workspace-tabs:not(.mod-active) .workspace-tab-header.is-active .workspace-tab-header-inner::before { background: var(--text-faint); }
+.mod-root .workspace-tab-header.is-active .workspace-tab-header-inner-title { font-weight: 600; }
+body .workspace .mod-sidedock .workspace-tab-container-inner .workspace-tab-header.is-active,
+body .workspace .mod-sidedock .workspace-tab-header-container .workspace-tab-header.is-active { background-color: transparent; }
+.workspace .mod-sidedock .workspace-tab-header.is-active { --icon-color: var(--text-accent); --icon-color-active: var(--text-accent); --icon-color-focused: var(--text-accent); }
+.workspace .mod-sidedock .workspace-tab-header.is-active .workspace-tab-header-inner { background: radial-gradient(circle closest-side, rgba(var(--ds-glow), 0.26), transparent); }
+
+/* Sidebars: a chart of the trench. A jellyfish swims up it (section 8). */
+.workspace-split:is(.mod-left-split, .mod-right-split) .workspace-leaf { background: transparent; }
+.workspace-split:is(.mod-left-split, .mod-right-split) .workspace-leaf-content {
+  position: relative;
+  isolation: isolate;
+  background: var(--ds-trench) center / cover no-repeat, var(--ds-wall);
+}
+
+/* Touch a file or a folder and the water beside it lights, then fades behind you. */
+.nav-file-title, .nav-folder-title { position: relative; isolation: isolate; }
+.nav-file-title::after,
+.nav-folder-title::after {
+  content: "";
+  position: absolute;
+  z-index: -1;
+  inset: -3px -8px;
+  pointer-events: none;
+  opacity: 0;
+  background: rgb(var(--ds-glow));
+  -webkit-mask: var(--ds-wake-art) center / 100% 100% no-repeat, linear-gradient(to right, rgba(0, 0, 0, 0.24), transparent 80%);
+  mask: var(--ds-wake-art) center / 100% 100% no-repeat, linear-gradient(to right, rgba(0, 0, 0, 0.24), transparent 80%);
+}
+:is(.nav-file-title, .nav-folder-title):hover::after { opacity: 1; }
+.nav-file-title.is-active::after { opacity: 0.8; }
+.nav-file-title.is-active { box-shadow: inset 2px 0 0 var(--text-accent); border-radius: 0; }
+
+/* Folders are soundings. Each one inside another is a zone further down, and the water darkens. */
+.nav-folder-title-content { font-weight: 600; color: var(--text-normal); }
+.nav-folder > .nav-folder-children { background: var(--ds-deeper); border-radius: 0 0 10px 10px; }
+body:not(.ds-no-depths) .nav-folder-title-content { padding-inline-end: 58px; }
+body:not(.ds-no-depths) .nav-folder-title-content::after {
+  content: "200 m" / "";
+  position: absolute;
+  inset-inline-end: 8px;
+  font: 400 12px/1.5 var(--ds-plain);
+  font-variant-numeric: tabular-nums;
+  color: var(--text-faint);
+}
+body:not(.ds-no-depths) .nav-folder .nav-folder .nav-folder-title-content::after { content: "1,000 m" / ""; }
+body:not(.ds-no-depths) .nav-folder .nav-folder .nav-folder .nav-folder-title-content::after { content: "4,000 m" / ""; }
+body:not(.ds-no-depths) .nav-folder .nav-folder .nav-folder .nav-folder .nav-folder-title-content::after { content: "6,000 m" / ""; }
+body:not(.ds-no-depths) .nav-folder .nav-folder .nav-folder .nav-folder .nav-folder .nav-folder-title-content::after { content: "10,935 m" / ""; }
+
+.workspace-drawer-vault-name,
+.modal-title,
+.vertical-tab-header-group-title,
+.setting-item-heading .setting-item-name,
+.metadata-properties-title { font-family: var(--ds-swash); font-weight: 400; color: var(--ds-bright); }
+.modal-title { font-size: 1.9em; line-height: 1.12; }
+.setting-item-heading .setting-item-name { font-size: 1.35em; }
+.vertical-tab-header-group-title, .metadata-properties-title { font-size: 1.2em; }
+
+/* Status bar: an echo sounder. The specks are the scattering layer, which early sonar
+   crews took for the sea floor. It was animals. */
+.status-bar { align-items: center; padding: 3px 12px 3px 8px; border-radius: 14px 0 0 0; background: var(--ds-frame); box-shadow: 0 0 0 1px var(--background-modifier-border); }
+.status-bar::before {
+  content: "";
+  order: -1;
+  flex: 0 0 96px;
+  height: 24px;
+  margin-inline-end: 6px;
+  pointer-events: none;
+  background: var(--ds-echo) center / 96px 24px no-repeat;
+}
+.theme-light .status-bar::before { filter: brightness(0.5) saturate(1.4); }
+.status-bar::after {
+  content: "";
+  position: absolute;
+  z-index: -1;
+  left: -152px;
+  bottom: -146px;
+  width: 320px;
+  height: 320px;
+  border-radius: 50%;
+  pointer-events: none;
+  opacity: 0;
+  border: 1.5px solid rgb(var(--ds-glow));
+  box-shadow: inset 0 0 22px rgba(var(--ds-glow), 0.4);
+}
+@media (max-width: 640px) { .status-bar::before { display: none; } }
+
+.modal, .prompt, .menu, .suggestion-container, .popover.hover-popover {
+  border: 1px solid var(--background-modifier-border-hover);
+  box-shadow: 0 18px 60px rgba(0, 0, 0, 0.45);
+}
+.theme-dark :is(.modal, .prompt) { box-shadow: 0 18px 70px rgba(0, 0, 0, 0.6), 0 0 70px rgba(var(--ds-glow), 0.13); }
+.prompt { position: relative; padding-top: 14px; }
+.prompt::before {
+  content: "";
+  position: absolute;
+  inset: 5px 18px auto;
+  height: 9px;
+  pointer-events: none;
+  background: var(--text-accent);
+  -webkit-mask: var(--ds-row-belly) center / auto 9px repeat-x;
+  mask: var(--ds-row-belly) center / auto 9px repeat-x;
+}
+.suggestion-item.is-selected,
+.menu-item.selected:not(.is-warning) { background: linear-gradient(to right, rgba(var(--ds-glow), 0.22), rgba(var(--ds-glow), 0.05)); color: var(--ds-bright); }
+button:not(.clickable-icon) { box-shadow: 0 0 0 1px var(--background-modifier-border-hover); font-weight: 600; }
+.theme-dark .checkbox-container.is-enabled::after { background-color: #021418; }
+
+:is(button, a, .clickable-icon, .tree-item-self, .workspace-tab-header, .nav-action-button, input[type="checkbox"]):focus-visible {
+  outline: 2px solid var(--text-accent);
+  outline-offset: 2px;
+  box-shadow: none;
+}
+
+/* --- 5 Water --------------------------------------------------------------------- */
+
+.mod-root .view-header { border-bottom: 0; }
+.mod-root .view-header-title { font-weight: 600; }
+.mod-root .workspace-leaf-content[data-type="markdown"] > .view-content { position: relative; isolation: isolate; background: var(--ds-page); }
+
+/* There is no page, only water that clears where the words are. Down the margin runs a
+   siphonophore, the longest animal there is. Scroll, and you swim along it: it is always
+   exactly as long as your note. One layer of snow moves with you and one stays behind. */
+.mod-root .workspace-leaf-content[data-type="markdown"] > .view-content > .markdown-source-view > .cm-editor > .cm-scroller,
+.mod-root .workspace-leaf-content[data-type="markdown"] > .view-content > .markdown-reading-view > .markdown-preview-view {
+  background-color: transparent;
+  background-image:
+    var(--ds-colony),
+    linear-gradient(to right, transparent, var(--ds-page) 90px, var(--ds-page) calc(100% - 90px), transparent),
+    var(--ds-snow-near), var(--ds-snow-far), var(--ds-water);
+  background-position: calc(50% - var(--file-line-width) / 2 - 102px) top, center top, center top, center, center;
+  background-size: 150px 1350px, calc(var(--file-line-width) + 190px) 100%, 420px 600px, 420px 600px, 100% 100%, 100% 100%;
+  background-repeat: repeat-y, repeat-y, repeat, repeat, no-repeat, no-repeat;
+  background-attachment: local, scroll, local, scroll, scroll, scroll;
+}
+.mod-root .workspace-leaf-content[data-type="markdown"] > .view-content > .markdown-source-view:not(.is-readable-line-width) > .cm-editor > .cm-scroller,
+.mod-root .workspace-leaf-content[data-type="markdown"] > .view-content > .markdown-reading-view > .markdown-preview-view:not(.is-readable-line-width) { background: var(--ds-page); }
+
+/* The wake. The line you are on is lit; the ones you have left go out slowly. */
+body:not(.ds-still) .markdown-source-view.mod-cm6 .cm-contentContainer .cm-line { position: relative; }
+body:not(.ds-still) .markdown-source-view.mod-cm6 .cm-contentContainer .cm-line::after {
+  content: "";
+  position: absolute;
+  z-index: -1;
+  inset: -2px -30px;
+  pointer-events: none;
+  opacity: 0;
+  background: rgb(var(--ds-glow));
+  -webkit-mask: var(--ds-wake-art) center / 100% 46px repeat-y, linear-gradient(to right, transparent, rgba(0, 0, 0, 0.11) 30px, rgba(0, 0, 0, 0.11) calc(100% - 30px), transparent);
+  mask: var(--ds-wake-art) center / 100% 46px repeat-y, linear-gradient(to right, transparent, rgba(0, 0, 0, 0.11) 30px, rgba(0, 0, 0, 0.11) calc(100% - 30px), transparent);
+}
+body:not(.ds-still) .markdown-source-view.mod-cm6 .cm-focused .cm-contentContainer .cm-line.cm-active::after { opacity: 1; }
+
+/* New tab: a light in the dark. Go closer. */
+.mod-root .workspace-leaf-content[data-type="empty"], .mod-root .workspace-leaf-content[data-type="empty"] .view-content { background: #000000; }
+.mod-root .empty-state { justify-content: flex-end; background: #000000; }
+.mod-root .empty-state::before,
+.mod-root .empty-state::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  background: var(--ds-lure) center / cover no-repeat;
+}
+.mod-root .empty-state::after { background-image: var(--ds-angler); opacity: 0.08; }
+.mod-root .empty-state:hover::after { opacity: 1; }
+body.ds-asleep .mod-root .empty-state::after { display: none; }
+.theme-light .mod-root .workspace-leaf-content[data-type="empty"], .theme-light .mod-root .workspace-leaf-content[data-type="empty"] .view-content { background: var(--ds-page); }
+.theme-light .mod-root .empty-state { background: var(--ds-angler) center / cover no-repeat, var(--ds-water); }
+.theme-light .mod-root .empty-state::before, .theme-light .mod-root .empty-state::after { display: none; }
+.mod-root .empty-state-container { position: relative; z-index: 1; width: auto; max-width: 100%; margin: 0 0 52px; }
+.empty-state-title:empty { display: none; }
+.mod-root .empty-state .empty-state-action-list { flex-flow: row wrap; justify-content: center; gap: 10px; margin-top: 0; }
+.mod-root .empty-state .empty-state-action-list > .text-icon-button { flex: 0 0 auto; width: auto; background: var(--background-primary-alt); color: var(--ds-bright); border: 1px solid var(--background-modifier-border-hover); }
+.mod-root .empty-state .empty-state-action-list > .text-icon-button:hover { background: var(--interactive-hover); border-color: var(--text-accent); }
+
+/* Graph view: active sonar. Your notes are the contacts. */
+.workspace-leaf-content:is([data-type="graph"], [data-type="localgraph"]) > .view-content { position: relative; isolation: isolate; background: var(--ds-water); }
+.workspace-leaf-content:is([data-type="graph"], [data-type="localgraph"]) > .view-content::before,
+.workspace-leaf-content:is([data-type="graph"], [data-type="localgraph"]) > .view-content::after {
+  content: "";
+  position: absolute;
+  z-index: -1;
+  top: 2%;
+  left: 50%;
+  height: 96%;
+  aspect-ratio: 1;
+  translate: -50% 0;
+  border-radius: 50%;
+  pointer-events: none;
+  background: var(--ds-scope) center / 100% 100% no-repeat;
+}
+.workspace-leaf-content:is([data-type="graph"], [data-type="localgraph"]) > .view-content::after { inset-block: 3%; height: 94%; background: conic-gradient(transparent 62%, rgba(var(--ds-glow), 0.26)); }
+body.ds-no-ping .workspace-leaf-content:is([data-type="graph"], [data-type="localgraph"]) > .view-content::after { display: none; }
+
+/* --- 6 Headings ------------------------------------------------------------------ */
+
+.inline-title,
+.markdown-rendered :is(h1, h2, h3, h4),
+.markdown-source-view.mod-cm6 .cm-line:is(.HyperMD-header-1, .HyperMD-header-2, .HyperMD-header-3, .HyperMD-header-4) { text-wrap: balance; }
+.inline-title { padding-bottom: 0.3em; letter-spacing: -0.012em; text-shadow: var(--ds-halo); }
+
+/* --- 7 Marks ------------------------------------------------------------------------ */
+
+/* A rule is a chain of salps. */
+.markdown-rendered hr,
+.markdown-source-view.mod-cm6 hr { height: 40px; border: none; background: var(--ds-salps) center / auto 40px no-repeat; }
+
+:is(.markdown-rendered, .markdown-source-view.mod-cm6) :is(a.internal-link, a.external-link, .cm-hmd-internal-link .cm-underline, .cm-link .cm-underline) {
+  text-decoration-line: underline;
+  text-underline-offset: 3px;
+}
+.theme-dark :is(.markdown-rendered, .markdown-source-view.mod-cm6) :is(a.internal-link, a.external-link, .cm-hmd-internal-link .cm-underline, .cm-link .cm-underline):hover { text-shadow: 0 0 12px rgba(var(--ds-glow), 0.9); }
+.theme-light :is(.markdown-rendered, .markdown-source-view.mod-cm6) :is(a.internal-link, a.external-link, .cm-hmd-internal-link .cm-underline, .cm-link .cm-underline):hover { text-decoration-thickness: 2px; }
+
+.markdown-rendered mark,
+.markdown-source-view.mod-cm6 .cm-highlight { color: #06202A; background-color: var(--text-highlight-bg); padding: 0.05em 0.25em; border-radius: 5px; }
+:is(.markdown-rendered mark, .cm-highlight) a { color: #0A3F66; }
+.theme-dark :is(.markdown-rendered mark, .cm-highlight) { box-shadow: 0 0 14px rgba(var(--ds-glow), 0.4); }
+
+.markdown-rendered ul > li > .list-bullet::after,
+.markdown-source-view.mod-cm6 .cm-formatting-list-ul .list-bullet::after { width: 6px; height: 6px; border-radius: 50%; box-shadow: 0 0 8px 1px rgba(var(--ds-glow), 0.7); }
+
+/* Tags are animals. The first letter decides which, so a tag is the same creature everywhere. */
+:is(a.tag, .cm-hashtag) {
+  --ds-animal: var(--ds-tag-jelly);
+  --ds-light: var(--color-purple);
+}
+{{TAGS}}
+:is(a.tag, .cm-hashtag) {
+  --tag-color: var(--ds-light);
+  --tag-color-hover: var(--ds-bright);
+  --tag-background: color-mix(in srgb, var(--ds-light) 13%, var(--ds-page));
+  --tag-background-hover: color-mix(in srgb, var(--ds-light) 26%, var(--ds-page));
+  --tag-border-width: 1px;
+  --tag-border-color: color-mix(in srgb, var(--ds-light) 42%, var(--ds-page));
+  --tag-border-color-hover: var(--ds-light);
+  --tag-radius: 99px;
+  --tag-padding-x: 0.6em;
+  --tag-padding-y: 0.16em;
+  font-family: var(--ds-plain);
+  font-size: 0.86em;
+}
+:is(a.tag, .cm-hashtag-begin)::before {
+  content: "";
+  display: inline-block;
+  width: 1.05em;
+  height: 1.05em;
+  margin-inline-end: 0.3em;
+  vertical-align: -0.17em;
+  background: var(--ds-light);
+  -webkit-mask: var(--ds-animal) center / contain no-repeat;
+  mask: var(--ds-animal) center / contain no-repeat;
+}
+.theme-dark a.tag:hover { box-shadow: 0 0 16px color-mix(in srgb, var(--ds-light) 55%, transparent); }
+
+/* A finished task is a light left on. */
+input[type="checkbox"] { position: relative; overflow: visible; border-width: 1.5px; }
+input[type="checkbox"]:checked, input[type="checkbox"]:checked:hover { border-color: var(--text-accent); }
+input[type="checkbox"]:checked::after {
+  inset: 3px;
+  width: auto;
+  height: auto;
+  border-radius: 50%;
+  background: var(--text-accent);
+  -webkit-mask: none;
+  mask: none;
+  box-shadow: 0 0 10px 2px rgba(var(--ds-glow), 0.6);
+}
+
+/* Callouts carry photophores along the belly. Every kind has its own arrangement, as every
+   species of lanternfish does, so each can tell its own in the dark. */
+.callout {
+  position: relative;
+  background: color-mix(in srgb, var(--ds-tone) 8%, var(--ds-page));
+  box-shadow: inset 0 0 0 1px color-mix(in srgb, var(--ds-tone) 32%, var(--ds-page)), inset 0 -34px 34px -26px color-mix(in srgb, var(--ds-tone) 30%, transparent);
+}
+.callout::after {
+  content: "";
+  position: absolute;
+  inset: auto 20px 9px;
+  height: 12px;
+  pointer-events: none;
+  background: linear-gradient(100deg, transparent 40%, var(--ds-bright) 50%, transparent 60%) 130% 0 / 300% 100% no-repeat, var(--ds-tone);
+  -webkit-mask: var(--ds-row) left center / auto 12px space no-repeat;
+  mask: var(--ds-row) left center / auto 12px space no-repeat;
+}
+.callout .callout-icon, .callout .callout-icon .svg-icon { color: var(--ds-tone); }
+.callout .callout-title { font-family: var(--ds-swash); font-size: 1.28em; line-height: 1.25; color: var(--ds-tone); }
+
+.markdown-rendered pre { border: 1px solid var(--background-modifier-border); }
+.markdown-rendered table,
+.markdown-source-view.mod-cm6 .cm-table-widget table { font-variant-numeric: lining-nums tabular-nums; }
+
+/* --- 8 Motion ---------------------------------------------------------------------------
+   Most of it answers something you did. Only the jellyfish, the tab's pulse and the sonar
+   run by themselves, and all of it obeys "reduce motion". */
+
+@media (prefers-reduced-motion: no-preference) {
+  /* Wakes: on at once, out slowly */
+  body:not(.ds-still) .markdown-source-view.mod-cm6 .cm-contentContainer .cm-line::after { transition: opacity var(--ds-wake) cubic-bezier(0.2, 0.6, 0.4, 1); }
+  body:not(.ds-still) .markdown-source-view.mod-cm6 .cm-focused .cm-contentContainer .cm-line.cm-active::after { transition-duration: 90ms; }
+  :is(.nav-file-title, .nav-folder-title)::after { transition: opacity 1.7s cubic-bezier(0.2, 0.6, 0.4, 1); }
+  :is(.nav-file-title, .nav-folder-title):hover::after { transition-duration: 60ms; }
+
+  /* Typing stirs the line and a pause lets it settle. The editor swaps between two blinks each
+     time the caret moves, so a pair of matching animations starts again on every keystroke. */
+  body:not(.ds-still) .markdown-source-view.mod-cm6 .cm-focused .cm-scroller:has(> .cm-cursorLayer[style*="cm-blink;"]) .cm-contentContainer .cm-line.cm-active::after { animation: ds-stir-a 2.4s ease-out both; }
+  body:not(.ds-still) .markdown-source-view.mod-cm6 .cm-focused .cm-scroller:has(> .cm-cursorLayer[style*="cm-blink2"]) .cm-contentContainer .cm-line.cm-active::after { animation: ds-stir-b 2.4s ease-out both; }
+
+  /* Jellyfish: 28 pictures make one beat */
+  body:not(.ds-no-jelly) .workspace-split:is(.mod-left-split, .mod-right-split) .workspace-leaf-content::before,
+  body:not(.ds-no-jelly):has(.mod-left-split.is-sidedock-collapsed):has(.mod-right-split.is-sidedock-collapsed) .mod-root:not(:has(.workspace-split, .workspace-tabs ~ .workspace-tabs)) .workspace-leaf-content[data-type="markdown"] > .view-content:has(> :is(.markdown-source-view, .markdown-reading-view:not([style*="none"]) > .markdown-preview-view).is-readable-line-width)::after {
+    content: "";
+    position: absolute;
+    z-index: -1;
+    top: 0;
+    left: 44%;
+    width: 150px;
+    height: 270px;
+    pointer-events: none;
+    opacity: 0.58;
+    mix-blend-mode: var(--ds-blend);
+    background: var(--ds-jelly) 0 0 / 4200px 270px no-repeat;
+    animation: ds-swim 3.1s steps(28) infinite, ds-rise 84s linear -30s infinite;
+  }
+  body:not(.ds-no-jelly) .mod-root .workspace-leaf-content[data-type="markdown"] > .view-content::after { left: auto !important; right: 3%; z-index: 1 !important; opacity: 0.9 !important; }
+  @media (max-width: 1179px) { .mod-root .workspace-leaf-content[data-type="markdown"] > .view-content::after { display: none; } }
+
+  /* Tab, sonar, lure */
+  .mod-root .workspace-tabs.mod-active .workspace-tab-header.is-active .workspace-tab-header-inner::before { animation: ds-run 5s cubic-bezier(0.4, 0, 0.5, 1) infinite; }
+  .mod-root .workspace-tabs.mod-active .workspace-tab-header.is-active::after { animation: ds-swell 5s ease-in-out infinite; }
+  body:not(.ds-no-ping) .status-bar::after { animation: ds-ping 7s cubic-bezier(0.1, 0.6, 0.4, 1) infinite; }
+  body:not(.ds-no-ping) .status-bar::before { animation: ds-answer 7s linear infinite; }
+  body:not(.ds-no-ping) .workspace-leaf-content:is([data-type="graph"], [data-type="localgraph"]) > .view-content::after { animation: ds-sweep 9s linear infinite; }
+  .mod-root .empty-state::before { animation: ds-lure 6s ease-in-out infinite; }
+  .mod-root .empty-state::after { transition: opacity 1.4s ease-in; }
+  .mod-root .empty-state:hover::after { transition: opacity 2.4s cubic-bezier(0.5, 0, 0.3, 1) 0.35s; }
+
+  /* Answers to the pointer */
+  .callout:hover::after { animation: ds-run 1.1s ease-in-out; }
+  .prompt::before { animation: ds-light-up 420ms ease-out; }
+  input[type="checkbox"]:checked::after { animation: ds-flash 520ms ease-out; }
+  .nav-file-title-content, .nav-folder-title-content { transition: color 140ms ease-out; }
+  button:not(.clickable-icon) { transition: background-color 160ms ease-out, transform 90ms ease-out; }
+  button:not(.clickable-icon):active { transform: scale(0.98); }
+}
+
+@keyframes ds-stir-a { 0%, 12% { opacity: 1; } 100% { opacity: 0.42; } }
+@keyframes ds-stir-b { 0%, 12% { opacity: 1; } 100% { opacity: 0.42; } }
+@keyframes ds-swim { to { background-position: -4200px 0; } }
+@keyframes ds-rise {
+  from { transform: translate3d(0, 104vh, 0) rotate(5deg); }
+  25% { transform: translate3d(-34px, 70vh, 0) rotate(-4deg); }
+  50% { transform: translate3d(10px, 34vh, 0) rotate(6deg); }
+  75% { transform: translate3d(-26px, 0, 0) rotate(-3deg); }
+  to { transform: translate3d(6px, -300px, 0) rotate(5deg); }
+}
+@keyframes ds-run { 0% { background-position: 130% 0, 0 0; } 55%, 100% { background-position: -30% 0, 0 0; } }
+@keyframes ds-swell { 0%, 60%, 100% { opacity: 0.6; } 25% { opacity: 1; } }
+@keyframes ds-ping { 0% { opacity: 0.75; transform: scale(0.03); } 45%, 100% { opacity: 0; transform: scale(1); } }
+@keyframes ds-answer { 0%, 12%, 100% { opacity: 0.6; } 24% { opacity: 1; } }
+@keyframes ds-sweep { to { transform: rotate(360deg); } }
+@keyframes ds-lure { 0%, 100% { opacity: 0.8; transform: none; } 30% { opacity: 1; } 50% { opacity: 0.62; transform: translate3d(0, 7px, 0); } 78% { opacity: 0.95; } }
+@keyframes ds-light-up { from { clip-path: inset(0 50%); } to { clip-path: inset(0); } }
+@keyframes ds-flash { 0% { transform: scale(0.2); box-shadow: 0 0 0 0 rgba(var(--ds-glow), 0.9); } 40% { transform: scale(1.35); box-shadow: 0 0 22px 9px rgba(var(--ds-glow), 0.6); } 100% { transform: none; } }
+
+@media print {
+  .view-content::after, .cm-line::after { display: none !important; }
+}
+
+/* --- 9 Artwork: generated by source/DeepSeaBioluminescence/build.py -------------------- */
+
+body {
+{{SHARED}}
+}
+{{ROWS}}

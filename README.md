@@ -5,7 +5,7 @@ An Obsidian theme after Jackson Pollock's black pourings of 1951. Notes are raw 
 ![Light mode](images/light.png)
 ![Dark mode](images/dark.png)
 
-This folder is both the repository and an Obsidian vault for working on the theme. It holds six themes: MyCustomTheme1, [RalphSteadman](#ralphsteadman), [RumpusAndPip](#rumpusandpip), [Emberdeep](#emberdeep), [Abyssal Span](#abyssal-span-ember--shadow) and [Apollo 11](#apollo-11-tranquility-base). Open it as a vault and Emberdeep is on; switch in **Settings → Appearance → Themes**.
+This folder is both the repository and an Obsidian vault for working on the theme. It holds seven themes: MyCustomTheme1, [RalphSteadman](#ralphsteadman), [RumpusAndPip](#rumpusandpip), [Emberdeep](#emberdeep), [Abyssal Span](#abyssal-span-ember--shadow), [Apollo 11](#apollo-11-tranquility-base) and [Deep Sea](#deep-sea-bioluminescence). Open it as a vault and Emberdeep is on; switch in **Settings → Appearance → Themes**.
 
 ## Install in another vault
 
@@ -258,3 +258,51 @@ Edit `theme.src.css` (styles) or `art.py` (drawings) in `source/Apollo11Tranquil
 - Tested on Obsidian 1.16.2 for macOS. Not tested on phones or tablets, or with community plugins, including Style Settings.
 
 The terrain is invented, not a map of the landing site. This is an unofficial theme, not connected with NASA. The embedded fonts (Jost, Libre Franklin, B612, B612 Mono and DSEG7) are under the [SIL Open Font License](source/Apollo11TranquilityBase/fonts/LICENSE).
+
+---
+
+# Deep Sea: Bioluminescence
+
+In the deep sea, light is what happens when something is touched. Typing stirs the line you are on, and lines and files you have just left keep glowing for a moment behind you. Light mode shows the same animals as a laboratory does, cleared and stained on a light table.
+
+![Dark mode, with the cursor's line lit and a siphonophore in the margin](images/deep-sea-dark.png)
+![Light mode, with the animals stained blue and magenta](images/deep-sea-light.png)
+![The new tab screen: an anglerfish lit by her own lure](images/deep-sea-new-tab.png)
+
+## Install Deep Sea
+
+1. Copy `.obsidian/themes/DeepSeaBioluminescence` into your vault's `.obsidian/themes` folder.
+2. Choose **DeepSeaBioluminescence** in **Settings → Appearance → Themes**.
+
+The folder must keep that name. Obsidian skips a theme whose folder and `manifest.json` names differ.
+
+## What lives in Deep Sea
+
+| Where | What happens |
+|---|---|
+| The line you are on | Each keystroke brightens it and a pause lets it settle. When you leave, it fades over 2.6 seconds. |
+| Beside a note | A siphonophore, a colony that can outgrow a blue whale, runs the whole length of the note. Scroll to swim along it. |
+| File explorer | A chart of the trench. Folders inside folders are deeper zones, from 200 m down to 10,935 m, and the water darkens. Files glow as you pass over them. |
+| Sidebars | A jellyfish swims up through the chart. Close both sidebars and it swims beside the note instead. |
+| Tags | Each is one of five animals, chosen by its first letter, so a tag is always the same creature. |
+| Callouts | Every kind has its own row of lights, as lanternfish species do. Point at one and a pulse runs along it. |
+| Active tab | A row of lights with a pulse travelling along it |
+| Status bar and graph view | An echo sounder that pings every 7 seconds, and a sonar screen with your notes as the contacts |
+| New tab (dark mode) | A small light. Move the pointer closer and wait. |
+
+With "reduce motion" on in your system settings, nothing moves by itself and the glow comes and goes without fading.
+
+With the Style Settings plugin you can still the water, remove the jellyfish or the siphonophore, silence the sonar, hide the depths, let the anglerfish sleep, or change how long the wake lasts (0.4 to 8 seconds).
+
+## Change Deep Sea
+
+Edit `theme.src.css` (styles) or `art.py` (drawings) in `source/DeepSeaBioluminescence`, then run `python3 source/DeepSeaBioluminescence/build.py`. The jellyfish, siphonophore and anglerfish come from `animals.html`. To change one, edit it, open it in Chrome, click each picture to save it into `specimens/`, and build again.
+
+## Deep Sea limits
+
+- The siphonophore needs space beside the text. Narrow panes, and notes with **Readable line length** off, show plain water.
+- The jellyfish beside a note needs a single pane, in a window at least 1,180 pixels wide.
+- The depths come from how far a folder is nested. They don't measure anything.
+- Tested on Obsidian 1.16.2 for macOS. Not tested on phones or tablets, or with community plugins, including Style Settings.
+
+The artwork is original. The embedded fonts (Sansita Swashed, Rosario, Cabin and Sometype Mono) are under the [SIL Open Font License](source/DeepSeaBioluminescence/fonts/LICENSE).
