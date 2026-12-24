@@ -5,7 +5,7 @@ An Obsidian theme after Jackson Pollock's black pourings of 1951. Notes are raw 
 ![Light mode](images/light.png)
 ![Dark mode](images/dark.png)
 
-This folder is both the repository and an Obsidian vault for working on the theme. It holds five themes: MyCustomTheme1, [RalphSteadman](#ralphsteadman), [RumpusAndPip](#rumpusandpip), [Emberdeep](#emberdeep) and [Abyssal Span](#abyssal-span-ember--shadow). Open it as a vault and RumpusAndPip is on; switch in **Settings → Appearance → Themes**.
+This folder is both the repository and an Obsidian vault for working on the theme. It holds five themes: MyCustomTheme1, [RalphSteadman](#ralphsteadman), [RumpusAndPip](#rumpusandpip), [Emberdeep](#emberdeep) and [Abyssal Span](#abyssal-span-ember--shadow). Open it as a vault and Emberdeep is on; switch in **Settings → Appearance → Themes**.
 
 ## Install in another vault
 
