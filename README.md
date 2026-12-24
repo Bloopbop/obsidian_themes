@@ -5,7 +5,7 @@ An Obsidian theme after Jackson Pollock's black pourings of 1951. Notes are raw 
 ![Light mode](images/light.png)
 ![Dark mode](images/dark.png)
 
-This folder is both the repository and an Obsidian vault for working on the theme. It holds three themes: MyCustomTheme1, [RalphSteadman](#ralphsteadman) and [RumpusAndPip](#rumpusandpip). Open it as a vault and RumpusAndPip is on; switch in **Settings → Appearance → Themes**.
+This folder is both the repository and an Obsidian vault for working on the theme. It holds four themes: MyCustomTheme1, [RalphSteadman](#ralphsteadman), [RumpusAndPip](#rumpusandpip) and [Emberdeep](#emberdeep). Open it as a vault and RumpusAndPip is on; switch in **Settings → Appearance → Themes**.
 
 ## Install in another vault
 
@@ -112,3 +112,51 @@ Edit `source/RumpusAndPip/theme.src.css` (styles), `cast.py` (the characters) or
 - Tested on Obsidian 1.16.2 for macOS. Not tested on phones or tablets, or with community plugins, including Style Settings.
 
 The characters and artwork are original. The embedded fonts (Shrikhand, Bitter and Grandstander) are under the [SIL Open Font License](source/RumpusAndPip/fonts/LICENSE).
+
+---
+
+# Emberdeep
+
+An Obsidian theme set on the last bridge over an abandoned foundry-mine. The view header is the roadway, your note is a pier of the bridge, and the chasm shows on either side. Charcoal, silver and ember; the text only ever sits on solid stone.
+
+![Dark mode, with the Kilnwyrm passing behind a note](images/emberdeep-dark.png)
+![Light mode](images/emberdeep-light.png)
+![New tab, with the whole bridge](images/emberdeep-new-tab.png)
+
+## Install Emberdeep
+
+1. Copy `.obsidian/themes/Emberdeep` into your vault's `.obsidian/themes` folder. Keep the folder name, or Obsidian won't list the theme.
+2. Choose **Emberdeep** in **Settings → Appearance → Themes**.
+3. Clear any **Text font** and **Interface font** on the same page to see the theme's own lettering.
+
+## What moves
+
+| Where | What happens |
+|---|---|
+| Both sidebars closed | The Kilnwyrm, a stone serpent with a coal fire inside, dives through the chasm behind the note |
+| Open tab | Its lantern pulses |
+| Sidebars | Embers rise |
+| Scrolling down a note | The chasm glows hotter the deeper you read |
+| Pointing at the status bar | Soot-newts look over the edge and blink |
+| Pointing at a callout | Light runs along its lintel, which spells the callout's type in masons' marks |
+
+It all stops if your system is set to reduce motion. The [Style Settings](https://github.com/mgmeyers/obsidian-style-settings) plugin gives you these controls:
+
+| Setting | Controls |
+|---|---|
+| Let the Kilnwyrm sleep | Nothing passes behind the note |
+| Damp the embers | No sparks in the sidebars |
+| Steady lantern | The open tab glows without pulsing |
+| Fill in the chasm | Plain stone from edge to edge behind notes |
+| Time between dives | Seconds from one Kilnwyrm to the next, 90 by default |
+
+## Change Emberdeep
+
+Edit `source/Emberdeep/theme.src.css` (styles) or `art.py` (everything drawn), then run `python3 source/Emberdeep/build.py`. It needs only Python 3.8 or later.
+
+## Emberdeep limits
+
+- The chasm and the Kilnwyrm need space beside the text. Narrow panes, and notes with **Readable line length** off, show plain stone.
+- Tested on Obsidian 1.16.2 for macOS. Not tested on phones or tablets, or with community plugins, including Style Settings.
+
+The setting, creatures, masons' marks and artwork are original. The embedded fonts (Grenze, Faustina and Alegreya Sans) are under the [SIL Open Font License](source/Emberdeep/fonts/LICENSE).

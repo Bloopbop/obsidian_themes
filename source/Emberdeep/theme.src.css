@@ -1,0 +1,620 @@
+/* ==========================================================================
+   Emberdeep: the last span over an abandoned foundry-mine
+   The setting, the Kilnwyrm and the masons' marks are original.
+
+   1 Fonts       4 Frame: tabs, sidebars, status    7 Marks: callouts, lists, code
+   2 Dials       5 Bridge: header, pier, chasm      8 Motion
+   3 Palette     6 Headings                         9 Artwork (generated)
+
+   How it is built: the view header is the roadway, the note is a pier of the
+   bridge, and the chasm shows either side. Text only ever sits on solid stone.
+   Silver is anything cut or carried by people. Ember is anything alive.
+   Everything is embedded. Nothing loads from the network.
+   ========================================================================== */
+
+/* @settings
+name: Emberdeep
+id: emberdeep
+settings:
+  - { id: ed-no-wyrm, title: Let the Kilnwyrm sleep, description: Nothing passes behind the note, type: class-toggle }
+  - { id: ed-no-embers, title: Damp the embers, description: No sparks in the sidebars, type: class-toggle }
+  - { id: ed-steady, title: Steady lantern, description: The open tab glows without pulsing, type: class-toggle }
+  - { id: ed-solid, title: Fill in the chasm, description: Plain stone from edge to edge behind notes, type: class-toggle }
+  - { id: ed-dive, title: Time between dives, description: Seconds from one Kilnwyrm to the next while both sidebars are closed, type: variable-number-slider, default: 90, min: 30, max: 600, step: 10, format: s }
+*/
+
+/* --- 1 Fonts ------------------------------------------------------------- */
+
+/*! Grenze: Copyright 2019 The Grenze Project Authors. Faustina: Copyright 2019 The Faustina Project Authors. Alegreya Sans: Copyright 2013 The Alegreya Sans Project Authors. All SIL Open Font License 1.1 (scripts.sil.org/OFL) */
+{{FONTS}}
+
+/* --- 2 Dials ------------------------------------------------------------- */
+
+body {
+  --ed-dive: 90s;                                         /* one Kilnwyrm to the next */
+  --ed-pier: calc(var(--file-line-width) + 136px);        /* width of the stone under a note */
+
+  --ed-chisel: "ED Grenze", "Hoefler Text", Georgia, serif;
+  --ed-read: "ED Faustina", Charter, Georgia, serif;
+  --ed-plain: "ED Alegreya Sans", "Gill Sans", "Segoe UI", sans-serif;
+
+  --font-text-theme: var(--ed-read);
+  --font-interface-theme: var(--ed-plain);
+  --font-monospace-theme: ui-monospace, "SF Mono", Menlo, Consolas, monospace;
+  --font-ui-smaller: 13px;
+  --font-ui-small: 14.5px;
+  --font-ui-medium: 16px;
+  --line-height-normal: 1.6;
+  --bold-weight: 700;
+
+  --h1-font: var(--ed-chisel); --h2-font: var(--ed-chisel); --h3-font: var(--ed-chisel);
+  --h4-font: var(--ed-chisel); --h5-font: var(--ed-plain); --h6-font: var(--ed-plain);
+  --h1-weight: 600; --h2-weight: 600; --h3-weight: 600; --h4-weight: 600; --h5-weight: 700; --h6-weight: 700;
+  --h1-size: 2.5em;  --h1-line-height: 1.1;
+  --h2-size: 1.95em; --h2-line-height: 1.15;
+  --h3-size: 1.55em; --h3-line-height: 1.2;
+  --h4-size: 1.28em; --h4-line-height: 1.3;
+  --h5-size: 1.08em; --h5-line-height: 1.4;
+  --h6-size: 1em;    --h6-line-height: 1.4;
+  --h1-color: var(--ed-silver); --h2-color: var(--ed-silver); --h3-color: var(--ed-silver);
+  --h4-color: var(--ed-silver); --h5-color: var(--text-normal); --h6-color: var(--text-muted);
+  --inline-title-font: var(--ed-chisel);
+  --inline-title-weight: 600;
+  --inline-title-size: 3.1em;
+  --inline-title-line-height: 1.02;
+  --inline-title-color: var(--ed-silver);
+
+  /* Cut stone: corners are taken off, not rounded. */
+  --radius-s: 2px; --radius-m: 3px; --radius-l: 4px; --radius-xl: 6px;
+  --button-radius: 2px;
+  --input-radius: 2px;
+  --tab-radius: 0; --tab-radius-active: 0; --tab-curve: 0px; --tab-outline-width: 0px;
+  --tab-divider-color: transparent;
+  --nav-item-radius: 0;
+  --nav-item-weight-active: 700;
+  --icon-opacity: 1;
+
+  --checkbox-radius: 1px;
+  --checkbox-size: 17px;
+  --checkbox-color: transparent;
+  --checkbox-color-hover: transparent;
+  --checkbox-border-color: var(--ed-vein);
+  --checkbox-border-color-hover: var(--text-accent);
+  --checkbox-marker-color: transparent;
+  --checklist-done-color: var(--text-muted);
+
+  --link-color: var(--text-accent);
+  --link-color-hover: var(--text-accent-hover);
+  --link-decoration-thickness: 1px;
+  --link-unresolved-color: var(--text-muted);
+  --link-unresolved-opacity: 1;
+  --link-unresolved-decoration-style: dashed;
+  --link-unresolved-decoration-color: var(--text-muted);
+  --caret-color: var(--ed-ember);
+  --list-marker-color: var(--ed-vein);
+  --background-modifier-border-focus: var(--ed-vein);
+
+  --tag-color: var(--ed-silver);
+  --tag-color-hover: var(--text-accent);
+  --tag-background: var(--ed-plate);
+  --tag-background-hover: var(--ed-plate);
+  --tag-border-width: 0px;
+  --tag-radius: 0;
+  --tag-padding-x: 0.75em;
+
+  --blockquote-border-thickness: 0;
+  --blockquote-color: var(--text-normal);
+  --callout-border-width: 0;
+  --callout-radius: 0;
+  --callout-padding: 30px 18px 14px;
+  --callout-blend-mode: normal;
+  --callout-title-weight: 600;
+  --callout-content-padding: 0;
+
+  --code-normal: var(--text-normal);
+  --code-comment: var(--text-muted);
+  --code-keyword: var(--color-orange);
+  --code-tag: var(--color-red);
+  --code-function: var(--color-cyan);
+  --code-property: var(--color-blue);
+  --code-string: var(--color-green);
+  --code-value: var(--color-yellow);
+  --code-important: var(--color-pink);
+  --code-operator: var(--text-normal);
+  --code-punctuation: var(--text-muted);
+
+  --table-header-font: var(--ed-plain);
+  --table-header-weight: 700;
+  --table-header-color: var(--ed-silver);
+  --table-header-background: var(--ed-plate);
+  --table-border-color: var(--background-modifier-border);
+  --table-header-border-color: var(--background-modifier-border);
+
+  --graph-node: var(--ed-vein);
+  --graph-node-focused: var(--ed-ember);
+  --graph-node-tag: var(--color-orange);
+  --graph-node-attachment: var(--color-cyan);
+  --graph-node-unresolved: var(--text-faint);
+  --graph-line: var(--background-modifier-border-hover);
+}
+
+/* --- 3 Palette: charcoal, silver, ember ------------------------------------
+   Dark is the deep of the mine. Light is the same bridge on a morning when the
+   roof has fallen in and the mist has come down.                              */
+
+.theme-dark {
+  --accent-h: 26; --accent-s: 100%; --accent-l: 66%;
+  --ed-silver: #DCE6EE; --ed-vein: #8C9AA6; --ed-ember: #FF7A2A; --ed-heart: #FFC68A;
+  --ed-plate: #2E343A; --ed-stone: #23272C; --ed-wall: #15171A; --ed-void: #0B0C0F;
+  --ed-lit: rgba(255, 255, 255, 0.11); --ed-shade: rgba(0, 0, 0, 0.6);
+  --ed-lamp: 214, 230, 242;
+
+  --color-base-00: #1B1E22; --color-base-05: #1F2327; --color-base-10: #23272C;
+  --color-base-20: #15171A; --color-base-25: #2A2F34; --color-base-30: #394047;
+  --color-base-35: #48515A; --color-base-40: #5C6771; --color-base-50: #93A0AB;
+  --color-base-60: #A5B0BA; --color-base-70: #B4BEC7; --color-base-100: #D9DFE4;
+  --mono-100: #D9DFE4; --mono-rgb-100: 217, 223, 228;
+
+  --background-primary: #23272C;
+  --background-primary-alt: #1B1E22;
+  --background-secondary: #15171A;
+  --background-secondary-alt: #0F1013;
+  --background-modifier-border: #3E464E;
+  --background-modifier-border-hover: #56616B;
+  --background-modifier-hover: rgba(220, 230, 238, 0.08);
+  --background-modifier-form-field: #1B1E22;
+  --text-normal: #D9DFE4;
+  --text-muted: #B0BAC3;
+  --text-faint: #93A0AB;
+  --text-accent: #FF9E5C;
+  --text-accent-hover: #FFC68A;
+  --text-error: #FF8A7A;
+  --text-on-accent: #1A0D05;
+  --interactive-accent: #FF9450;
+  --interactive-accent-hover: #FFB27C;
+  --interactive-normal: #333A41;
+  --interactive-hover: #414A52;
+  --divider-color: #0B0C0F;
+  --text-selection: rgba(255, 122, 42, 0.3);
+  --text-highlight-bg: #FF9E4D;
+
+  --color-red: #FF8A7A;    --color-red-rgb: 255, 138, 122;
+  --color-orange: #FF9E5C; --color-orange-rgb: 255, 158, 92;
+  --color-yellow: #EBC46A; --color-yellow-rgb: 235, 196, 106;
+  --color-green: #A9C692;  --color-green-rgb: 169, 198, 146;
+  --color-cyan: #8CCAC9;   --color-cyan-rgb: 140, 202, 201;
+  --color-blue: #9DBFE0;   --color-blue-rgb: 157, 191, 224;
+  --color-purple: #BFB0DE; --color-purple-rgb: 191, 176, 222;
+  --color-pink: #E8A5B5;   --color-pink-rgb: 232, 165, 181;
+{{DARK}}
+}
+
+.theme-light {
+  --accent-h: 19; --accent-s: 88%; --accent-l: 33%;
+  --ed-silver: #2B343C; --ed-vein: #5F6E7A; --ed-ember: #D9520E; --ed-heart: #A33A06;
+  --ed-plate: #D5DCE1; --ed-stone: #EBEDEE; --ed-wall: #CDD5DB; --ed-void: #BAC5CD;
+  --ed-lit: rgba(255, 255, 255, 0.95); --ed-shade: rgba(43, 52, 60, 0.26);
+  --ed-lamp: 255, 255, 255;
+
+  --color-base-00: #EBEDEE; --color-base-05: #E6E9EB; --color-base-10: #E0E5E8;
+  --color-base-20: #CDD5DB; --color-base-25: #C3CCD3; --color-base-30: #B4BFC7;
+  --color-base-35: #9FACB6; --color-base-40: #82909B; --color-base-50: #55626D;
+  --color-base-60: #4A5661; --color-base-70: #414C56; --color-base-100: #1D2329;
+  --mono-100: #1D2329; --mono-rgb-100: 29, 35, 41;
+
+  --background-primary: #EBEDEE;
+  --background-primary-alt: #DFE4E7;
+  --background-secondary: #CDD5DB;
+  --background-secondary-alt: #C1CBD2;
+  --background-modifier-border: #B4BFC7;
+  --background-modifier-border-hover: #8F9CA7;
+  --background-modifier-hover: rgba(29, 35, 41, 0.08);
+  --background-modifier-form-field: #F6F7F8;
+  --text-normal: #1D2329;
+  --text-muted: #414C56;
+  --text-faint: #4C5964;
+  --text-accent: #9A3504;
+  --text-accent-hover: #6F2400;
+  --text-error: #A11C1C;
+  --text-on-accent: #FFFFFF;
+  --interactive-accent: #9A3504;
+  --interactive-accent-hover: #7A2802;
+  --interactive-normal: #F6F7F8;
+  --interactive-hover: #FFFFFF;
+  --divider-color: #9FACB6;
+  --text-selection: rgba(217, 82, 14, 0.22);
+  --text-highlight-bg: #FFBF85;
+
+  --color-red: #A11C1C;    --color-red-rgb: 161, 28, 28;
+  --color-orange: #9A3504; --color-orange-rgb: 154, 53, 4;
+  --color-yellow: #6F5200; --color-yellow-rgb: 111, 82, 0;
+  --color-green: #3C5E26;  --color-green-rgb: 60, 94, 38;
+  --color-cyan: #115E62;   --color-cyan-rgb: 17, 94, 98;
+  --color-blue: #23527F;   --color-blue-rgb: 35, 82, 127;
+  --color-purple: #57408A; --color-purple-rgb: 87, 64, 138;
+  --color-pink: #92304F;   --color-pink-rgb: 146, 48, 79;
+{{LIGHT}}
+}
+
+/* --- 4 Frame ----------------------------------------------------------------- */
+
+body {
+  --tab-container-background: var(--ed-wall);
+  --titlebar-background: var(--ed-wall);
+  --titlebar-background-focused: var(--ed-wall);
+  --titlebar-text-color: var(--text-muted);
+  --titlebar-text-color-focused: var(--text-normal);
+  --tab-background-active: transparent;
+  --tab-text-color: var(--text-muted);
+  --tab-text-color-active: var(--text-normal);
+  --tab-text-color-focused: var(--text-muted);
+  --tab-text-color-focused-active: var(--text-normal);
+  --tab-text-color-focused-active-current: var(--ed-silver);
+  --ribbon-background: var(--ed-wall);
+  --ribbon-background-collapsed: var(--ed-wall);
+  --status-bar-background: var(--ed-void);
+  --status-bar-border-width: 0;
+  --status-bar-text-color: var(--text-muted);
+  --nav-item-color: var(--text-muted);
+  --nav-item-color-hover: var(--text-normal);
+  --nav-item-color-active: var(--ed-silver);
+  --nav-item-background-hover: transparent;
+  --nav-item-background-active: transparent;
+  --nav-indentation-guide-color: var(--background-modifier-border);
+}
+
+/* The open tab carries the lantern. Its light falls on the roadway below. */
+.workspace-tab-header::before,
+.workspace-tab-header .workspace-tab-header-inner::after { display: none !important; }
+.workspace .workspace-tab-header.is-active { background: transparent; box-shadow: none; }
+.mod-root .workspace-tab-header.is-active::after {
+  content: "";
+  position: absolute;
+  z-index: -1;
+  inset: -6px -26px 0;
+  pointer-events: none;
+  opacity: 0.55;
+  background: radial-gradient(58% 100% at 50% 100%, rgba(var(--ed-lamp), 0.5), rgba(var(--ed-lamp), 0.16) 46%, transparent 100%);
+}
+.mod-root .workspace-tabs.mod-active .workspace-tab-header.is-active::after { opacity: 0.9; }
+.mod-root .workspace-tab-header.is-active .workspace-tab-header-inner::before {
+  content: "";
+  flex: 0 0 auto;
+  width: 14px;
+  height: 18px;
+  margin-inline-end: 7px;
+  background: var(--ed-silver);
+  -webkit-mask: var(--ed-lantern) center / contain no-repeat;
+  mask: var(--ed-lantern) center / contain no-repeat;
+}
+.theme-dark .mod-root .workspace-tab-header.is-active .workspace-tab-header-inner { background: linear-gradient(to top, rgba(var(--ed-lamp), 0.16), transparent); box-shadow: inset 0 -2px 0 var(--ed-silver); }
+.theme-light .mod-root .workspace-tab-header.is-active .workspace-tab-header-inner { background: linear-gradient(to top, #fff, rgba(255, 255, 255, 0.25)); box-shadow: inset 0 -2px 0 var(--ed-vein); }
+.mod-root .workspace-tab-header.is-active .workspace-tab-header-inner-title { font-weight: 700; }
+.workspace .mod-sidedock .workspace-tab-header.is-active { --icon-color: var(--ed-silver); --icon-color-active: var(--ed-silver); --icon-color-focused: var(--ed-silver); }
+.workspace .mod-sidedock .workspace-tab-header.is-active .workspace-tab-header-inner { background: transparent; box-shadow: inset 0 -2px 0 var(--ed-vein); }
+
+/* Sidebars: worked rock, with sparks rising through it (section 8). */
+.workspace-split:is(.mod-left-split, .mod-right-split) .workspace-leaf { background: transparent; }
+.workspace-split:is(.mod-left-split, .mod-right-split) .workspace-leaf-content {
+  isolation: isolate;
+  background: linear-gradient(to top, color-mix(in srgb, var(--ed-ember) 13%, transparent), transparent 34%);
+}
+.nav-folder-title-content,
+.workspace-drawer-vault-name,
+.modal-title,
+.vertical-tab-header-group-title,
+.setting-item-heading .setting-item-name,
+.metadata-properties-title,
+.empty-state-title { font-family: var(--ed-chisel); font-weight: 600; color: var(--ed-silver); }
+.nav-folder-title-content { font-size: 1.16em; line-height: 1.2; }
+.workspace-drawer-vault-name { font-size: 1.15em; }
+.modal-title { font-size: 1.9em; line-height: 1.1; }
+.setting-item-heading .setting-item-name, .metadata-properties-title { font-size: 1.2em; }
+.vertical-tab-header-group-title { font-size: 1.1em; }
+
+/* The open file is a live coal in the wall. */
+.nav-file-title.is-active { position: relative; }
+.nav-file-title.is-active::before {
+  content: "";
+  position: absolute;
+  left: 11px;
+  top: 50%;
+  width: 7px;
+  height: 11px;
+  margin-top: -5.5px;
+  background: linear-gradient(var(--ed-heart), var(--ed-ember));
+  clip-path: polygon(50% 0, 100% 50%, 50% 100%, 0 50%);
+}
+
+/* Status bar: the lip of the abyss. Something lives under it. */
+.status-bar { min-width: 214px; padding-inline-start: 14px; border-radius: 0; background: var(--ed-void); }
+.status-bar::before {
+  content: "";
+  position: absolute;
+  z-index: 0;
+  inset: -8px 0 auto;
+  height: 9px;
+  pointer-events: none;
+  background: var(--ed-void);
+  -webkit-mask: var(--ed-lip) right top / 160px 9px repeat-x;
+  mask: var(--ed-lip) right top / 160px 9px repeat-x;
+}
+.status-bar::after {
+  content: "";
+  position: absolute;
+  z-index: -1;
+  right: 6px;
+  bottom: calc(100% - 2px);
+  width: 200px;
+  height: 30px;
+  pointer-events: none;
+  background: var(--ed-eyes) center / 100% 100% no-repeat;
+  clip-path: inset(0 0 100% 0);
+  transform: translateY(30px);
+}
+.status-bar:hover::after { clip-path: inset(0); transform: none; }
+
+/* Things that open are slabs with the corners knocked off. */
+.modal, .prompt, .menu, .suggestion-container, .popover.hover-popover {
+  border: 1px solid var(--background-modifier-border-hover);
+  box-shadow: inset 0 1px 0 var(--ed-lit), 0 14px 44px var(--ed-shade);
+}
+.suggestion-item.is-selected,
+.menu-item.selected:not(.is-warning) { background: var(--ed-plate); box-shadow: inset 3px 0 0 var(--ed-ember); color: var(--ed-silver); }
+button:not(.clickable-icon) { box-shadow: inset 0 1px 0 var(--ed-lit), 0 1px 2px var(--ed-shade); font-weight: 700; }
+.theme-dark .checkbox-container.is-enabled::after { background-color: #1A0D05; }
+
+:is(button, a, .clickable-icon, .tree-item-self, .workspace-tab-header, .nav-action-button, input[type="checkbox"]):focus-visible {
+  outline: 2px solid var(--ed-silver);
+  outline-offset: 2px;
+  box-shadow: none;
+}
+
+/* --- 5 Bridge ------------------------------------------------------------------ */
+
+/* The roadway. */
+.mod-root .view-header { background: var(--ed-stone); border-bottom: 0; box-shadow: inset 0 1px 0 var(--ed-lit); }
+.mod-root .view-header-title { font-weight: 700; }
+
+/* The chasm. It does not move when you scroll; the pier does. */
+.mod-root .workspace-leaf-content[data-type="markdown"] > .view-content {
+  position: relative;
+  isolation: isolate;
+  background: var(--ed-void) var(--ed-chasm) center bottom / cover no-repeat;
+}
+.mod-root .workspace-leaf-content[data-type="markdown"] > .view-content > .markdown-source-view > .cm-editor > .cm-scroller,
+.mod-root .workspace-leaf-content[data-type="markdown"] > .view-content > .markdown-reading-view > .markdown-preview-view {
+  --ed-side: calc(50% - var(--ed-pier) / 2 + 3px);
+  background-color: transparent;
+  background-image:
+    var(--ed-arch-l), var(--ed-arch-r),
+    var(--ed-quoin-l), var(--ed-quoin-r),
+    linear-gradient(var(--ed-stone), var(--ed-stone));
+  background-position:
+    left top, right top,
+    calc(50% - var(--ed-pier) / 2 + 22px) top, calc(50% + var(--ed-pier) / 2 - 22px) top,
+    center top;
+  background-size:
+    var(--ed-side) 190px, var(--ed-side) 190px,
+    44px 360px, 44px 360px,
+    calc(var(--ed-pier) - 86px) 100%;
+  background-repeat: no-repeat, no-repeat, repeat-y, repeat-y, repeat-y;
+  background-attachment: scroll, scroll, local, local, local;
+}
+/* Full-width notes, and anyone who asks, get stone from edge to edge. */
+.mod-root .workspace-leaf-content[data-type="markdown"] > .view-content > .markdown-source-view:not(.is-readable-line-width) > .cm-editor > .cm-scroller,
+.mod-root .workspace-leaf-content[data-type="markdown"] > .view-content > .markdown-reading-view > .markdown-preview-view:not(.is-readable-line-width),
+body.ed-solid .mod-root .workspace-leaf-content[data-type="markdown"] > .view-content > .markdown-source-view > .cm-editor > .cm-scroller,
+body.ed-solid .mod-root .workspace-leaf-content[data-type="markdown"] > .view-content > .markdown-reading-view > .markdown-preview-view { background: var(--ed-stone); }
+
+/* New tab: the whole span. */
+.mod-root .workspace-leaf-content[data-type="empty"] { background: var(--ed-void); }
+.mod-root .workspace-leaf-content[data-type="empty"] .view-content { background: transparent; }
+.mod-root .empty-state {
+  justify-content: flex-start;
+  background: var(--ed-span) center bottom / max(100%, 1150px) auto no-repeat;
+}
+.mod-root .empty-state-container { margin-top: 28px; }
+.empty-state-title:empty { display: none; }
+.mod-root .empty-state .empty-state-action { background: var(--ed-stone); color: var(--ed-silver); border-radius: 0; border-color: var(--background-modifier-border-hover); }
+.mod-root .empty-state .empty-state-action:hover { background: var(--ed-plate); }
+
+/* --- 6 Headings: cut into the face of the pier ------------------------------------ */
+
+.inline-title,
+.markdown-rendered :is(h1, h2, h3, h4),
+.markdown-source-view.mod-cm6 .cm-line:is(.HyperMD-header-1, .HyperMD-header-2, .HyperMD-header-3, .HyperMD-header-4) {
+  text-wrap: balance;
+  text-shadow: 0 -1px 0 var(--ed-shade), 0 1px 0 var(--ed-lit);
+}
+.inline-title { padding-bottom: 0.3em; }
+
+/* --- 7 Marks ------------------------------------------------------------------------ */
+
+/* A rule is the bridge again, from very far away. */
+.markdown-rendered hr,
+.markdown-source-view.mod-cm6 hr {
+  height: 22px;
+  border: none;
+  background: linear-gradient(to right, transparent, var(--ed-vein) 14%, var(--ed-vein) 86%, transparent);
+  -webkit-mask: var(--ed-viaduct) center / 48px 22px round;
+  mask: var(--ed-viaduct) center / 48px 22px round;
+}
+
+:is(.markdown-rendered, .markdown-source-view.mod-cm6) :is(a.internal-link, a.external-link, .cm-hmd-internal-link .cm-underline, .cm-link .cm-underline) {
+  text-decoration-line: underline;
+  text-underline-offset: 3px;
+}
+:is(.markdown-rendered, .markdown-source-view.mod-cm6) :is(a.internal-link, a.external-link, .cm-hmd-internal-link .cm-underline, .cm-link .cm-underline):hover { text-decoration-thickness: 2px; }
+
+.markdown-rendered mark,
+.markdown-source-view.mod-cm6 .cm-highlight { color: #1A0D05; background-color: var(--text-highlight-bg); padding: 0.05em 0.2em; }
+:is(.markdown-rendered mark, .cm-highlight) a { color: #6F2400; }
+
+/* Bullets are chisel strikes. */
+.markdown-rendered ul > li > .list-bullet::after,
+.markdown-source-view.mod-cm6 .cm-formatting-list-ul .list-bullet::after {
+  width: 7px;
+  height: 7px;
+  border-radius: 0;
+  transform: rotate(45deg);
+}
+.markdown-source-view.mod-cm6 .cm-formatting-list-ul .list-bullet::after { margin-inline-start: -7px; }
+
+/* A task is a socket in the stone. Finishing it sets a coal alight. */
+input[type="checkbox"] { position: relative; overflow: visible; border-width: 1.5px; box-shadow: inset 0 1px 3px var(--ed-shade); }
+input[type="checkbox"]:checked { border-color: var(--ed-ember); }
+input[type="checkbox"]:checked::after {
+  inset: 2px;
+  width: auto;
+  height: auto;
+  background: radial-gradient(circle at 50% 60%, var(--ed-heart), var(--ed-ember) 70%);
+  -webkit-mask: none;
+  mask: none;
+  clip-path: polygon(50% 0, 100% 50%, 50% 100%, 0 50%);
+}
+.theme-light input[type="checkbox"]:checked::after { background: var(--ed-ember); }
+
+.markdown-rendered blockquote { padding-inline-start: 22px; background: linear-gradient(var(--ed-vein), var(--ed-vein)) left 2px top 0 / 1px 100% no-repeat, linear-gradient(var(--ed-vein), var(--ed-vein)) left 7px top 0 / 3px 100% no-repeat; }
+.markdown-source-view.mod-cm6 .cm-line.HyperMD-quote::before { border-inline-start: 3px solid var(--ed-vein); }
+
+/* Callouts: a panel let into the pier. The lintel spells its type in masons' marks. */
+.callout {
+  position: relative;
+  background: color-mix(in srgb, rgb(var(--callout-color)) 7%, var(--background-primary-alt));
+  background: color-mix(in srgb, var(--callout-color) 7%, var(--background-primary-alt));
+  box-shadow: inset 0 2px 5px var(--ed-shade), 0 1px 0 var(--ed-lit);
+  clip-path: polygon(0 0, 100% 0, 100% calc(100% - 11px), calc(100% - 11px) 100%, 11px 100%, 0 calc(100% - 11px));
+}
+.callout::before,
+.callout::after {
+  content: "";
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 20px;
+  pointer-events: none;
+}
+.callout::before { background: color-mix(in srgb, var(--callout-color) 20%, var(--background-primary-alt)); box-shadow: 0 1px 0 var(--ed-shade); }
+.callout::after {
+  background: linear-gradient(100deg, transparent 42%, var(--ed-lit-mark) 50%, transparent 58%) 130% 0 / 300% 100% no-repeat, var(--callout-color);
+  -webkit-mask: var(--ed-marks) left 12px center repeat-x;
+  mask: var(--ed-marks) left 12px center repeat-x;
+}
+.theme-dark { --ed-lit-mark: #FFFFFF; }
+.theme-light { --ed-lit-mark: #FF9E4D; }
+.callout-title { font-family: var(--ed-chisel); font-size: 1.24em; line-height: 1.25; }
+
+.markdown-rendered pre { border: 0; box-shadow: inset 0 2px 5px var(--ed-shade), 0 1px 0 var(--ed-lit); }
+.markdown-rendered table,
+.markdown-source-view.mod-cm6 .cm-table-widget table { font-variant-numeric: tabular-nums; }
+.markdown-rendered img:not(.emoji) { box-shadow: 0 0 0 1px var(--background-modifier-border-hover); }
+.markdown-rendered a.tag { font-family: var(--ed-plain); font-weight: 700; clip-path: polygon(6px 0, 100% 0, 100% 100%, 6px 100%, 0 50%); }
+.cm-hashtag { font-family: var(--ed-plain); font-weight: 700; }
+
+/* --- 8 Motion ---------------------------------------------------------------------------
+   Everything that loops moves by transform or opacity, can't be clicked, and
+   obeys "reduce motion".                                                        */
+
+@media (prefers-reduced-motion: no-preference) {
+  /* Lantern */
+  body:not(.ed-steady) .mod-root .workspace-tabs.mod-active .workspace-tab-header.is-active::after { animation: ed-lantern 5.5s ease-in-out infinite; }
+
+  /* Embers. Each sheet is one tile taller than the wall and climbs exactly one tile. */
+  body:not(.ed-no-embers) .workspace-split:is(.mod-left-split, .mod-right-split) .workspace-leaf-content::before,
+  body:not(.ed-no-embers) .workspace-split:is(.mod-left-split, .mod-right-split) .workspace-leaf-content::after {
+    content: "";
+    position: absolute;
+    z-index: -1;
+    inset: 0 0 -420px;
+    pointer-events: none;
+    -webkit-mask: linear-gradient(transparent 60px, #000 85%);
+    mask: linear-gradient(transparent 60px, #000 85%);
+    background: var(--ed-embers-far) center top / 300px 420px;
+    animation: ed-rise 46s linear infinite;
+  }
+  body:not(.ed-no-embers) .workspace-split:is(.mod-left-split, .mod-right-split) .workspace-leaf-content::after {
+    background-image: var(--ed-embers-near);
+    animation-duration: 27s;
+  }
+
+  /* The Kilnwyrm. Close both sidebars and it dives through the chasm, behind the note. */
+  body:not(.ed-no-wyrm, .ed-solid):has(.mod-left-split.is-sidedock-collapsed):has(.mod-right-split.is-sidedock-collapsed) .mod-root .workspace-leaf.mod-active > .workspace-leaf-content[data-type="markdown"] > .view-content::before {
+    content: "";
+    position: absolute;
+    z-index: -1;
+    top: 0;
+    left: 50%;
+    width: clamp(1000px, 100%, 1500px);
+    aspect-ratio: 1000 / 1900;
+    pointer-events: none;
+    background: var(--ed-wyrm) center / 100% 100% no-repeat;
+    animation: ed-dive var(--ed-dive) linear 0.8s infinite both;
+  }
+
+  /* The deeper you read, the nearer the fire. */
+  .mod-root .workspace-leaf-content[data-type="markdown"] > .view-content { timeline-scope: --ed-source, --ed-reading; }
+  .mod-root .workspace-leaf-content[data-mode="source"] > .view-content > .markdown-source-view > .cm-editor > .cm-scroller { scroll-timeline: --ed-source block; }
+  .mod-root .workspace-leaf-content[data-mode="preview"] > .view-content > .markdown-reading-view > .markdown-preview-view { scroll-timeline: --ed-reading block; }
+  @supports (timeline-scope: --a) {
+    body:not(.ed-solid) .mod-root .workspace-leaf-content[data-type="markdown"] > .view-content::after {
+      content: "";
+      position: absolute;
+      z-index: -1;
+      inset: 30% 0 0;
+      pointer-events: none;
+      opacity: 0;
+      background: linear-gradient(to top, color-mix(in srgb, var(--ed-ember) 62%, transparent), color-mix(in srgb, var(--ed-ember) 16%, transparent) 55%, transparent);
+      animation: ed-deepen linear both;
+      animation-timeline: --ed-source;
+    }
+    body:not(.ed-solid) .mod-root .workspace-leaf-content[data-type="markdown"][data-mode="preview"] > .view-content::after { animation-timeline: --ed-reading; }
+  }
+
+  /* Answers to the pointer */
+  .status-bar::after { transition: transform 420ms cubic-bezier(0.2, 0.9, 0.3, 1), clip-path 420ms cubic-bezier(0.2, 0.9, 0.3, 1); }
+  .status-bar:hover::after { animation: ed-blink 3.7s step-end 0.7s infinite; }
+  .callout::after { transition: background-position 0s; }
+  .callout:hover::after { background-position: -30% 0, 0 0; transition: background-position 1.1s cubic-bezier(0.3, 0, 0.3, 1); }
+  .nav-file-title-content, .nav-folder-title-content { transition: color 140ms ease-out; }
+  input[type="checkbox"]:checked::after { animation: ed-catch 380ms cubic-bezier(0.2, 0.9, 0.3, 1); }
+  button:not(.clickable-icon) { transition: background-color 140ms ease-out, transform 90ms ease-out; }
+  button:not(.clickable-icon):active { transform: translateY(1px); }
+}
+
+@keyframes ed-lantern {
+  0%, 100% { opacity: 0.95; }
+  38%      { opacity: 0.52; }
+  46%      { opacity: 0.62; }
+  54%      { opacity: 0.5; }
+}
+@keyframes ed-rise { to { transform: translate3d(0, -420px, 0); } }
+@keyframes ed-dive {
+  0%        { transform: translate3d(-50%, -101%, 0) rotate(0.8deg); }
+  9%        { transform: translate3d(-50%, -38%, 0) rotate(-0.8deg); }
+  18%       { transform: translate3d(-50%, 101vh, 0) rotate(0.8deg); }
+  18.01%, 100% { transform: translate3d(-50%, 101vh, 0) rotate(0.8deg); visibility: hidden; }
+}
+@keyframes ed-deepen { from { opacity: 0; } to { opacity: 0.85; } }
+@keyframes ed-blink {
+  0%, 9%, 46%, 53%, 100% { background-image: var(--ed-eyes); }
+  5%, 44%, 50%           { background-image: var(--ed-lids); }
+}
+@keyframes ed-catch {
+  from { transform: scale(0.1); filter: brightness(2.4); }
+  60%  { transform: scale(1.35); filter: brightness(1.7); }
+  to   { transform: scale(1); filter: none; }
+}
+
+@media print {
+  .view-content::before, .view-content::after { display: none !important; }
+  .callout { clip-path: none; }
+}
+
+/* --- 9 Artwork: generated by source/Emberdeep/build.py ------------------------------- */
+
+body {
+{{SHARED}}
+}
+{{MARKS}}
