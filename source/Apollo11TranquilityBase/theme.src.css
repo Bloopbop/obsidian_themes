@@ -1,0 +1,668 @@
+/* ==========================================================================
+   Apollo 11: Tranquility Base
+   Reading a note is the powered descent.
+
+   1 Fonts       4 Frame: tabs, sidebars, status    7 Marks: callouts, tasks, code
+   2 Dials       5 Descent: the note over the Moon  8 Motion
+   3 Palette     6 Headings                         9 Artwork (generated)
+
+   At the top of a note you are 50,000 feet up. Scroll, and the ground comes to
+   meet you, the clock in the header runs out, and the computer in the status bar
+   counts down to the surface. The last line is the landing. All of it follows
+   the scrollbar, so nothing moves unless you do.
+   Everything is embedded. Nothing loads from the network.
+   ========================================================================== */
+
+/* @settings
+name: "Apollo 11: Tranquility Base"
+id: apollo-11
+settings:
+  - { id: a11-high-orbit, title: Hold in orbit, description: The ground behind notes stays far away as you scroll, type: class-toggle }
+  - { id: a11-solid, title: Cover the Moon, description: Plain paper from edge to edge behind notes, type: class-toggle }
+  - { id: a11-no-telemetry, title: No telemetry, description: Hide the descent display and the header clock, type: class-toggle }
+  - { id: a11-fixed-stars, title: Fixed stars, description: The sidebar stars stop drifting, type: class-toggle }
+  - { id: a11-no-scan, title: No scanlines, description: Dialogs lose their screen texture, type: class-toggle }
+  - { id: a11-ground, title: Moonlight, description: How bright the ground is behind notes in dark mode, type: variable-number-slider, default: 0.5, min: 0.2, max: 1, step: 0.05 }
+*/
+
+/* --- 1 Fonts ------------------------------------------------------------- */
+
+/*! Jost: Copyright 2020 The Jost Project Authors. Libre Franklin: Copyright 2020 The Libre Franklin Project Authors. B612: Copyright 2012 The B612 Project Authors. DSEG7: Copyright (c) 2017, keshikan, with Reserved Font Name "DSEG". All SIL Open Font License 1.1 (scripts.sil.org/OFL) */
+{{FONTS}}
+
+/* --- 2 Dials ------------------------------------------------------------- */
+
+body {
+  --a11-ground: 0.5;                                       /* brightness of the Moon in dark mode */
+  --a11-page: calc(var(--file-line-width) + 128px);        /* width of the sheet under a note */
+
+  --a11-plaque: "A11 Jost", Futura, "Century Gothic", sans-serif;
+  --a11-book: "A11 Franklin", "Franklin Gothic Book", "Helvetica Neue", Arial, sans-serif;
+  --a11-panel: "A11 Cockpit", "A11 Franklin", "Helvetica Neue", Arial, sans-serif;
+  --a11-type: "A11 Cockpit Mono", ui-monospace, Menlo, Consolas, monospace;
+
+  --font-text-theme: var(--a11-book);
+  --font-interface-theme: var(--a11-panel);
+  --font-monospace-theme: var(--a11-type);
+  --font-ui-smaller: 12px;
+  --font-ui-small: 13px;
+  --font-ui-medium: 14px;
+  --font-medium: 700;
+  --font-semibold: 700;
+  --line-height-normal: 1.62;
+  --bold-weight: 700;
+
+  --h1-font: var(--a11-plaque); --h2-font: var(--a11-plaque); --h3-font: var(--a11-plaque);
+  --h4-font: var(--a11-plaque); --h5-font: var(--a11-panel); --h6-font: var(--a11-panel);
+  --h1-weight: 600; --h2-weight: 600; --h3-weight: 600; --h4-weight: 600; --h5-weight: 700; --h6-weight: 700;
+  --h1-size: 2.15em; --h1-line-height: 1.15;
+  --h2-size: 1.7em;  --h2-line-height: 1.2;
+  --h3-size: 1.38em; --h3-line-height: 1.28;
+  --h4-size: 1.17em; --h4-line-height: 1.35;
+  --h5-size: 0.95em; --h5-line-height: 1.5;
+  --h6-size: 0.87em; --h6-line-height: 1.5;
+  --h1-color: var(--a11-white); --h2-color: var(--a11-white); --h3-color: var(--text-accent);
+  --h4-color: var(--a11-white); --h5-color: var(--text-accent); --h6-color: var(--text-muted);
+  --inline-title-font: var(--a11-plaque);
+  --inline-title-weight: 600;
+  --inline-title-size: 3em;
+  --inline-title-line-height: 1.04;
+  --inline-title-color: var(--a11-white);
+
+  --radius-s: 2px; --radius-m: 3px; --radius-l: 3px; --radius-xl: 4px;
+  --button-radius: 3px;
+  --input-radius: 2px;
+  --tab-radius: 0; --tab-radius-active: 0; --tab-curve: 0px; --tab-outline-width: 0px;
+  --tab-divider-color: transparent;
+  --nav-item-radius: 2px;
+  --nav-item-weight-active: 700;
+  --icon-opacity: 1;
+
+  --checkbox-radius: 0;
+  --checkbox-size: 17px;
+  --checkbox-color: transparent;
+  --checkbox-color-hover: transparent;
+  --checkbox-border-color: var(--text-faint);
+  --checkbox-border-color-hover: var(--text-accent);
+  --checkbox-marker-color: transparent;
+  --checklist-done-color: var(--text-muted);
+
+  --link-color: var(--text-accent);
+  --link-color-hover: var(--text-accent-hover);
+  --link-external-color: var(--text-accent);
+  --link-external-color-hover: var(--text-accent-hover);
+  --link-decoration-thickness: 1px;
+  --link-unresolved-color: var(--text-muted);
+  --link-unresolved-opacity: 1;
+  --link-unresolved-decoration-style: dashed;
+  --link-unresolved-decoration-color: var(--text-muted);
+  --caret-color: var(--text-accent);
+  --list-marker-color: var(--text-accent);
+  --background-modifier-border-focus: var(--text-accent);
+
+  --tag-color: var(--text-normal);
+  --tag-color-hover: var(--text-accent-hover);
+  --tag-background: transparent;
+  --tag-background-hover: transparent;
+  --tag-border-width: 1px;
+  --tag-border-color: var(--text-faint);
+  --tag-border-color-hover: var(--text-accent);
+  --tag-radius: 2px;
+  --tag-padding-x: 0.5em;
+  --tag-padding-y: 0.15em;
+
+  --blockquote-border-thickness: 3px;
+  --blockquote-border-color: var(--text-accent);
+  --blockquote-color: var(--text-normal);
+  --blockquote-style: normal;
+  --callout-border-width: 0;
+  --callout-radius: 0;
+  --callout-padding: 9px 18px 13px;
+  --callout-blend-mode: normal;
+  --callout-title-weight: 600;
+  --callout-content-padding: 0;
+
+  --code-normal: var(--text-normal);
+  --code-comment: var(--text-muted);
+  --code-keyword: var(--color-blue);
+  --code-tag: var(--color-red);
+  --code-function: var(--color-cyan);
+  --code-property: var(--color-purple);
+  --code-string: var(--color-green);
+  --code-value: var(--color-yellow);
+  --code-important: var(--color-orange);
+  --code-operator: var(--text-normal);
+  --code-punctuation: var(--text-muted);
+
+  --table-header-font: var(--a11-panel);
+  --table-header-weight: 700;
+  --table-header-color: var(--a11-white);
+  --table-header-background: var(--background-primary-alt);
+  --table-border-color: var(--background-modifier-border);
+  --table-header-border-color: var(--background-modifier-border-hover);
+
+  --graph-node: var(--a11-node);
+  --graph-node-focused: var(--color-yellow);
+  --graph-node-tag: var(--color-green);
+  --graph-node-attachment: var(--color-cyan);
+  --graph-node-unresolved: var(--text-faint);
+  --graph-line: var(--background-modifier-border-hover);
+  --graph-text: var(--text-normal);
+}
+
+/* --- 3 Palette: space black, lunar grey, NASA white, mission blue -------------
+   Dark is the window. Light is the flight plan, printed in black and blue.      */
+
+.theme-dark {
+  --accent-h: 216; --accent-s: 100%; --accent-l: 75%;
+  --a11-white: #F4F5F6; --a11-sheet: #111418; --a11-frame: #07080A; --a11-node: #B9C2CC;
+  --a11-lit: #EEF0EE; --a11-lit-ink: #101317; --a11-lit-edge: #9FA6AC;
+  --a11-glass: 0, 0, 0; --a11-dim: var(--a11-ground); --a11-scan: rgba(0, 0, 0, 0.13); --a11-sweep: rgba(170, 205, 255, 0.055);
+
+  --color-base-00: #0C0E11; --color-base-05: #0F1215; --color-base-10: #111418;
+  --color-base-20: #07080A; --color-base-25: #1F242A; --color-base-30: #2E343B;
+  --color-base-35: #3D444D; --color-base-40: #525B66; --color-base-50: #8E97A2;
+  --color-base-60: #9BA4AE; --color-base-70: #AAB2BB; --color-base-100: #DEE2E6;
+  --mono-100: #DEE2E6; --mono-rgb-100: 222, 226, 230;
+
+  --background-primary: #111418;
+  --background-primary-alt: #1A1E23;
+  --background-secondary: #07080A;
+  --background-secondary-alt: #030405;
+  --background-modifier-border: #2E343B;
+  --background-modifier-border-hover: #555E69;
+  --background-modifier-hover: rgba(160, 195, 255, 0.1);
+  --background-modifier-form-field: #0A0C0F;
+  --text-normal: #DEE2E6;
+  --text-muted: #AAB2BB;
+  --text-faint: #8E97A2;
+  --text-accent: #82B4FF;
+  --text-accent-hover: #B5D2FF;
+  --text-error: #FF8A80;
+  --text-on-accent: #FFFFFF;
+  --interactive-accent: #2A62CC;
+  --interactive-accent-hover: #3670DE;
+  --interactive-normal: #21262C;
+  --interactive-hover: #2E353D;
+  --divider-color: #22272D;
+  --text-selection: rgba(90, 150, 255, 0.32);
+  --text-highlight-bg: #EFC565;
+
+  --color-red: #FF8A80;    --color-red-rgb: 255, 138, 128;
+  --color-orange: #FFB454; --color-orange-rgb: 255, 180, 84;
+  --color-yellow: #EFC565; --color-yellow-rgb: 239, 197, 101;
+  --color-green: #7FE3A3;  --color-green-rgb: 127, 227, 163;
+  --color-cyan: #7FD3DE;   --color-cyan-rgb: 127, 211, 222;
+  --color-blue: #82B4FF;   --color-blue-rgb: 130, 180, 255;
+  --color-purple: #BBAEF2; --color-purple-rgb: 187, 174, 242;
+  --color-pink: #F2A3BC;   --color-pink-rgb: 242, 163, 188;
+{{DARK}}
+}
+
+.theme-light {
+  --accent-h: 218; --accent-s: 86%; --accent-l: 31%;
+  --a11-white: #0E1114; --a11-sheet: #FAFAF7; --a11-frame: #D3D7D9; --a11-node: #4A5561;
+  --a11-lit: #FFFFFF; --a11-lit-ink: #0E1114; --a11-lit-edge: #8D959B;
+  --a11-glass: 20, 24, 28; --a11-dim: 1; --a11-scan: rgba(20, 40, 80, 0.035); --a11-sweep: rgba(11, 61, 145, 0.05);
+
+  --color-base-00: #FFFFFF; --color-base-05: #FAFAF7; --color-base-10: #F1F2F0;
+  --color-base-20: #D3D7D9; --color-base-25: #CBD0D3; --color-base-30: #BCC2C6;
+  --color-base-35: #A5ADB3; --color-base-40: #838C94; --color-base-50: #4B545C;
+  --color-base-60: #434C54; --color-base-70: #3A434B; --color-base-100: #16191D;
+  --mono-100: #16191D; --mono-rgb-100: 22, 25, 29;
+
+  --background-primary: #FAFAF7;
+  --background-primary-alt: #EDEFEE;
+  --background-secondary: #D3D7D9;
+  --background-secondary-alt: #C6CCCF;
+  --background-modifier-border: #BCC2C6;
+  --background-modifier-border-hover: #87919A;
+  --background-modifier-hover: rgba(11, 61, 145, 0.09);
+  --background-modifier-form-field: #FFFFFF;
+  --text-normal: #16191D;
+  --text-muted: #3A434B;
+  --text-faint: #4B545C;
+  --text-accent: #0B3D91;
+  --text-accent-hover: #06265E;
+  --text-error: #A8201A;
+  --text-on-accent: #FFFFFF;
+  --interactive-accent: #0B3D91;
+  --interactive-accent-hover: #15509F;
+  --interactive-normal: #FFFFFF;
+  --interactive-hover: #EEF2F8;
+  --divider-color: #A5ADB3;
+  --text-selection: rgba(40, 105, 215, 0.24);
+  --text-highlight-bg: #FFDD80;
+
+  --color-red: #A8201A;    --color-red-rgb: 168, 32, 26;
+  --color-orange: #8A4200; --color-orange-rgb: 138, 66, 0;
+  --color-yellow: #6A5000; --color-yellow-rgb: 106, 80, 0;
+  --color-green: #14603A;  --color-green-rgb: 20, 96, 58;
+  --color-cyan: #0A5966;   --color-cyan-rgb: 10, 89, 102;
+  --color-blue: #0B3D91;   --color-blue-rgb: 11, 61, 145;
+  --color-purple: #503A96; --color-purple-rgb: 80, 58, 150;
+  --color-pink: #8C2A55;   --color-pink-rgb: 140, 42, 85;
+{{LIGHT}}
+}
+
+/* --- 4 Frame ----------------------------------------------------------------- */
+
+body {
+  --tab-container-background: var(--a11-frame);
+  --titlebar-background: var(--a11-frame);
+  --titlebar-background-focused: var(--a11-frame);
+  --titlebar-text-color: var(--text-muted);
+  --titlebar-text-color-focused: var(--text-normal);
+  --tab-background-active: transparent;
+  --tab-text-color: var(--text-muted);
+  --tab-text-color-active: var(--text-normal);
+  --tab-text-color-focused: var(--text-muted);
+  --tab-text-color-focused-active: var(--text-normal);
+  --tab-text-color-focused-active-current: var(--a11-lit-ink);
+  --ribbon-background: var(--a11-frame);
+  --ribbon-background-collapsed: var(--a11-frame);
+  --status-bar-background: #07080A;
+  --status-bar-border-width: 0;
+  --status-bar-text-color: #AAB2BB;
+  --nav-item-color: var(--text-muted);
+  --nav-item-color-hover: var(--text-normal);
+  --nav-item-color-active: var(--a11-white);
+  --nav-item-background-active: transparent;
+  --nav-indentation-guide-color: var(--background-modifier-border-hover);
+  --file-header-background: var(--a11-frame);
+  --file-header-background-focused: var(--a11-frame);
+}
+
+/* The open tab is a lit pushbutton on the console. In a pane you aren't using, it is out. */
+.workspace-tab-header::before,
+.workspace-tab-header .workspace-tab-header-inner::after { display: none !important; }
+.workspace .workspace-tab-header.is-active { background: transparent; box-shadow: none; }
+.mod-root .workspace-tab-header.is-active::after {
+  content: "";
+  position: absolute;
+  z-index: -1;
+  inset: 5px 3px 5px 1px;
+  width: auto;
+  height: auto;
+  border-radius: 3px;
+  clip-path: none;
+  pointer-events: none;
+  background: var(--background-primary-alt);
+  box-shadow: inset 0 0 0 1px var(--background-modifier-border-hover) !important;
+}
+.mod-root .workspace-tabs.mod-active .workspace-tab-header.is-active::after {
+  background: linear-gradient(var(--a11-lit) 45%, color-mix(in srgb, var(--a11-lit) 90%, #7F8A94) 45%);
+  box-shadow: inset 0 0 0 1px var(--a11-lit-edge), 0 0 0 1px var(--a11-frame) !important;
+}
+.mod-root .workspace-tab-header.is-active .workspace-tab-header-inner-title { font-weight: 700; }
+.mod-root .workspace-tabs.mod-active .workspace-tab-header.is-active { --icon-color: var(--a11-lit-ink); --icon-color-hover: var(--a11-lit-ink); color: var(--a11-lit-ink); }
+.mod-root .workspace-tabs.mod-active .workspace-tab-header.is-active :is(.workspace-tab-header-inner-title, .workspace-tab-header-inner-close-button, .workspace-tab-header-inner-icon) { color: var(--a11-lit-ink); }
+body .workspace .mod-sidedock .workspace-tab-container-inner .workspace-tab-header.is-active,
+body .workspace .mod-sidedock .workspace-tab-header-container .workspace-tab-header.is-active { background-color: transparent; }
+.workspace .mod-sidedock .workspace-tab-header.is-active { --icon-color: var(--a11-white); --icon-color-active: var(--a11-white); --icon-color-focused: var(--a11-white); }
+.workspace .mod-sidedock .workspace-tab-header.is-active .workspace-tab-header-inner { border-radius: 0; box-shadow: inset 0 -2px 0 var(--text-accent); }
+
+/* Sidebars: the chart the crew steered by. The figures stay put while two depths of
+   stars slide behind them (section 8). */
+.workspace-split:is(.mod-left-split, .mod-right-split) .workspace-leaf { background: transparent; }
+.workspace-split:is(.mod-left-split, .mod-right-split) .workspace-leaf-content {
+  position: relative;
+  isolation: isolate;
+  background: var(--a11-stars) center bottom / 360px 660px no-repeat;
+}
+.workspace-split:is(.mod-left-split, .mod-right-split) .workspace-leaf-content::before,
+.workspace-split:is(.mod-left-split, .mod-right-split) .workspace-leaf-content::after {
+  content: "";
+  position: absolute;
+  z-index: -1;
+  inset: 0 -360px 0 0;
+  pointer-events: none;
+  background: var(--a11-field-far) 0 0 / 360px 720px;
+}
+.workspace-split:is(.mod-left-split, .mod-right-split) .workspace-leaf-content::after { background-image: var(--a11-field-near); background-size: 360px 720px; }
+
+.workspace-drawer-vault-name,
+.modal-title,
+.vertical-tab-header-group-title,
+.setting-item-heading .setting-item-name,
+.metadata-properties-title { font-family: var(--a11-plaque); font-weight: 600; color: var(--a11-white); }
+.modal-title { font-size: 1.7em; line-height: 1.15; }
+.setting-item-heading .setting-item-name { font-size: 1.25em; }
+.vertical-tab-header-group-title, .metadata-properties-title { font-size: 1.08em; }
+.nav-folder-title-content { font-weight: 700; color: var(--text-normal); }
+.nav-file-title.is-active { background: var(--background-modifier-hover); box-shadow: inset 3px 0 0 var(--text-accent); }
+
+/* Status bar: the guidance computer, on its own black panel in both modes.
+   ::before is the profile, with the craft on it. ::after is the readout. */
+.status-bar { align-items: center; gap: 4px; padding: 4px 10px 4px 5px; border-radius: 0; background: #07080A; box-shadow: 0 0 0 1px #3A4048; }
+.status-bar .status-bar-item { --icon-color: #AAB2BB; }
+.status-bar .status-bar-item.mod-clickable:hover { color: #FFFFFF; background: #23282E; --icon-color-hover: #FFFFFF; }
+body:not(.a11-no-telemetry) .status-bar::before {
+  content: "";
+  order: -2;
+  flex: 0 0 150px;
+  height: 34px;
+  pointer-events: none;
+  background-image: var(--a11-alarm), var(--a11-contact), var(--a11-craft), var(--a11-craft-down), var(--a11-scope);
+  background-size: 0 0, 0 0, 26px auto, 0 0, 150px 34px;
+  background-position: right 4px top 4px, 34px 4px, 2px 1px, 108px 11px, 0 0;
+  background-repeat: no-repeat;
+  background-color: #03120A;
+  box-shadow: inset 0 0 0 1px #21362A;
+}
+@property --a11-alt { syntax: "<integer>"; inherits: true; initial-value: 50000; }
+@property --a11-tgo { syntax: "<integer>"; inherits: true; initial-value: 755; }
+@property --a11-prog { syntax: "<integer>"; inherits: true; initial-value: 63; }
+@counter-style a11-five { system: extends decimal; pad: 5 "0"; }
+@counter-style a11-two { system: extends decimal; pad: 2 "0"; }
+@supports (timeline-scope: --a) and (width: round(down, 1px, 1px)) {
+  body:not(.a11-no-telemetry) .status-bar::after {
+    content: counter(a11-prog) "  " counter(a11-alt, a11-five) / "";
+    order: -1;
+    display: block;
+    flex: 0 0 auto;
+    height: 34px;
+    margin-inline-end: 6px;
+    padding: 15px 8px 0;
+    box-sizing: border-box;
+    white-space: pre;
+    pointer-events: none;
+    font: 700 14px/14px "A11 Segments", monospace;
+    color: #7CF2A4;
+    counter-reset: a11-prog var(--a11-prog) a11-alt var(--a11-alt);
+    background: var(--a11-legend) 0 0 / 100% 100% no-repeat #03120A;
+    box-shadow: inset 0 0 0 1px #21362A;
+  }
+}
+@media (max-width: 760px) { body .status-bar::before, body .status-bar::after { display: none !important; } }
+
+/* Dialogs are screens in the control room. */
+.modal, .prompt, .menu, .suggestion-container, .popover.hover-popover {
+  border: 1px solid var(--background-modifier-border-hover);
+  box-shadow: 0 18px 50px rgba(0, 0, 0, 0.45);
+}
+body:not(.a11-no-scan) :is(.modal, .prompt) { position: relative; }
+body:not(.a11-no-scan) :is(.modal, .prompt)::after {
+  content: "";
+  position: absolute;
+  z-index: 5;
+  inset: 0;
+  border-radius: inherit;
+  pointer-events: none;
+  background:
+    linear-gradient(transparent, var(--a11-sweep) 48%, transparent 52%) 0 -60% / 100% 260px no-repeat,
+    repeating-linear-gradient(var(--a11-scan) 0 2px, transparent 2px 4px);
+}
+/* Command palette: the round of the room before landing. Every desk answers, then you may type. */
+.prompt { --a11-strip: 50px; padding-top: var(--a11-strip); overflow: hidden; }
+.prompt::before {
+  content: "";
+  position: absolute;
+  inset: 0 0 auto;
+  height: var(--a11-strip);
+  pointer-events: none;
+  background: var(--a11-poll-go) left 10px center / calc(100% - 20px) auto no-repeat, #0B0D10;
+  border-bottom: 1px solid var(--background-modifier-border-hover);
+}
+.suggestion-item.is-selected,
+.menu-item.selected:not(.is-warning) { background: color-mix(in srgb, var(--text-accent) 18%, var(--background-primary)); box-shadow: inset 3px 0 0 var(--text-accent); color: var(--a11-white); }
+button:not(.clickable-icon) { box-shadow: 0 0 0 1px var(--background-modifier-border-hover); font-weight: 700; }
+
+:is(button, a, .clickable-icon, .tree-item-self, .workspace-tab-header, .nav-action-button, input[type="checkbox"]):focus-visible {
+  outline: 2px solid var(--text-accent);
+  outline-offset: 2px;
+  box-shadow: none;
+}
+
+/* --- 5 Descent ----------------------------------------------------------------- */
+
+.mod-root .view-header { position: relative; border-bottom: 0; }
+.mod-root .view-header-title { font-weight: 700; }
+
+/* Four layers, nearest last: the ground from orbit, the ground from a few hundred feet,
+   our own shadow with the dust coming up, and the sheet the note is written on. */
+.mod-root .workspace-leaf-content[data-type="markdown"] > .view-content {
+  position: relative;
+  isolation: isolate;
+  overflow: hidden;
+  background: var(--a11-frame);
+}
+body:not(.a11-solid) .mod-root .workspace-leaf-content[data-type="markdown"] > .view-content::before,
+body:not(.a11-solid) .mod-root .workspace-leaf-content[data-type="markdown"] > .view-content::after,
+body:not(.a11-solid) .mod-root .workspace-leaf-content[data-type="markdown"] > .view-content > :is(.markdown-source-view, .markdown-reading-view)::before {
+  content: "";
+  position: absolute;
+  z-index: -3;
+  inset: 0;
+  pointer-events: none;
+  background: var(--a11-far) center / cover no-repeat;
+  filter: brightness(var(--a11-dim));
+}
+body:not(.a11-solid) .mod-root .workspace-leaf-content[data-type="markdown"] > .view-content::after { z-index: -2; opacity: 0; background-image: var(--a11-near); }
+body:not(.a11-solid) .mod-root .workspace-leaf-content[data-type="markdown"] > .view-content > :is(.markdown-source-view, .markdown-reading-view)::before { z-index: -1; opacity: 0; background-image: var(--a11-shadow); }
+
+/* The sheet, with the flight plan's timeline down its left edge. The crosses are
+   etched on the camera's glass, so they hold still while the ground moves. */
+.mod-root .workspace-leaf-content[data-type="markdown"] > .view-content > .markdown-source-view > .cm-editor > .cm-scroller,
+.mod-root .workspace-leaf-content[data-type="markdown"] > .view-content > .markdown-reading-view > .markdown-preview-view {
+  background-color: transparent;
+  background-image:
+    var(--a11-ruler),
+    linear-gradient(var(--a11-sheet), var(--a11-sheet)),
+    linear-gradient(to right, transparent, rgba(var(--a11-glass), 0.42)), linear-gradient(to left, transparent, rgba(var(--a11-glass), 0.42)),
+    var(--a11-cross);
+  background-position:
+    calc(50% - var(--a11-page) / 2 + 18px) top,
+    center top,
+    calc(50% - var(--a11-page) / 2 - 12px) top, calc(50% + var(--a11-page) / 2 + 12px) top,
+    center;
+  background-size: 36px 240px, var(--a11-page) 100%, 24px 100%, 24px 100%, 190px 190px;
+  background-repeat: repeat-y, repeat-y, repeat-y, repeat-y, repeat;
+  background-attachment: local, local, scroll, scroll, scroll;
+}
+.theme-dark { --a11-cross: var(--a11-reseau-pale); }
+.theme-light { --a11-cross: var(--a11-reseau); }
+.mod-root .workspace-leaf-content[data-type="markdown"] > .view-content > .markdown-source-view:not(.is-readable-line-width) > .cm-editor > .cm-scroller,
+.mod-root .workspace-leaf-content[data-type="markdown"] > .view-content > .markdown-reading-view > .markdown-preview-view:not(.is-readable-line-width),
+body.a11-solid .mod-root .workspace-leaf-content[data-type="markdown"] > .view-content > .markdown-source-view > .cm-editor > .cm-scroller,
+body.a11-solid .mod-root .workspace-leaf-content[data-type="markdown"] > .view-content > .markdown-reading-view > .markdown-preview-view { background: var(--a11-sheet); }
+
+/* The scrollbar flies it. Each pane has its own descent; the status bar follows the pane in use. */
+@supports (timeline-scope: --a) {
+  body { timeline-scope: --a11-active; }
+  .mod-root .workspace-leaf-content[data-type="markdown"] { timeline-scope: --a11-pane; }
+  .mod-root .workspace-leaf-content[data-type="markdown"] > .view-content :is(.markdown-source-view:not([style*="none"]) > .cm-editor > .cm-scroller, .markdown-reading-view:not([style*="none"]) > .markdown-preview-view) { scroll-timeline: --a11-pane block; }
+  .mod-root .workspace-tabs.mod-active > .workspace-tab-container > .workspace-leaf:not([style*="none"]) > .workspace-leaf-content[data-type="markdown"] > .view-content :is(.markdown-source-view:not([style*="none"]) > .cm-editor > .cm-scroller, .markdown-reading-view:not([style*="none"]) > .markdown-preview-view) { scroll-timeline: --a11-pane block, --a11-active block; }
+  /* With the keyboard in a sidebar no pane is in use, so a lone pane keeps the display. */
+  .mod-root:not(:has(.workspace-tabs.mod-active, .workspace-split, .workspace-tabs ~ .workspace-tabs)) > .workspace-tabs > .workspace-tab-container > .workspace-leaf:not([style*="none"]) > .workspace-leaf-content[data-type="markdown"] > .view-content :is(.markdown-source-view:not([style*="none"]) > .cm-editor > .cm-scroller, .markdown-reading-view:not([style*="none"]) > .markdown-preview-view) { scroll-timeline: --a11-pane block, --a11-active block; }
+
+  body:not(.a11-no-telemetry) .status-bar::before { animation: a11-fly linear both; animation-timeline: --a11-active; }
+  body:not(.a11-no-telemetry) .status-bar::after { animation: a11-altitude linear both, a11-program linear both; animation-timeline: --a11-active; }
+
+  /* Time to go: a line under the header that burns down, right to left, and its clock. */
+  body:not(.a11-no-telemetry) .mod-root .workspace-leaf-content[data-type="markdown"] > .view-header::before {
+    content: "";
+    position: absolute;
+    z-index: 1;
+    inset: auto 0 0;
+    height: 2px;
+    pointer-events: none;
+    background: var(--text-accent);
+    transform-origin: left;
+    animation: a11-burn linear both;
+    animation-timeline: --a11-pane;
+  }
+  body:not(.a11-no-telemetry) .mod-root .workspace-leaf-content[data-type="markdown"] > .view-header > .view-actions::before {
+    --a11-min: round(down, var(--a11-tgo) / 60, 1);
+    content: "TGO " counter(a11-m, a11-two) ":" counter(a11-s, a11-two) / "";
+    align-self: center;
+    margin-inline-end: 8px;
+    white-space: nowrap;
+    font: 400 12.5px/1 var(--a11-panel);
+    color: var(--text-muted);
+    counter-reset: a11-m var(--a11-min) a11-s calc(var(--a11-tgo) - 60 * var(--a11-min));
+    animation: a11-clock linear both;
+    animation-timeline: --a11-pane;
+  }
+}
+
+/* New tab: everything that was left there. Nothing in this picture moves, and nothing in it ever will. */
+.mod-root .workspace-leaf-content[data-type="empty"], .mod-root .workspace-leaf-content[data-type="empty"] .view-content { background: #050506; }
+.mod-root .empty-state { justify-content: flex-end; background: var(--a11-base) center bottom / cover no-repeat; }
+.mod-root .empty-state-container { position: relative; z-index: 1; width: auto; max-width: 100%; margin: 0 0 52px; }
+.empty-state-title:empty { display: none; }
+.mod-root .empty-state .empty-state-action-list { flex-flow: row wrap; justify-content: center; gap: 10px; margin-top: 0; }
+.mod-root .empty-state .empty-state-action-list > .text-icon-button { flex: 0 0 auto; width: auto; background: #0E1114; color: #F4F5F6; border: 1px solid #8E97A2; }
+.mod-root .empty-state .empty-state-action-list > .text-icon-button:hover { background: #F4F5F6; color: #0E1114; }
+
+/* Graph view: the orbital map. */
+.workspace-leaf-content[data-type="graph"] > .view-content,
+.workspace-leaf-content[data-type="localgraph"] > .view-content { background: var(--a11-trajectory) center / cover no-repeat, var(--background-primary); }
+
+/* --- 6 Headings ------------------------------------------------------------------ */
+
+.inline-title,
+.markdown-rendered :is(h1, h2, h3, h4),
+.markdown-source-view.mod-cm6 .cm-line:is(.HyperMD-header-1, .HyperMD-header-2, .HyperMD-header-3, .HyperMD-header-4) { text-wrap: balance; letter-spacing: -0.012em; }
+.inline-title { padding-bottom: 0.3em; letter-spacing: -0.025em; }
+
+/* --- 7 Marks ------------------------------------------------------------------------ */
+
+/* A rule is a quindar: the beep that opened and closed every transmission. */
+.markdown-rendered hr,
+.markdown-source-view.mod-cm6 hr {
+  height: 26px;
+  border: none;
+  background: var(--text-faint);
+  -webkit-mask: var(--a11-quindar) center / 900px 24px no-repeat;
+  mask: var(--a11-quindar) center / 900px 24px no-repeat;
+}
+
+:is(.markdown-rendered, .markdown-source-view.mod-cm6) :is(a.internal-link, a.external-link, .cm-hmd-internal-link .cm-underline, .cm-link .cm-underline) {
+  text-decoration-line: underline;
+  text-underline-offset: 3px;
+}
+:is(.markdown-rendered, .markdown-source-view.mod-cm6) :is(a.internal-link, a.external-link, .cm-hmd-internal-link .cm-underline, .cm-link .cm-underline):hover { text-decoration-thickness: 2px; }
+
+.markdown-rendered mark,
+.markdown-source-view.mod-cm6 .cm-highlight { color: #16191D; background-color: var(--text-highlight-bg); padding: 0.05em 0.2em; }
+:is(.markdown-rendered mark, .cm-highlight) a { color: #0B3D91; }
+
+/* Bullets are the camera's crosses. */
+.markdown-rendered ul > li > .list-bullet::after,
+.markdown-source-view.mod-cm6 .cm-formatting-list-ul .list-bullet::after {
+  width: 9px;
+  height: 9px;
+  border-radius: 0;
+  -webkit-mask: var(--a11-plus) center / contain no-repeat;
+  mask: var(--a11-plus) center / contain no-repeat;
+}
+
+/* Tasks are ticked by hand, a little outside the box, as on the flown checklists. */
+input[type="checkbox"] { position: relative; overflow: visible; border-width: 1.5px; }
+input[type="checkbox"]:checked, input[type="checkbox"]:checked:hover { border-color: var(--text-faint); }
+input[type="checkbox"]:checked::after {
+  inset: -5px -7px -1px -2px;
+  width: auto;
+  height: auto;
+  background: var(--text-accent);
+  -webkit-mask: var(--a11-check) center / 100% 100% no-repeat;
+  mask: var(--a11-check) center / 100% 100% no-repeat;
+}
+
+/* Callouts: entries in the flight log. The call comes first, then the tone, then the message. */
+.callout {
+  position: relative;
+  background: color-mix(in srgb, var(--a11-tone) 8%, var(--a11-sheet));
+  box-shadow: inset 0 2px 0 var(--a11-tone);
+}
+.callout::before {
+  content: var(--a11-call) / "";
+  display: block;
+  width: fit-content;
+  margin-bottom: 5px;
+  font: 700 12px/20px var(--a11-type);
+  color: var(--a11-tone);
+}
+.callout::after {
+  content: "";
+  position: absolute;
+  inset: 11px 18px auto auto;
+  width: 160px;
+  height: 16px;
+  pointer-events: none;
+  background: var(--a11-tone);
+  -webkit-mask: var(--a11-quindar) center / 600px 16px no-repeat;
+  mask: var(--a11-quindar) center / 600px 16px no-repeat;
+}
+.callout .callout-icon, .callout .callout-icon .svg-icon { color: var(--a11-tone); }
+.callout .callout-title { font-family: var(--a11-plaque); font-size: 1.15em; line-height: 1.3; color: var(--a11-white); }
+
+.markdown-rendered pre { border: 1px solid var(--background-modifier-border); }
+.markdown-rendered table,
+.markdown-source-view.mod-cm6 .cm-table-widget table { font-variant-numeric: tabular-nums; }
+:is(.markdown-rendered a.tag, .cm-hashtag) { font-family: var(--a11-type); font-size: 0.82em; }
+
+/* --- 8 Motion ---------------------------------------------------------------------------
+   The descent is tied to the scrollbar. Only the stars and the dialog sweep run by
+   themselves. With "reduce motion" on, the numbers still count but the ground holds still. */
+
+@media (prefers-reduced-motion: no-preference) {
+  @supports (timeline-scope: --a) {
+    body:not(.a11-solid, .a11-high-orbit) .mod-root .workspace-leaf-content[data-type="markdown"] > .view-content::before { animation: a11-far linear both; animation-timeline: --a11-pane; }
+    body:not(.a11-solid, .a11-high-orbit) .mod-root .workspace-leaf-content[data-type="markdown"] > .view-content::after { animation: a11-near linear both; animation-timeline: --a11-pane; }
+    body:not(.a11-solid, .a11-high-orbit) .mod-root .workspace-leaf-content[data-type="markdown"] > .view-content > :is(.markdown-source-view, .markdown-reading-view)::before { animation: a11-shadow linear both; animation-timeline: --a11-pane; }
+  }
+
+  body:not(.a11-fixed-stars) .workspace-split:is(.mod-left-split, .mod-right-split) .workspace-leaf-content::before { animation: a11-drift 240s linear infinite; }
+  body:not(.a11-fixed-stars) .workspace-split:is(.mod-left-split, .mod-right-split) .workspace-leaf-content::after { animation: a11-drift 110s linear infinite; }
+
+  body:not(.a11-no-scan) :is(.modal, .prompt)::after { animation: a11-sweep 7s linear infinite; }
+  .prompt::before { animation: a11-poll 640ms steps(8, end) 60ms backwards; }
+
+  .callout::after { transition: -webkit-mask-position 0s, mask-position 0s; }
+  .callout:hover::after { -webkit-mask-position: calc(50% + 42px) center; mask-position: calc(50% + 42px) center; transition: -webkit-mask-position 500ms linear, mask-position 500ms linear; }
+  .nav-file-title-content, .nav-folder-title-content { transition: color 140ms ease-out; }
+  input[type="checkbox"]:checked::after { animation: a11-tick 220ms ease-out; }
+  button:not(.clickable-icon) { transition: background-color 140ms ease-out, transform 90ms ease-out; }
+  button:not(.clickable-icon):active { transform: translateY(1px); }
+}
+
+/* The profile Eagle flew: long and shallow, then steep, then feeling for the ground. */
+@keyframes a11-altitude {
+  0% { --a11-alt: 50000; } 30% { --a11-alt: 33500; } 55% { --a11-alt: 7500; } 78% { --a11-alt: 500; } 93% { --a11-alt: 40; } 99.5%, 100% { --a11-alt: 0; }
+}
+@keyframes a11-program {                                    /* braking, approach, landing, landed */
+  0%, 55% { --a11-prog: 63; } 55.01%, 78% { --a11-prog: 64; } 78.01%, 99.4% { --a11-prog: 66; } 99.5%, 100% { --a11-prog: 68; }
+}
+@keyframes a11-clock { from { --a11-tgo: 755; } to { --a11-tgo: 0; } }
+@keyframes a11-burn { from { transform: none; } to { transform: scaleX(0); } }
+@keyframes a11-fly {
+  0%      { background-position: right 4px top 4px, 34px 4px, 2px 1px, 108px 11px, 0 0; background-size: 0 0, 0 0, 26px auto, 0 0, 150px 34px; }
+  28%     { background-size: 0 0, 0 0, 26px auto, 0 0, 150px 34px; }
+  28.01%  { background-size: 34px auto, 0 0, 26px auto, 0 0, 150px 34px; }
+  40%     { background-size: 34px auto, 0 0, 26px auto, 0 0, 150px 34px; }
+  40.01%  { background-size: 0 0, 0 0, 26px auto, 0 0, 150px 34px; }
+  55%     { background-position: right 4px top 4px, 34px 4px, 66px 3px, 108px 11px, 0 0; }
+  78%     { background-position: right 4px top 4px, 34px 4px, 96px 7px, 108px 11px, 0 0; }
+  99.4%   { background-position: right 4px top 4px, 34px 4px, 108px 11px, 108px 11px, 0 0; background-size: 0 0, 0 0, 26px auto, 0 0, 150px 34px; }
+  99.5%, 100% { background-position: right 4px top 4px, 34px 4px, 108px 11px, 108px 11px, 0 0; background-size: 0 0, 56px auto, 0 0, 26px auto, 150px 34px; }
+}
+@keyframes a11-far { from { transform: scale(1); } 75%, to { transform: scale(2.3); } }
+@keyframes a11-near { 0%, 42% { opacity: 0; transform: scale(1); } 70% { opacity: 1; } to { opacity: 1; transform: scale(1.7); } }
+@keyframes a11-shadow { 0%, 84% { opacity: 0; transform: translate3d(9%, -14%, 0) scale(0.7); } 92% { opacity: 0.8; } to { opacity: 1; transform: none; } }
+@keyframes a11-drift { to { transform: translate3d(-360px, 0, 0); } }
+@keyframes a11-sweep { from { background-position: 0 -260px, 0 0; } to { background-position: 0 calc(100% + 260px), 0 0; } }
+@keyframes a11-poll { from { clip-path: inset(0 100% 0 0); } to { clip-path: inset(0); } }
+@keyframes a11-tick { from { clip-path: inset(0 100% 0 0); } to { clip-path: inset(0); } }
+
+@media print {
+  .view-content::before, .view-content::after, .markdown-reading-view::before { display: none !important; }
+}
+
+/* --- 9 Artwork: generated by source/Apollo11TranquilityBase/build.py ----------------- */
+
+body {
+{{SHARED}}
+}
+{{CALLS}}

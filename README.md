@@ -5,7 +5,7 @@ An Obsidian theme after Jackson Pollock's black pourings of 1951. Notes are raw 
 ![Light mode](images/light.png)
 ![Dark mode](images/dark.png)
 
-This folder is both the repository and an Obsidian vault for working on the theme. It holds five themes: MyCustomTheme1, [RalphSteadman](#ralphsteadman), [RumpusAndPip](#rumpusandpip), [Emberdeep](#emberdeep) and [Abyssal Span](#abyssal-span-ember--shadow). Open it as a vault and Emberdeep is on; switch in **Settings → Appearance → Themes**.
+This folder is both the repository and an Obsidian vault for working on the theme. It holds six themes: MyCustomTheme1, [RalphSteadman](#ralphsteadman), [RumpusAndPip](#rumpusandpip), [Emberdeep](#emberdeep), [Abyssal Span](#abyssal-span-ember--shadow) and [Apollo 11](#apollo-11-tranquility-base). Open it as a vault and Emberdeep is on; switch in **Settings → Appearance → Themes**.
 
 ## Install in another vault
 
@@ -209,3 +209,52 @@ Edit `theme.src.css` (styles) or `art.py` (everything drawn) in `source/AbyssalS
 - Tested on Obsidian 1.16.2 for macOS. Not tested on phones or tablets, or with community plugins, including Style Settings.
 
 The setting, creatures and artwork are original. The runes follow the elder futhark. The embedded fonts (Metamorphous, Spectral and Proza Libre) are under the [SIL Open Font License](source/AbyssalSpan/fonts/LICENSE).
+
+---
+
+# Apollo 11: Tranquility Base
+
+Reading a note is the landing. You start 50,000 feet up; as you scroll, the Moon comes closer behind the page and the status bar counts down to the surface. Dark mode is the view from the window, light mode is the printed flight plan.
+
+![Dark mode, partway down a note with the 1202 alarm showing](images/apollo-11-dark.png)
+![Light mode](images/apollo-11-light.png)
+![The new tab screen: the lunar module, a flag and an astronaut, with Earth overhead](images/apollo-11-new-tab.png)
+
+## Install Apollo 11
+
+1. Copy `.obsidian/themes/Apollo11TranquilityBase` into your vault's `.obsidian/themes` folder.
+2. Choose **Apollo11TranquilityBase** in **Settings → Appearance → Themes**.
+
+The folder must keep that name. Obsidian skips a theme whose folder and `manifest.json` names differ.
+
+## What moves in Apollo 11
+
+| Where | What happens |
+|---|---|
+| Behind a note | Scrolling brings the ground closer. At the last line you see the lander's shadow and the dust it raises. |
+| Status bar | The lander flies its approach as you scroll, beside its program number and altitude. A 1202 alarm lights on the way down, and the contact light at the end. |
+| Note header | A line shortens and a clock runs down from 12:35 as you read. |
+| Sidebars | Two layers of stars drift at different speeds behind Orion, Cassiopeia and Scorpius. |
+| Command palette | Eight flight controllers answer GO, one after another. |
+| Dialogs | Faint scanlines, with a slow band of light passing down |
+| Callouts | Each opens with a call such as CAPCOM, GO or ABORT. Point at one and its tone shifts along the line. |
+
+The graph view is drawn over a map of the flight to the Moon and back.
+
+With "reduce motion" on in your system settings, the ground, stars and dialogs hold still. The numbers and the status bar lander still follow your scrolling.
+
+With the Style Settings plugin you can hold the ground in orbit, cover the Moon, hide the telemetry, fix the stars, remove the scanlines, or change how bright the ground is in dark mode.
+
+## Change Apollo 11
+
+Edit `theme.src.css` (styles) or `art.py` (drawings) in `source/Apollo11TranquilityBase`, then run `python3 source/Apollo11TranquilityBase/build.py`. The Moon pictures in `plates/` come from `moon.py`, which you only need to run to change the Moon itself. That one needs macOS and takes about half a minute.
+
+## Apollo 11 limits
+
+- The Moon needs space beside the text. Narrow panes, and notes with **Readable line length** off, show a plain page.
+- A note short enough to fit on screen stays at 50,000 feet, because there is nothing to scroll.
+- The status bar display is hidden in windows narrower than 760 pixels.
+- With several panes open, clicking into a sidebar resets the status bar display until you click back into a note.
+- Tested on Obsidian 1.16.2 for macOS. Not tested on phones or tablets, or with community plugins, including Style Settings.
+
+The terrain is invented, not a map of the landing site. This is an unofficial theme, not connected with NASA. The embedded fonts (Jost, Libre Franklin, B612, B612 Mono and DSEG7) are under the [SIL Open Font License](source/Apollo11TranquilityBase/fonts/LICENSE).
