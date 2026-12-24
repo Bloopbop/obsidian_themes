@@ -5,7 +5,7 @@ An Obsidian theme after Jackson Pollock's black pourings of 1951. Notes are raw 
 ![Light mode](images/light.png)
 ![Dark mode](images/dark.png)
 
-This folder is both the repository and an Obsidian vault for working on the theme. It holds four themes: MyCustomTheme1, [RalphSteadman](#ralphsteadman), [RumpusAndPip](#rumpusandpip) and [Emberdeep](#emberdeep). Open it as a vault and RumpusAndPip is on; switch in **Settings → Appearance → Themes**.
+This folder is both the repository and an Obsidian vault for working on the theme. It holds five themes: MyCustomTheme1, [RalphSteadman](#ralphsteadman), [RumpusAndPip](#rumpusandpip), [Emberdeep](#emberdeep) and [Abyssal Span](#abyssal-span-ember--shadow). Open it as a vault and RumpusAndPip is on; switch in **Settings → Appearance → Themes**.
 
 ## Install in another vault
 
@@ -160,3 +160,52 @@ Edit `source/Emberdeep/theme.src.css` (styles) or `art.py` (everything drawn), t
 - Tested on Obsidian 1.16.2 for macOS. Not tested on phones or tablets, or with community plugins, including Style Settings.
 
 The setting, creatures, masons' marks and artwork are original. The embedded fonts (Grenze, Faustina and Alegreya Sans) are under the [SIL Open Font License](source/Emberdeep/fonts/LICENSE).
+
+---
+
+# Abyssal Span: Ember & Shadow
+
+An Obsidian theme cut like a wood engraving, looking straight down from the last bridge. Your note is a causeway of broken slabs; past its edges, arcades fall away to a fire behind the page. Silver light marks where you are, ember marks where you can go.
+
+![Dark mode, with the demon falling past a note](images/abyssal-span-dark.png)
+![Light mode, printed in charcoal on ash](images/abyssal-span-light.png)
+![New tab, with someone holding the bridge](images/abyssal-span-new-tab.png)
+
+## Install Abyssal Span
+
+1. Copy `.obsidian/themes/AbyssalSpanEmber&Shadow` into your vault's `.obsidian/themes` folder. Keep the folder name, or Obsidian won't list the theme.
+2. Choose **AbyssalSpanEmber&Shadow** in **Settings → Appearance → Themes**.
+3. Clear any **Text font** and **Interface font** on the same page to see the theme's own lettering.
+
+## What moves in Abyssal Span
+
+| Where | What happens |
+|---|---|
+| Both sidebars closed | A horned demon falls past the note, shrinks away behind it, and the fire flares |
+| Open tab | The crystal on its staff pulses |
+| Sidebars | Embers drift |
+| New tab | The staff and the fire flicker |
+| Pointing at the status bar | The dark climbs over the edge, with things blinking in it |
+| Pointing at a callout | Light runs down its runes, which spell an old word for the callout's type |
+
+It all stops if your system is set to reduce motion. The [Style Settings](https://github.com/mgmeyers/obsidian-style-settings) plugin gives you these controls:
+
+| Setting | Controls |
+|---|---|
+| Leave it at the bottom | The demon never falls |
+| No embers | Nothing drifts in the sidebars |
+| Steady staff | The open tab glows without pulsing |
+| Cover the drop | Plain stone from edge to edge behind notes |
+| Time between falls | Seconds from one fall to the next, 90 by default |
+
+## Change Abyssal Span
+
+Edit `theme.src.css` (styles) or `art.py` (everything drawn) in `source/AbyssalSpan/`, then run `python3 source/AbyssalSpan/build.py`. It needs only Python 3.8 or later. `burin.py` is the engraving tool that `art.py` draws with.
+
+## Abyssal Span limits
+
+- The drop and the demon need space beside the text. Narrow panes, and notes with **Readable line length** off, show plain stone.
+- While you point at the status bar, the dark covers the bottom right corner of the note.
+- Tested on Obsidian 1.16.2 for macOS. Not tested on phones or tablets, or with community plugins, including Style Settings.
+
+The setting, creatures and artwork are original. The runes follow the elder futhark. The embedded fonts (Metamorphous, Spectral and Proza Libre) are under the [SIL Open Font License](source/AbyssalSpan/fonts/LICENSE).

@@ -1,0 +1,670 @@
+/* ==========================================================================
+   Abyssal Span: Ember & Shadow
+   A wood engraving of the last bridge, and what is under it.
+
+   1 Fonts       4 Frame: tabs, sidebars, status    7 Marks: callouts, tasks, code
+   2 Dials       5 Bridge: the note over the drop   8 Motion
+   3 Palette     6 Headings                         9 Artwork (generated)
+
+   You are looking straight down. The note is a causeway of broken slabs; past
+   its edges, arcades fall away to a point behind the page, where the fire is.
+   Two lights: silver comes from the staff and marks where YOU are (open tab,
+   cursor line, open file, focus). Ember comes from below and marks the way on.
+   Everything is embedded. Nothing loads from the network.
+   ========================================================================== */
+
+/* @settings
+name: "Abyssal Span: Ember & Shadow"
+id: abyssal-span
+settings:
+  - { id: as-no-demon, title: Leave it at the bottom, description: The demon never falls past the note, type: class-toggle }
+  - { id: as-no-embers, title: No embers, description: Nothing drifts in the sidebars, type: class-toggle }
+  - { id: as-steady, title: Steady staff, description: The open tab glows without pulsing, type: class-toggle }
+  - { id: as-solid, title: Cover the drop, description: Plain stone from edge to edge behind notes, type: class-toggle }
+  - { id: as-fall, title: Time between falls, description: Seconds from one fall to the next while both sidebars are closed, type: variable-number-slider, default: 90, min: 60, max: 180, step: 10, format: s }
+*/
+
+/* --- 1 Fonts ------------------------------------------------------------- */
+
+/*! Metamorphous: Copyright (c) 2011 Sorkin Type Co. Spectral: Copyright 2017 The Spectral Project Authors. Proza Libre: Copyright (c) 2015 Jasper de Waard. All SIL Open Font License 1.1 (scripts.sil.org/OFL) */
+{{FONTS}}
+
+/* --- 2 Dials ------------------------------------------------------------- */
+
+body {
+  --as-fall: 90s;                                         /* one fall to the next */
+  --as-deck: calc(var(--file-line-width) + 164px);        /* width of the causeway under a note */
+
+  --as-carved: "AS Metamorphous", "Hoefler Text", Georgia, serif;
+  --as-book: "AS Spectral", "Iowan Old Style", Georgia, serif;
+  --as-plain: "AS Proza", "Gill Sans", "Segoe UI", sans-serif;
+
+  --font-text-theme: var(--as-book);
+  --font-interface-theme: var(--as-plain);
+  --font-monospace-theme: ui-monospace, "SF Mono", Menlo, Consolas, monospace;
+  --font-ui-smaller: 12px;
+  --font-ui-small: 13px;
+  --font-ui-medium: 14.5px;
+  --font-medium: 600;
+  --font-semibold: 600;
+  --line-height-normal: 1.62;
+  --bold-weight: 700;
+
+  /* The deeper the heading, the nearer the fire. */
+  --h1-font: var(--as-carved); --h2-font: var(--as-carved); --h3-font: var(--as-carved);
+  --h4-font: var(--as-carved); --h5-font: var(--as-plain); --h6-font: var(--as-plain);
+  --h1-weight: 400; --h2-weight: 400; --h3-weight: 400; --h4-weight: 400; --h5-weight: 600; --h6-weight: 600;
+  --h1-size: 2.1em;  --h1-line-height: 1.18;
+  --h2-size: 1.66em; --h2-line-height: 1.24;
+  --h3-size: 1.36em; --h3-line-height: 1.3;
+  --h4-size: 1.16em; --h4-line-height: 1.4;
+  --h5-size: 0.96em; --h5-line-height: 1.5;
+  --h6-size: 0.88em; --h6-line-height: 1.5;
+  --h1-color: var(--as-silver); --h2-color: var(--as-steel); --h3-color: var(--as-warm);
+  --h4-color: var(--text-accent); --h5-color: var(--text-normal); --h6-color: var(--text-muted);
+  --inline-title-font: var(--as-carved);
+  --inline-title-weight: 400;
+  --inline-title-size: 2.75em;
+  --inline-title-line-height: 1.1;
+  --inline-title-color: var(--as-silver);
+
+  --radius-s: 1px; --radius-m: 2px; --radius-l: 2px; --radius-xl: 3px;
+  --button-radius: 2px;
+  --input-radius: 2px;
+  --tab-radius: 0; --tab-radius-active: 0; --tab-curve: 0px; --tab-outline-width: 0px;
+  --tab-divider-color: transparent;
+  --nav-item-radius: 0;
+  --nav-item-weight-active: 600;
+  --icon-opacity: 1;
+
+  --checkbox-radius: 1px;
+  --checkbox-size: 17px;
+  --checkbox-color: transparent;
+  --checkbox-color-hover: transparent;
+  --checkbox-border-color: var(--as-iron);
+  --checkbox-border-color-hover: var(--text-accent);
+  --checkbox-marker-color: transparent;
+  --checklist-done-color: var(--text-muted);
+
+  --link-color: var(--text-accent);
+  --link-color-hover: var(--text-accent-hover);
+  --link-external-color: var(--text-accent);
+  --link-external-color-hover: var(--text-accent-hover);
+  --link-decoration-thickness: 1px;
+  --link-unresolved-color: var(--text-muted);
+  --link-unresolved-opacity: 1;
+  --link-unresolved-decoration-style: dotted;
+  --link-unresolved-decoration-color: var(--text-muted);
+  --caret-color: var(--as-silver);
+  --list-marker-color: var(--text-accent);
+  --background-modifier-border-focus: var(--as-steel);
+
+  --tag-color: var(--text-accent);
+  --tag-color-hover: var(--text-accent-hover);
+  --tag-background: transparent;
+  --tag-background-hover: transparent;
+  --tag-border-width: 1px;
+  --tag-border-color: var(--as-tag-line);
+  --tag-border-color-hover: var(--text-accent);
+  --tag-radius: 1px;
+  --tag-padding-x: 0.55em;
+  --tag-padding-y: 0.12em;
+
+  --blockquote-border-thickness: 0;
+  --blockquote-color: var(--as-steel);
+  --blockquote-style: italic;
+  --callout-border-width: 0;
+  --callout-radius: 0;
+  --callout-padding: 13px 18px 13px 50px;
+  --callout-blend-mode: normal;
+  --callout-title-weight: 400;
+  --callout-content-padding: 0;
+
+  --code-normal: var(--text-normal);
+  --code-comment: var(--text-muted);
+  --code-keyword: var(--color-orange);
+  --code-tag: var(--color-red);
+  --code-function: var(--color-cyan);
+  --code-property: var(--color-blue);
+  --code-string: var(--color-green);
+  --code-value: var(--color-yellow);
+  --code-important: var(--color-pink);
+  --code-operator: var(--text-normal);
+  --code-punctuation: var(--text-muted);
+
+  --table-header-font: var(--as-plain);
+  --table-header-weight: 600;
+  --table-header-color: var(--as-silver);
+  --table-header-background: transparent;
+  --table-border-color: var(--background-modifier-border);
+  --table-header-border-color: var(--background-modifier-border-hover);
+
+  --graph-node: var(--as-steel);
+  --graph-node-focused: var(--as-ember);
+  --graph-node-tag: var(--color-orange);
+  --graph-node-attachment: var(--color-cyan);
+  --graph-node-unresolved: var(--text-faint);
+  --graph-line: var(--background-modifier-border-hover);
+}
+
+/* --- 3 Palette: charcoal, silver-steel, ember, deep shadow -------------------
+   Dark is the engraving in white line on black. Light is the same block printed
+   in charcoal on ash paper.                                                     */
+
+.theme-dark {
+  --accent-h: 25; --accent-s: 100%; --accent-l: 67%;
+  --as-silver: #EDF3F8; --as-steel: #B4C2CF; --as-iron: #7E8A96; --as-warm: #E9C3A6; --as-ember: #FF7A2A;
+  --as-stone: #1B1B1F; --as-frame: #0D0C0F; --as-void: #050406; --as-tag-line: #6B4129;
+  --as-lamp: 214, 232, 247; --as-dim: 5, 4, 6;
+  --as-panel: #131316;
+
+  --color-base-00: #141417; --color-base-05: #18181C; --color-base-10: #1B1B1F;
+  --color-base-20: #0D0C0F; --color-base-25: #26272C; --color-base-30: #34373D;
+  --color-base-35: #43474E; --color-base-40: #595F67; --color-base-50: #8C96A0;
+  --color-base-60: #99A3AD; --color-base-70: #A8B1BA; --color-base-100: #D6DADF;
+  --mono-100: #D6DADF; --mono-rgb-100: 214, 218, 223;
+
+  --background-primary: #1B1B1F;
+  --background-primary-alt: #131316;
+  --background-secondary: #0D0C0F;
+  --background-secondary-alt: #08070A;
+  --background-modifier-border: #34373D;
+  --background-modifier-border-hover: #565C64;
+  --background-modifier-hover: rgba(214, 232, 247, 0.07);
+  --background-modifier-form-field: #131316;
+  --text-normal: #D6DADF;
+  --text-muted: #A8B1BA;
+  --text-faint: #8C96A0;
+  --text-accent: #FF9F5E;
+  --text-accent-hover: #FFC79A;
+  --text-error: #FF8B78;
+  --text-on-accent: #190A03;
+  --interactive-accent: #F58B45;
+  --interactive-accent-hover: #FFA76B;
+  --interactive-normal: #27282D;
+  --interactive-hover: #34363C;
+  --divider-color: #050406;
+  --text-selection: rgba(150, 190, 225, 0.28);
+  --text-highlight-bg: #FFA45F;
+
+  --color-red: #FF8B78;    --color-red-rgb: 255, 139, 120;
+  --color-orange: #FF9F5E; --color-orange-rgb: 255, 159, 94;
+  --color-yellow: #E8C36C; --color-yellow-rgb: 232, 195, 108;
+  --color-green: #A6C492;  --color-green-rgb: 166, 196, 146;
+  --color-cyan: #87C5C6;   --color-cyan-rgb: 135, 197, 198;
+  --color-blue: #9FBEDD;   --color-blue-rgb: 159, 190, 221;
+  --color-purple: #BFAFDB; --color-purple-rgb: 191, 175, 219;
+  --color-pink: #E6A3B0;   --color-pink-rgb: 230, 163, 176;
+{{DARK}}
+}
+
+.theme-light {
+  --accent-h: 20; --accent-s: 90%; --accent-l: 31%;
+  --as-silver: #1A2026; --as-steel: #3F4C58; --as-iron: #6A7681; --as-warm: #6B3517; --as-ember: #D9551A;
+  --as-stone: #EDEEEE; --as-frame: #C8CFD4; --as-void: #17171A; --as-tag-line: #D3A488;
+  --as-lamp: 255, 255, 255; --as-dim: 60, 68, 76;
+  --as-panel: #F8F9F9;
+
+  --color-base-00: #EDEEEE; --color-base-05: #E7E9EA; --color-base-10: #E1E4E6;
+  --color-base-20: #C8CFD4; --color-base-25: #BFC7CD; --color-base-30: #B3BCC3;
+  --color-base-35: #9FA9B1; --color-base-40: #7F8A93; --color-base-50: #4A545D;
+  --color-base-60: #434D55; --color-base-70: #3B444C; --color-base-100: #1B1D21;
+  --mono-100: #1B1D21; --mono-rgb-100: 27, 29, 33;
+
+  --background-primary: #EDEEEE;
+  --background-primary-alt: #E0E3E5;
+  --background-secondary: #C8CFD4;
+  --background-secondary-alt: #BCC5CB;
+  --background-modifier-border: #B3BCC3;
+  --background-modifier-border-hover: #87929B;
+  --background-modifier-hover: rgba(27, 29, 33, 0.08);
+  --background-modifier-form-field: #F7F8F8;
+  --text-normal: #1B1D21;
+  --text-muted: #3B444C;
+  --text-faint: #4A545D;
+  --text-accent: #963304;
+  --text-accent-hover: #6B2200;
+  --text-error: #A01A1A;
+  --text-on-accent: #FFFFFF;
+  --interactive-accent: #963304;
+  --interactive-accent-hover: #752602;
+  --interactive-normal: #F7F8F8;
+  --interactive-hover: #FFFFFF;
+  --divider-color: #9FA9B1;
+  --text-selection: rgba(74, 120, 160, 0.24);
+  --text-highlight-bg: #FFBE8C;
+
+  --color-red: #A01A1A;    --color-red-rgb: 160, 26, 26;
+  --color-orange: #963304; --color-orange-rgb: 150, 51, 4;
+  --color-yellow: #6B4F00; --color-yellow-rgb: 107, 79, 0;
+  --color-green: #3A5B25;  --color-green-rgb: 58, 91, 37;
+  --color-cyan: #0F5A5F;   --color-cyan-rgb: 15, 90, 95;
+  --color-blue: #234F7A;   --color-blue-rgb: 35, 79, 122;
+  --color-purple: #543D86; --color-purple-rgb: 84, 61, 134;
+  --color-pink: #8E2D4B;   --color-pink-rgb: 142, 45, 75;
+{{LIGHT}}
+}
+
+/* --- 4 Frame ----------------------------------------------------------------- */
+
+body {
+  --tab-container-background: var(--as-frame);
+  --titlebar-background: var(--as-frame);
+  --titlebar-background-focused: var(--as-frame);
+  --titlebar-text-color: var(--text-muted);
+  --titlebar-text-color-focused: var(--text-normal);
+  --tab-background-active: transparent;
+  --tab-text-color: var(--text-muted);
+  --tab-text-color-active: var(--text-normal);
+  --tab-text-color-focused: var(--text-muted);
+  --tab-text-color-focused-active: var(--text-normal);
+  --tab-text-color-focused-active-current: var(--as-silver);
+  --ribbon-background: var(--as-frame);
+  --ribbon-background-collapsed: var(--as-frame);
+  --status-bar-background: var(--as-void);
+  --status-bar-border-width: 0;
+  --status-bar-text-color: #A8B1BA;
+  --nav-item-color: var(--text-muted);
+  --nav-item-color-hover: var(--text-normal);
+  --nav-item-color-active: var(--as-silver);
+  --nav-item-background-hover: transparent;
+  --nav-item-background-active: transparent;
+  --nav-indentation-guide-color: transparent;
+  --file-header-background: var(--as-frame);
+  --file-header-background-focused: var(--as-frame);
+}
+
+/* The open tab holds the staff. The crystal is at its top left, so that is
+   where the light comes from. */
+.workspace-tab-header::before,
+.workspace-tab-header .workspace-tab-header-inner::after { display: none !important; }
+.workspace .workspace-tab-header.is-active { background: transparent; box-shadow: none; }
+.mod-root .workspace-tab-header.is-active::after {
+  content: "";
+  position: absolute;
+  z-index: -1;
+  inset: -8px -10px 0 0;
+  width: auto;
+  height: auto;
+  border-radius: 0;
+  clip-path: none;
+  box-shadow: none !important;
+  pointer-events: none;
+  opacity: 0.4;
+  background:
+    radial-gradient(circle at 18px 20px, rgba(var(--as-lamp), 0.7), rgba(var(--as-lamp), 0.3) 14px, transparent 62px),
+    linear-gradient(to right, transparent 10px, rgba(var(--as-lamp), 0.17) 40px, transparent 95%);
+  -webkit-mask: linear-gradient(to right, transparent, #000 16px), linear-gradient(to top, transparent, #000 15px);
+  -webkit-mask-composite: source-in;
+  mask: linear-gradient(to right, transparent, #000 16px), linear-gradient(to top, transparent, #000 15px);
+  mask-composite: intersect;
+}
+.mod-root .workspace-tabs.mod-active .workspace-tab-header.is-active::after { opacity: 1; }
+.mod-root .workspace-tab-header.is-active .workspace-tab-header-inner { overflow: visible; }
+.mod-root .workspace-tab-header.is-active .workspace-tab-header-inner::before {
+  content: "";
+  flex: 0 0 auto;
+  align-self: flex-end;
+  width: 15px;
+  height: 36px;
+  margin: 0 5px -3px 0;
+  background: var(--as-staff) center top / 15px auto no-repeat;
+}
+.mod-root .workspace-tab-header.is-active .workspace-tab-header-inner-title { font-weight: 600; }
+body .workspace .mod-sidedock .workspace-tab-container-inner .workspace-tab-header.is-active,
+body .workspace .mod-sidedock .workspace-tab-header-container .workspace-tab-header.is-active { background-color: transparent; }
+.workspace .mod-sidedock .workspace-tab-header.is-active { --icon-color: var(--as-silver); --icon-color-active: var(--as-silver); --icon-color-focused: var(--as-silver); }
+.workspace .mod-sidedock .workspace-tab-header.is-active .workspace-tab-header-inner { background: radial-gradient(circle closest-side, rgba(var(--as-lamp), 0.3), transparent); }
+
+/* Sidebars: the dark beside the bridge. Embers drift through it (section 8). */
+.workspace-split:is(.mod-left-split, .mod-right-split) .workspace-leaf { background: transparent; }
+.workspace-split:is(.mod-left-split, .mod-right-split) .workspace-leaf-content { isolation: isolate; }
+
+.workspace-drawer-vault-name,
+.modal-title,
+.vertical-tab-header-group-title,
+.setting-item-heading .setting-item-name,
+.metadata-properties-title { font-family: var(--as-carved); font-weight: 400; color: var(--as-silver); }
+.modal-title { font-size: 1.7em; line-height: 1.15; }
+.setting-item-heading .setting-item-name { font-size: 1.25em; }
+.vertical-tab-header-group-title, .metadata-properties-title { font-size: 1.08em; }
+.nav-folder-title-content { font-weight: 600; color: var(--text-normal); }
+
+/* Folders hang their files on a chain. */
+.nav-folder > .nav-folder-children { position: relative; }
+.nav-folder > .nav-folder-children::before {
+  content: "";
+  position: absolute;
+  inset: 0 auto 6px -5px;
+  width: 10px;
+  pointer-events: none;
+  background: var(--as-iron);
+  opacity: 0.6;
+  -webkit-mask: var(--as-chain) center top / 10px 18px repeat-y;
+  mask: var(--as-chain) center top / 10px 18px repeat-y;
+}
+/* The open file is the one the staff is lighting. */
+.nav-file-title.is-active { background: linear-gradient(to right, rgba(var(--as-lamp), 0.2), transparent 85%); box-shadow: inset 2px 0 0 var(--as-silver); }
+
+/* Status bar: the edge. Point at it and the dark climbs up over the lip. */
+.status-bar { min-width: 230px; padding-inline-start: 14px; border-radius: 0; background: var(--as-void); }
+.status-bar::after {
+  content: "";
+  position: absolute;
+  inset: -13px 0 auto;
+  height: 14px;
+  pointer-events: none;
+  background: var(--as-void);
+  -webkit-mask: var(--as-ledge) right bottom / 280px 14px repeat-x;
+  mask: var(--as-ledge) right bottom / 280px 14px repeat-x;
+}
+.status-bar::before {
+  content: "";
+  position: absolute;
+  z-index: -1;
+  right: 0;
+  bottom: 0;
+  width: max(100% + 90px, 520px);
+  height: 170px;
+  pointer-events: none;
+  opacity: 0;
+  -webkit-mask: linear-gradient(to right, transparent, #000 190px);
+  mask: linear-gradient(to right, transparent, #000 190px);
+  background:
+    var(--as-eyes-slit) right 206px bottom 58px / 60px 22px no-repeat,
+    var(--as-eyes-round) right 122px bottom 86px / 26px 13px no-repeat,
+    var(--as-eyes-many) right 40px bottom 50px / 50px 21px no-repeat,
+    var(--as-eyes-slit) right 52px bottom 108px / 27px 10px no-repeat,
+    var(--as-eyes-round) right 306px bottom 46px / 18px 9px no-repeat,
+    radial-gradient(100% 100% at 72% 100%, var(--as-void) 44%, rgba(5, 4, 6, 0.8) 62%, transparent 100%);
+}
+.status-bar:hover::before { opacity: 1; }
+
+.modal, .prompt, .menu, .suggestion-container, .popover.hover-popover {
+  border: 1px solid var(--background-modifier-border-hover);
+  box-shadow: 0 18px 50px rgba(0, 0, 0, 0.45);
+}
+.suggestion-item.is-selected,
+.menu-item.selected:not(.is-warning) { background: linear-gradient(to right, rgba(var(--as-lamp), 0.2), rgba(var(--as-lamp), 0.05)); box-shadow: inset 2px 0 0 var(--as-silver); color: var(--as-silver); }
+.theme-light :is(.suggestion-item.is-selected, .menu-item.selected:not(.is-warning)) { background: #D5DBDF; }
+button:not(.clickable-icon) { box-shadow: 0 0 0 1px var(--background-modifier-border-hover); font-weight: 600; }
+.theme-dark .checkbox-container.is-enabled::after { background-color: #190A03; }
+
+:is(button, a, .clickable-icon, .tree-item-self, .workspace-tab-header, .nav-action-button, input[type="checkbox"]):focus-visible {
+  outline: 2px solid var(--as-silver);
+  outline-offset: 2px;
+  box-shadow: none;
+}
+
+/* --- 5 Bridge ------------------------------------------------------------------ */
+
+/* You come out onto the causeway from under the gate. */
+.mod-root .view-header { border-bottom: 0; }
+.mod-root .view-header-title { font-weight: 600; }
+
+/* The drop stays put when you scroll; the causeway moves over it. */
+.mod-root .workspace-leaf-content[data-type="markdown"] > .view-content {
+  position: relative;
+  isolation: isolate;
+  background: var(--as-void) var(--as-abyss) center / cover no-repeat;
+}
+.theme-light .mod-root .workspace-leaf-content[data-type="markdown"] > .view-content { background-color: var(--as-frame); }
+.mod-root .workspace-leaf-content[data-type="markdown"] > .view-content > .markdown-source-view > .cm-editor > .cm-scroller,
+.mod-root .workspace-leaf-content[data-type="markdown"] > .view-content > .markdown-reading-view > .markdown-preview-view {
+  background-color: transparent;
+  background-image:
+    var(--as-verge-l), var(--as-verge-r),
+    linear-gradient(var(--as-stone), var(--as-stone)),
+    linear-gradient(to left, rgba(var(--as-dim), 0.62), transparent), linear-gradient(to right, rgba(var(--as-dim), 0.62), transparent);
+  background-position:
+    calc(50% - var(--as-deck) / 2 + 32px) top, calc(50% + var(--as-deck) / 2 - 32px) top,
+    center top,
+    calc(50% - var(--as-deck) / 2 - 20px) top, calc(50% + var(--as-deck) / 2 + 20px) top;
+  background-size: 64px 960px, 64px 960px, calc(var(--as-deck) - 126px) 100%, 90px 100%, 90px 100%;
+  background-repeat: repeat-y;
+  background-attachment: local, local, local, scroll, scroll;
+}
+/* Full-width notes, and anyone who asks, get stone from edge to edge. */
+.mod-root .workspace-leaf-content[data-type="markdown"] > .view-content > .markdown-source-view:not(.is-readable-line-width) > .cm-editor > .cm-scroller,
+.mod-root .workspace-leaf-content[data-type="markdown"] > .view-content > .markdown-reading-view > .markdown-preview-view:not(.is-readable-line-width),
+body.as-solid .mod-root .workspace-leaf-content[data-type="markdown"] > .view-content > .markdown-source-view > .cm-editor > .cm-scroller,
+body.as-solid .mod-root .workspace-leaf-content[data-type="markdown"] > .view-content > .markdown-reading-view > .markdown-preview-view { background: var(--as-stone); }
+
+/* The staff walks with you: a small light in the margin beside the cursor's line. */
+.markdown-source-view.mod-cm6 .cm-editor.cm-focused .cm-contentContainer .cm-line.cm-active { position: relative; }
+.markdown-source-view.mod-cm6.is-readable-line-width .cm-editor.cm-focused .cm-contentContainer .cm-line.cm-active::after {
+  content: "";
+  position: absolute;
+  top: 0.3em;
+  left: -40px;
+  width: 3px;
+  height: 1.05em;
+  pointer-events: none;
+  background: var(--as-silver);
+  box-shadow: 0 0 12px 3px rgba(var(--as-lamp), 0.55);
+  clip-path: inset(-20px);
+}
+
+/* New tab: somebody is holding the bridge. The commands are the nearest slabs. */
+.mod-root .workspace-leaf-content[data-type="empty"], .mod-root .workspace-leaf-content[data-type="empty"] .view-content { background: var(--as-frame); }
+.mod-root .empty-state {
+  justify-content: flex-end;
+  background: var(--as-scene) center bottom / cover no-repeat;
+}
+.mod-root .empty-state::before,
+.mod-root .empty-state::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  background: var(--as-glow-staff) center bottom / cover no-repeat;
+  opacity: 0.5;
+}
+.mod-root .empty-state::after { background-image: var(--as-glow-fire); mix-blend-mode: color-dodge; }
+.mod-root .empty-state-container { position: relative; z-index: 1; margin: 0 0 34px; }
+.empty-state-title:empty { display: none; }
+.mod-root .empty-state .empty-state-action-list { margin-top: 0; }
+.mod-root .empty-state .empty-state-action-list > .text-icon-button { background: var(--as-stone); color: var(--as-silver); border: 1px solid var(--background-modifier-border-hover); border-radius: 0; }
+.mod-root .empty-state .empty-state-action-list > .text-icon-button:hover { background: var(--interactive-hover); border-color: var(--as-steel); }
+
+/* --- 6 Headings ------------------------------------------------------------------ */
+
+.inline-title,
+.markdown-rendered :is(h1, h2, h3, h4),
+.markdown-source-view.mod-cm6 .cm-line:is(.HyperMD-header-1, .HyperMD-header-2, .HyperMD-header-3, .HyperMD-header-4) { text-wrap: balance; }
+.inline-title { padding-bottom: 0.35em; letter-spacing: -0.01em; }
+
+/* --- 7 Marks ------------------------------------------------------------------------ */
+
+/* A rule is where the bridge has cracked. */
+.markdown-rendered hr,
+.markdown-source-view.mod-cm6 hr {
+  height: 34px;
+  border: none;
+  background: var(--as-fissure) center / 100% 100% no-repeat;
+}
+
+:is(.markdown-rendered, .markdown-source-view.mod-cm6) :is(a.internal-link, a.external-link, .cm-hmd-internal-link .cm-underline, .cm-link .cm-underline) {
+  text-decoration-line: underline;
+  text-underline-offset: 3px;
+}
+:is(.markdown-rendered, .markdown-source-view.mod-cm6) :is(a.internal-link, a.external-link, .cm-hmd-internal-link .cm-underline, .cm-link .cm-underline):hover { text-decoration-thickness: 2px; }
+
+.markdown-rendered mark,
+.markdown-source-view.mod-cm6 .cm-highlight { color: #190A03; background-color: var(--text-highlight-bg); padding: 0.05em 0.2em; }
+:is(.markdown-rendered mark, .cm-highlight) a { color: #6B2200; }
+
+/* Bullets are chips struck off the stone. */
+.markdown-rendered ul > li > .list-bullet::after,
+.markdown-source-view.mod-cm6 .cm-formatting-list-ul .list-bullet::after {
+  width: 8px;
+  height: 8px;
+  border-radius: 0;
+  -webkit-mask: var(--as-chip) center / contain no-repeat;
+  mask: var(--as-chip) center / contain no-repeat;
+}
+
+/* A finished task is crossed with two cuts, and the fire shows through them. */
+input[type="checkbox"] { position: relative; overflow: visible; border-width: 1px; }
+input[type="checkbox"]:checked { border-color: var(--text-accent); }
+input[type="checkbox"]:checked::after {
+  inset: 0;
+  width: auto;
+  height: auto;
+  background: var(--text-accent);
+  -webkit-mask: var(--as-tick) center / 100% 100% no-repeat;
+  mask: var(--as-tick) center / 100% 100% no-repeat;
+}
+
+/* A quotation leans on a staff. */
+.markdown-rendered blockquote {
+  padding-inline-start: 26px;
+  font-style: var(--blockquote-style);
+  background:
+    var(--as-gem) left 3px top 2px / 9px 18px no-repeat,
+    linear-gradient(var(--as-iron), var(--as-iron)) left 7px top 17px / 1.5px 100% no-repeat;
+}
+.markdown-source-view.mod-cm6 .cm-line.HyperMD-quote::before { border-inline-start: 1.5px solid var(--as-iron); }
+
+/* Callouts: standing stones. An old word for the type is cut down the side. */
+.callout {
+  position: relative;
+  background: color-mix(in srgb, var(--as-tone) 6%, var(--as-panel));
+  box-shadow: inset 0 0 0 1px color-mix(in srgb, var(--as-tone) 30%, var(--as-panel));
+}
+.callout::before,
+.callout::after {
+  content: "";
+  position: absolute;
+  pointer-events: none;
+  inset: 1px auto 1px 1px;
+  width: 33px;
+}
+.callout::before {
+  background: color-mix(in srgb, var(--as-tone) 13%, var(--as-panel));
+  border-inline-end: 1px solid color-mix(in srgb, var(--as-tone) 42%, var(--as-panel));
+}
+/* Whole words only: `space` never cuts an inscription short to fill the stone. */
+.callout::after {
+  inset: 7px auto 4px 1px;
+  background: linear-gradient(to bottom, transparent 38%, var(--as-spark) 50%, transparent 62%) 0 -40% / 100% 300% no-repeat, var(--as-tone);
+  -webkit-mask: var(--as-runes) center top / 24px auto no-repeat space;
+  mask: var(--as-runes) center top / 24px auto no-repeat space;
+}
+.theme-dark { --as-spark: #FFFFFF; }
+.theme-light { --as-spark: #FF9A57; }
+.callout .callout-icon, .callout .callout-icon .svg-icon { color: var(--as-tone); }
+.callout .callout-title { font-family: var(--as-carved); font-size: 1.1em; line-height: 1.35; color: var(--as-tone); }
+
+.markdown-rendered pre { border: 1px solid var(--background-modifier-border); }
+.markdown-rendered table,
+.markdown-source-view.mod-cm6 .cm-table-widget table { font-variant-numeric: tabular-nums; }
+.markdown-rendered img:not(.emoji) { box-shadow: 0 0 0 1px var(--background-modifier-border-hover); }
+:is(.markdown-rendered a.tag, .cm-hashtag) { font-family: var(--as-plain); font-size: 0.82em; }
+
+/* --- 8 Motion ---------------------------------------------------------------------------
+   Everything that loops for long moves by transform or opacity, can't be clicked,
+   and obeys "reduce motion".                                                    */
+
+@media (prefers-reduced-motion: no-preference) {
+  /* Staff */
+  body:not(.as-steady) .mod-root .workspace-tabs.mod-active .workspace-tab-header.is-active::after { animation: as-staff 5s ease-in-out infinite; }
+
+  /* Embers. Each sheet is one tile larger than the wall and drifts exactly one tile. */
+  body:not(.as-no-embers) .workspace-split:is(.mod-left-split, .mod-right-split) .workspace-leaf-content::before,
+  body:not(.as-no-embers) .workspace-split:is(.mod-left-split, .mod-right-split) .workspace-leaf-content::after {
+    content: "";
+    position: absolute;
+    z-index: -1;
+    inset: 0 -40px -480px;
+    pointer-events: none;
+    background: var(--as-embers-far) center top / 320px 480px;
+    animation: as-drift 58s linear infinite;
+  }
+  body:not(.as-no-embers) .workspace-split:is(.mod-left-split, .mod-right-split) .workspace-leaf-content::after {
+    background-image: var(--as-embers-near);
+    animation-duration: 34s;
+  }
+
+  /* The demon. Close both sidebars and it falls past the edge of the note, shrinking
+     towards the point where the walls meet, and goes in behind the page. */
+  body:not(.as-no-demon, .as-solid):has(.mod-left-split.is-sidedock-collapsed):has(.mod-right-split.is-sidedock-collapsed) .mod-root .workspace-leaf.mod-active > .workspace-leaf-content[data-type="markdown"] > .view-content {
+    &::before, &::after {
+      content: "";
+      position: absolute;
+      z-index: -1;
+      inset: 0;
+      pointer-events: none;
+    }
+    &::before {
+      transform-origin: 50% 56%;
+      background: var(--as-demon) right 1% top 12% / clamp(230px, 27%, 480px) auto no-repeat;
+      animation: as-fall calc(var(--as-fall) * 2) linear 0.6s infinite both;
+    }
+    &::after {
+      opacity: 0;
+      background: radial-gradient(62% 78% at 50% 56%, #FFB067, rgba(255, 106, 31, 0.6) 45%, transparent);
+      animation: as-flare var(--as-fall) linear 0.6s infinite;
+    }
+  }
+
+  /* New tab */
+  .mod-root .empty-state::before { animation: as-staff 5s ease-in-out infinite; }
+  .mod-root .empty-state::after { animation: as-gutter 3.4s ease-in-out infinite; }
+
+  /* Answers to the pointer */
+  .status-bar::before { transition: opacity 380ms ease-out; }
+  .status-bar:hover::before { animation: as-blink 7s step-end infinite; }
+  .callout::after { transition: background-position 0s; }
+  .callout:hover::after { background-position: 0 140%, 0 0; transition: background-position 1.3s cubic-bezier(0.3, 0, 0.3, 1); }
+  .nav-file-title-content, .nav-folder-title-content { transition: color 140ms ease-out; }
+  input[type="checkbox"]:checked::after { animation: as-strike 260ms cubic-bezier(0.2, 0.9, 0.3, 1); }
+  button:not(.clickable-icon) { transition: background-color 140ms ease-out, transform 90ms ease-out; }
+  button:not(.clickable-icon):active { transform: translateY(1px); }
+}
+
+@keyframes as-staff { 0%, 100% { opacity: 1; } 50% { opacity: 0.5; } }
+@keyframes as-gutter { 0%, 100% { opacity: 0.7; } 22% { opacity: 0.35; } 37% { opacity: 0.6; } 58% { opacity: 0.25; } 80% { opacity: 0.55; } }
+@keyframes as-drift {
+  0%   { transform: translate3d(0, 0, 0); }
+  20%  { transform: translate3d(14px, -96px, 0); }
+  45%  { transform: translate3d(-10px, -216px, 0); }
+  70%  { transform: translate3d(16px, -336px, 0); }
+  100% { transform: translate3d(0, -480px, 0); }
+}
+/* One round is two falls: down the right side, then half a round later down the left. */
+@keyframes as-fall {
+  0%     { transform: translate3d(9%, -62%, 0) scale(1.5) rotate(5deg); }
+  0.9%   { transform: translate3d(1%, -4%, 0) scale(1.12) rotate(1deg); }
+  2%     { transform: translate3d(0, 5%, 0) scale(0.94) rotate(-4deg); }
+  3.2%   { transform: scale(0.62) rotate(-11deg); opacity: 1; }
+  4.2%   { transform: scale(0.2) rotate(-20deg); opacity: 0; }
+  50%    { transform: translate3d(-9%, -62%, 0) scale(-1.5, 1.5) rotate(5deg); opacity: 0; }
+  50.01% { transform: translate3d(-9%, -62%, 0) scale(-1.5, 1.5) rotate(5deg); opacity: 1; }
+  50.9%  { transform: translate3d(-1%, -4%, 0) scale(-1.12, 1.12) rotate(1deg); }
+  52%    { transform: translate3d(0, 5%, 0) scale(-0.94, 0.94) rotate(-4deg); }
+  53.2%  { transform: scale(-0.62, 0.62) rotate(-11deg); opacity: 1; }
+  54.2%  { transform: scale(-0.2, 0.2) rotate(-20deg); opacity: 0; }
+  54.21%, 100% { transform: translate3d(9%, -62%, 0) scale(1.5) rotate(5deg); opacity: 0; }
+}
+@keyframes as-flare { 0%, 7.4% { opacity: 0; } 8.6% { opacity: 0.8; } 9.4% { opacity: 0.45; } 10.2% { opacity: 0.6; } 14%, 100% { opacity: 0; } }
+/* Each creature blinks in its own time: its picture is squashed flat for a moment. */
+@keyframes as-blink {
+  0%, 13%, 43%, 72%, 90%, 100% { background-size: 60px 22px, 26px 13px, 50px 21px, 27px 10px, 18px 9px, auto; }
+  11%  { background-size: 60px 1px, 26px 13px, 50px 21px, 27px 10px, 18px 9px, auto; }
+  41%  { background-size: 60px 22px, 26px 1px, 50px 21px, 27px 1px, 18px 9px, auto; }
+  70%  { background-size: 60px 22px, 26px 13px, 50px 1px, 27px 10px, 18px 1px, auto; }
+  88%  { background-size: 60px 1px, 26px 13px, 50px 21px, 27px 1px, 18px 9px, auto; }
+}
+@keyframes as-strike { from { clip-path: inset(0 100% 100% 0); filter: brightness(2); } to { clip-path: inset(0); filter: none; } }
+
+@media print {
+  .view-content::before, .view-content::after { display: none !important; }
+}
+
+/* --- 9 Artwork: generated by source/AbyssalSpan/build.py ----------------------------- */
+
+body {
+{{SHARED}}
+}
+{{RUNES}}
