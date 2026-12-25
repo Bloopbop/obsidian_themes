@@ -5,7 +5,7 @@ An Obsidian theme after Jackson Pollock's black pourings of 1951. Notes are raw 
 ![Light mode](images/light.png)
 ![Dark mode](images/dark.png)
 
-This folder is both the repository and an Obsidian vault for working on the theme. It holds seven themes: MyCustomTheme1, [RalphSteadman](#ralphsteadman), [RumpusAndPip](#rumpusandpip), [Emberdeep](#emberdeep), [Abyssal Span](#abyssal-span-ember--shadow), [Apollo 11](#apollo-11-tranquility-base) and [Deep Sea](#deep-sea-bioluminescence). Open it as a vault and Emberdeep is on; switch in **Settings → Appearance → Themes**.
+This folder is both the repository and an Obsidian vault for working on the theme. It holds eight themes: MyCustomTheme1, [RalphSteadman](#ralphsteadman), [RumpusAndPip](#rumpusandpip), [Emberdeep](#emberdeep), [Abyssal Span](#abyssal-span-ember--shadow), [Apollo 11](#apollo-11-tranquility-base), [Deep Sea](#deep-sea-bioluminescence) and [Vinyl Studio](#vinyl-studio-side-a). Open it as a vault and Emberdeep is on; switch in **Settings → Appearance → Themes**.
 
 ## Install in another vault
 
@@ -306,3 +306,51 @@ Edit `theme.src.css` (styles) or `art.py` (drawings) in `source/DeepSeaBiolumine
 - Tested on Obsidian 1.16.2 for macOS. Not tested on phones or tablets, or with community plugins, including Style Settings.
 
 The artwork is original. The embedded fonts (Sansita Swashed, Rosario, Cabin and Sometype Mono) are under the [SIL Open Font License](source/DeepSeaBioluminescence/fonts/LICENSE).
+
+---
+
+# Vinyl Studio: Side A
+
+Your note is a side of a record, and you are what plays it. Scrolling turns the record and carries the arm in toward the label. Typing kicks the needle of the VU meter. Stop, and both stop. Dark mode is a black pressing under a lamp, and light mode is a teal one by day.
+
+![Dark mode, with a record and tonearm beside the note and the meter reading a keystroke](images/vinyl-studio-dark.png)
+![Light mode, with the teal pressing](images/vinyl-studio-light.png)
+![The new tab screen: a turntable with the arm on the record](images/vinyl-studio-new-tab.png)
+
+## Install Vinyl Studio
+
+1. Copy `.obsidian/themes/VinylStudioSideA` into your vault's `.obsidian/themes` folder.
+2. Choose **VinylStudioSideA** in **Settings → Appearance → Themes**.
+
+The folder must keep that name. Obsidian skips a theme whose folder and `manifest.json` names differ.
+
+## What plays in Vinyl Studio
+
+| Where | What happens |
+|---|---|
+| Beside a note | A record, half out of the sidebar. The arm shows how far through the note you are, from the lead-in groove to the run-out. |
+| Status bar | A VU meter. Each key kicks the needle to 0 or into the red, and it falls back when you pause. |
+| Tabs | Record sleeves. The open one is pulled up with its record half out. A title's first letter picks the sleeve art. |
+| File explorer | A record shop's bin: folders are divider cards and files are spines. Acoustic foam covers the wall behind it, or perforated tile in light mode. |
+| Callouts | The back of a sleeve. The kind is printed on an obi, the paper band round a Japanese pressing, when the callout is tall enough for the word. |
+| Marks | Highlights are masking tape, inline code is label-maker tape and tags are price stickers. A finished task gets the adapter that fills the hole in a 45. |
+| Graph view | Your notes lie on a record. |
+| New tab | A turntable running at a true 33⅓ rpm. Move the pointer over it and the arm swings across. Leave it there for 22 minutes and it plays the whole side. |
+
+With "reduce motion" on in your system settings, the record and the needle stay still. The arm still follows your scrolling.
+
+With the Style Settings plugin you can clear the record away, stop the platter, mute or remove the meter, strip the walls, set note titles in a plainer face, or change how fast the needle falls (0.6 to 4 seconds).
+
+## Change Vinyl Studio
+
+Edit `theme.src.css` (styles) or `art.py` (drawings) in `source/VinylStudioSideA`, then run `python3 source/VinylStudioSideA/build.py`. The record, arm, label and meter come from `studio.html`. To change one, edit it, open it in Chrome, click each picture to save it into `hardware/`, and build again.
+
+## Vinyl Studio limits
+
+- The record needs space beside the text, so it shrinks with the margin and disappears in panes under 960 pixels wide or with **Readable line length** off.
+- Short notes that don't scroll leave the arm at the start.
+- The meter answers to the caret, so clicking or using the arrow keys moves the needle too. It is hidden in windows under 640 pixels wide.
+- Note titles are set in Monoton, which has no lowercase. Letters it lacks appear in another face.
+- Tested on Obsidian 1.16.2 for macOS. Not tested on phones or tablets, or with community plugins, including Style Settings.
+
+The artwork is original. The embedded fonts (Monoton, Corben, Andada Pro, Familjen Grotesk and DM Mono) are under the [SIL Open Font License](source/VinylStudioSideA/fonts/LICENSE).

@@ -1,0 +1,727 @@
+/* ==========================================================================
+   Vinyl Studio: Side A
+   Your note is a side of a record, and you are what plays it.
+
+   1 Fonts       4 Frame: sleeves, shelf, meter     7 Marks: obi, tape, tags, tasks
+   2 Dials       5 Deck: the note, the new tab      8 Motion
+   3 Palette     6 Headings                         9 Artwork (generated)
+
+   Scrolling turns the record beside your note and carries the arm in toward the label,
+   so the needle shows how far through you are. Typing is the signal: every key kicks
+   the meter in the status bar. Stop, and both stop.
+   Dark mode is the black pressing under a lamp. Light mode is the teal one, by day.
+   Everything is embedded. Nothing loads from the network.
+   ========================================================================== */
+
+/* @settings
+name: "Vinyl Studio: Side A"
+id: vinyl-studio
+settings:
+  - { id: vs-no-record, title: Clear the deck, description: No record beside the note, type: class-toggle }
+  - { id: vs-stop, title: Stop the platter, description: The record on a new tab stands still, type: class-toggle }
+  - { id: vs-mute, title: Mute the meter, description: The needle rests while you type, type: class-toggle }
+  - { id: vs-no-meter, title: No meter, description: Take the VU meter off the status bar, type: class-toggle }
+  - { id: vs-plain-walls, title: Bare walls, description: No acoustic foam or tile behind the sidebars, type: class-toggle }
+  - { id: vs-plain-title, title: Plain titles, description: Set note titles in the heading face, type: class-toggle }
+  - { id: vs-release, title: Needle release, description: How long the needle takes to fall back, type: variable-number-slider, default: 1.6, min: 0.6, max: 4, step: 0.1, format: s }
+*/
+
+/* --- 1 Fonts ------------------------------------------------------------- */
+
+/*! Monoton: Copyright (c) 2011 Vernon Adams, Reserved Font Name 'Monoton'. Corben: Copyright (c) 2010, 2011 Vernon Adams, Reserved Font Name 'Corben'. Andada Pro: Copyright 2011 The Andada Pro Project Authors. Familjen Grotesk: Copyright 2021 The Familjen Grotesk Project Authors. DM Mono: Copyright 2020 The DM Mono Project Authors. All SIL Open Font License 1.1 (scripts.sil.org/OFL) */
+{{FONTS}}
+
+@property --vs-needle { syntax: "<angle>"; inherits: false; initial-value: -47deg; }
+
+/* --- 2 Dials ------------------------------------------------------------- */
+
+body {
+  --vs-release: 1.6s;                                       /* how long the needle takes to fall back */
+
+  --vs-groove-face: "VS Monoton", "VS Corben", "Cooper Black", Georgia, serif;
+  --vs-cover: "VS Corben", "Cooper Black", Georgia, serif;
+  --vs-liner: "VS Andada", "Iowan Old Style", Georgia, serif;
+  --vs-panel: "VS Familjen", "Helvetica Neue", Arial, sans-serif;
+
+  --font-text-theme: var(--vs-liner);
+  --font-interface-theme: var(--vs-panel);
+  --font-monospace-theme: "VS DM Mono", ui-monospace, Menlo, Consolas, monospace;
+  --font-ui-smaller: 12px;
+  --font-ui-small: 13.5px;
+  --font-ui-medium: 14.5px;
+  --font-medium: 600;
+  --font-semibold: 600;
+  --line-height-normal: 1.65;
+  --bold-weight: 700;
+
+  --h1-font: var(--vs-cover); --h2-font: var(--vs-cover); --h3-font: var(--vs-cover);
+  --h4-font: var(--vs-cover); --h5-font: var(--vs-panel); --h6-font: var(--vs-panel);
+  --h1-weight: 700; --h2-weight: 700; --h3-weight: 700; --h4-weight: 700; --h5-weight: 600; --h6-weight: 600;
+  --h1-size: 2em;    --h1-line-height: 1.15;
+  --h2-size: 1.6em;  --h2-line-height: 1.2;
+  --h3-size: 1.3em;  --h3-line-height: 1.3;
+  --h4-size: 1.1em;  --h4-line-height: 1.4;
+  --h5-size: 1em;    --h5-line-height: 1.5;
+  --h6-size: 0.9em;  --h6-line-height: 1.5;
+  --h1-color: var(--text-accent); --h2-color: var(--vs-bright); --h3-color: var(--color-cyan);
+  --h4-color: var(--vs-bright); --h5-color: var(--text-accent); --h6-color: var(--text-muted);
+  --inline-title-font: var(--vs-groove-face);
+  --inline-title-weight: 400;
+  --inline-title-size: 3em;
+  --inline-title-line-height: 1.08;
+  --inline-title-color: var(--vs-bright);
+
+  --radius-s: 2px; --radius-m: 3px; --radius-l: 4px; --radius-xl: 6px;
+  --button-radius: 3px;
+  --input-radius: 3px;
+  --tab-radius: 0; --tab-radius-active: 0; --tab-curve: 0px; --tab-outline-width: 0px;
+  --tab-divider-color: transparent;
+  --nav-item-radius: 2px;
+  --nav-item-weight-active: 600;
+  --icon-opacity: 1;
+
+  --checkbox-radius: 50%;
+  --checkbox-size: 18px;
+  --checkbox-color: transparent;
+  --checkbox-color-hover: transparent;
+  --checkbox-border-color: var(--text-faint);
+  --checkbox-border-color-hover: var(--text-accent);
+  --checkbox-marker-color: transparent;
+  --checklist-done-color: var(--text-muted);
+
+  /* Mixing desk: faders and lit switches */
+  --slider-thumb-width: 14px;
+  --slider-thumb-height: 26px;
+  --slider-thumb-radius: 2px;
+  --slider-thumb-background: linear-gradient(#0000 46%, #FFF3DC 46%, #FFF3DC 54%, #0000 54%), linear-gradient(#4B443B, #26221E 30%, #171411 70%, #38322B);
+  --slider-thumb-shadow: 0 2px 5px rgba(0, 0, 0, 0.55), inset 0 0 0 1px #0A0908;
+  --toggle-radius: 3px;
+  --toggle-thumb-radius: 2px;
+  --toggle-thumb-color: linear-gradient(90deg, #EFE1C2, #FFF8E8 45%, #C9B892);
+
+  --link-color: var(--text-accent);
+  --link-color-hover: var(--text-accent-hover);
+  --link-external-color: var(--color-cyan);
+  --link-external-color-hover: var(--text-accent-hover);
+  --link-decoration-thickness: 1px;
+  --link-unresolved-color: var(--color-cyan);
+  --link-unresolved-opacity: 1;
+  --link-unresolved-decoration-style: dotted;
+  --link-unresolved-decoration-color: var(--color-cyan);
+  --caret-color: var(--text-accent);
+  --list-marker-color: var(--text-accent);
+  --background-modifier-border-focus: var(--text-accent);
+
+  --blockquote-border-thickness: 0;
+  --blockquote-color: var(--text-normal);
+  --blockquote-style: italic;
+  --callout-border-width: 0;
+  --callout-radius: 0;
+  --callout-padding: 16px 22px 18px 62px;
+  --callout-blend-mode: normal;
+  --callout-title-weight: 700;
+  --callout-content-padding: 0;
+  --callout-content-indent: 0px;
+
+  --code-normal: var(--text-normal);
+  --code-comment: var(--text-muted);
+  --code-keyword: var(--color-orange);
+  --code-tag: var(--color-red);
+  --code-function: var(--color-cyan);
+  --code-property: var(--color-blue);
+  --code-string: var(--color-green);
+  --code-value: var(--color-yellow);
+  --code-important: var(--color-pink);
+  --code-operator: var(--text-normal);
+  --code-punctuation: var(--text-muted);
+
+  --table-header-font: var(--vs-panel);
+  --table-header-weight: 600;
+  --table-header-color: var(--vs-bright);
+  --table-header-background: transparent;
+  --table-border-color: var(--background-modifier-border);
+  --table-header-border-color: var(--background-modifier-border-hover);
+
+  --graph-node: var(--color-orange);
+  --graph-node-focused: var(--vs-bright);
+  --graph-node-tag: var(--color-cyan);
+  --graph-node-attachment: var(--color-yellow);
+  --graph-node-unresolved: var(--text-faint);
+  --graph-line: var(--background-modifier-border-hover);
+  --graph-text: var(--text-normal);
+}
+
+/* --- 3 Palette: matte black, warm amber, cream label, teal ------------------------ */
+
+.theme-dark {
+  --accent-h: 36; --accent-s: 88%; --accent-l: 59%;
+  --vs-bright: #FFF3DC; --vs-page: #121110; --vs-frame: #0B0A0A; --vs-on-tone: #17120C;
+  --vs-card: #EFE1C2; --vs-card-ink: #1C1713; --vs-stock: #211E1B; --vs-edge: #4A4238;
+  --vs-lamp: radial-gradient(75% 62% at 0 0, rgba(255, 158, 60, 0.17), rgba(255, 140, 50, 0.05) 55%, transparent);
+  --vs-room: radial-gradient(80% 95% at 6% 0, rgba(255, 164, 68, 0.36), rgba(214, 108, 36, 0.13) 45%, transparent 78%), linear-gradient(#171412, #0C0B0A);
+  --vs-dymo: linear-gradient(#1D8077, #12635C 14%, #12635C 84%, #0B4843);
+
+  --color-base-00: #0B0A0A; --color-base-05: #0F0E0D; --color-base-10: #121110;
+  --color-base-20: #0B0A0A; --color-base-25: #211E1B; --color-base-30: #332E28;
+  --color-base-35: #4A4238; --color-base-40: #6B6154; --color-base-50: #A09379;
+  --color-base-60: #ADA088; --color-base-70: #BCAF97; --color-base-100: #EADFCB;
+  --mono-100: #EADFCB; --mono-rgb-100: 234, 223, 203;
+
+  --background-primary: #121110;
+  --background-primary-alt: #1B1917;
+  --background-secondary: #0B0A0A;
+  --background-secondary-alt: #070606;
+  --background-modifier-border: #332E28;
+  --background-modifier-border-hover: #6B6154;
+  --background-modifier-hover: rgba(242, 165, 58, 0.11);
+  --background-modifier-form-field: #0B0A0A;
+  --text-normal: #EADFCB;
+  --text-muted: #BCAF97;
+  --text-faint: #A09379;
+  --text-accent: #F5AC45;
+  --text-accent-hover: #FFD08A;
+  --text-error: #FF8C70;
+  --text-on-accent: #1C1206;
+  --interactive-accent: #F2A53A;
+  --interactive-accent-hover: #FFC062;
+  --interactive-normal: #211E1B;
+  --interactive-hover: #332E28;
+  --divider-color: #211E1B;
+  --text-selection: rgba(35, 140, 130, 0.5);
+
+  --color-red: #FF8C70;    --color-red-rgb: 255, 140, 112;
+  --color-orange: #F5AC45; --color-orange-rgb: 245, 172, 69;
+  --color-yellow: #EBD27A; --color-yellow-rgb: 235, 210, 122;
+  --color-green: #A3C97A;  --color-green-rgb: 163, 201, 122;
+  --color-cyan: #5CC9BC;   --color-cyan-rgb: 92, 201, 188;
+  --color-blue: #8FBCD4;   --color-blue-rgb: 143, 188, 212;
+  --color-purple: #CDA6C9; --color-purple-rgb: 205, 166, 201;
+  --color-pink: #F29BA0;   --color-pink-rgb: 242, 155, 160;
+{{DARK}}
+}
+
+.theme-light {
+  --accent-h: 24; --accent-s: 88%; --accent-l: 30%;
+  --vs-bright: #1C1713; --vs-page: #F8F1E1; --vs-frame: #E3D5B8; --vs-on-tone: #FFF8E8;
+  --vs-card: #17736C; --vs-card-ink: #FFF8E8; --vs-stock: #EEE2C8; --vs-edge: #A8957A;
+  --vs-lamp: radial-gradient(80% 70% at 0 0, #FFFCF3, transparent);
+  --vs-room: radial-gradient(90% 100% at 8% 0, #FFFDF6, transparent 75%), linear-gradient(#F1E6CD, #E2D3B3);
+  --vs-dymo: linear-gradient(#1D8077, #12635C 14%, #12635C 84%, #0B4843);
+
+  --color-base-00: #FFFFFF; --color-base-05: #FCF8EE; --color-base-10: #F8F1E1;
+  --color-base-20: #E3D5B8; --color-base-25: #D9CAAA; --color-base-30: #C9B892;
+  --color-base-35: #A8957A; --color-base-40: #8A7860; --color-base-50: #5E503D;
+  --color-base-60: #554836; --color-base-70: #4A3E2F; --color-base-100: #231C15;
+  --mono-100: #231C15; --mono-rgb-100: 35, 28, 21;
+
+  --background-primary: #F8F1E1;
+  --background-primary-alt: #EFE4CC;
+  --background-secondary: #E3D5B8;
+  --background-secondary-alt: #D9CAAA;
+  --background-modifier-border: #CFBF9C;
+  --background-modifier-border-hover: #8A7860;
+  --background-modifier-hover: rgba(143, 60, 9, 0.1);
+  --background-modifier-form-field: #FFFCF4;
+  --text-normal: #231C15;
+  --text-muted: #4A3E2F;
+  --text-faint: #5E503D;
+  --text-accent: #8F3C09;
+  --text-accent-hover: #5E2503;
+  --text-error: #A02412;
+  --text-on-accent: #FFF8E8;
+  --interactive-accent: #A3460C;
+  --interactive-accent-hover: #8F3C09;
+  --interactive-normal: #FCF8EE;
+  --interactive-hover: #FFFFFF;
+  --divider-color: #C9B892;
+  --text-selection: rgba(242, 165, 58, 0.42);
+
+  --color-red: #A02412;    --color-red-rgb: 160, 36, 18;
+  --color-orange: #8F3C09; --color-orange-rgb: 143, 60, 9;
+  --color-yellow: #6B4E00; --color-yellow-rgb: 107, 78, 0;
+  --color-green: #3E5B16;  --color-green-rgb: 62, 91, 22;
+  --color-cyan: #0D5C56;   --color-cyan-rgb: 13, 92, 86;
+  --color-blue: #234F6B;   --color-blue-rgb: 35, 79, 107;
+  --color-purple: #6A3467; --color-purple-rgb: 106, 52, 103;
+  --color-pink: #96284A;   --color-pink-rgb: 150, 40, 74;
+{{LIGHT}}
+}
+
+/* --- 4 Frame ----------------------------------------------------------------- */
+
+body {
+  --tab-container-background: var(--vs-frame);
+  --titlebar-background: var(--vs-frame);
+  --titlebar-background-focused: var(--vs-frame);
+  --titlebar-text-color: var(--text-muted);
+  --titlebar-text-color-focused: var(--text-normal);
+  --tab-background-active: transparent;
+  --tab-text-color: var(--text-muted);
+  --tab-text-color-active: var(--text-normal);
+  --tab-text-color-focused: var(--text-muted);
+  --tab-text-color-focused-active: var(--text-normal);
+  --tab-text-color-focused-active-current: var(--vs-card-ink);
+  --ribbon-background: var(--vs-frame);
+  --ribbon-background-collapsed: var(--vs-frame);
+  --status-bar-background: var(--vs-frame);
+  --status-bar-border-width: 0;
+  --status-bar-text-color: var(--text-muted);
+  --nav-item-color: var(--text-muted);
+  --nav-item-color-hover: var(--vs-bright);
+  --nav-item-color-active: var(--vs-card-ink);
+  --nav-item-background-hover: transparent;
+  --nav-item-background-active: transparent;
+  --nav-indentation-guide-color: var(--vs-edge);
+  --file-header-background: var(--vs-page);
+  --file-header-background-focused: var(--vs-page);
+}
+
+/* Tabs are sleeves standing in a crate. The one that is playing is pulled up, with the
+   record half out. The first letter of a title picks the sleeve, so a note keeps its own. */
+body { --vs-sleeve: var(--vs-sleeve-sun); }
+{{SLEEVES}}
+.workspace-tab-header::before,
+.workspace-tab-header .workspace-tab-header-inner::after { display: none !important; }
+.workspace .workspace-tab-header.is-active { background: transparent; box-shadow: none; }
+.mod-root .workspace-tab-header .workspace-tab-header-inner {
+  position: relative;
+  height: 27px;
+  margin-top: 8px;
+  padding-inline-start: 34px;
+  border-radius: 1px 1px 0 0;
+  background: var(--vs-sleeve) left top / 27px 27px no-repeat, var(--vs-stock);
+  box-shadow: inset 0 1px 0 var(--vs-edge), inset 27px 0 0 -26px rgba(0, 0, 0, 0.3);
+}
+.mod-root .workspace-tab-header:not(.is-active):hover .workspace-tab-header-inner { height: 30px; margin-top: 5px; background: var(--vs-sleeve) left top / 27px 27px no-repeat, var(--background-modifier-border); }
+.mod-root .workspace-tab-header.is-active { margin-inline-end: 18px; }
+.mod-root .workspace-tab-header.is-active .workspace-tab-header-inner { height: 34px; margin-top: 1px; background-size: 34px 34px, auto; padding-inline-start: 42px; overflow: hidden; }
+.mod-root .workspace-tabs.mod-active .workspace-tab-header.is-active .workspace-tab-header-inner { background-color: var(--vs-card); box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.5); }
+.mod-root .workspace-tabs.mod-active .workspace-tab-header.is-active { --icon-color: var(--vs-card-ink); --icon-color-hover: var(--vs-card-ink); }
+.mod-root .workspace-tabs.mod-active .workspace-tab-header.is-active .workspace-tab-header-inner-close-button { color: var(--vs-card-ink); }
+.mod-root .workspace-tabs.mod-active .workspace-tab-header.is-active .workspace-tab-header-inner-title { font-weight: 600; color: var(--vs-card-ink); }
+.mod-root .workspace-tab-header.is-active::after {
+  content: "";
+  position: absolute;
+  z-index: -1;
+  inset: 2px -17px auto auto;
+  width: 32px;
+  height: 32px;
+  border-radius: 50%;
+  clip-path: none;
+  box-shadow: none !important;
+  pointer-events: none;
+  opacity: 1;
+  background: var(--vs-puck);
+}
+body { --vs-puck: conic-gradient(from 20deg, transparent 0 8%, rgba(255, 214, 150, 0.5) 13%, transparent 19% 50%, transparent 58%, rgba(255, 214, 150, 0.42) 63%, transparent 69%), radial-gradient(circle, #EFE1C2 0 1px, #DE6B22 1.6px 5.4px, #171411 6px 8px, #2E2924 8.4px, #171411 9px 11px, #2E2924 11.4px, #171411 12px 15.4px, #4A4238 16px); }
+.theme-light { --vs-puck: conic-gradient(from 20deg, transparent 0 8%, rgba(255, 255, 255, 0.7) 13%, transparent 19% 58%, rgba(255, 255, 255, 0.6) 63%, transparent 69%), radial-gradient(circle, #FFF8E8 0 1px, #DE6B22 1.6px 5.4px, #1E837B 6px 8px, #12635C 8.4px, #1E837B 9px 11px, #12635C 11.4px, #1E837B 12px 15.4px, #0B4843 16px); }
+
+/* Sidebar tools are the desk's buttons: the one pressed in has its lamp on. */
+body .workspace .mod-sidedock .workspace-tab-container-inner .workspace-tab-header.is-active,
+body .workspace .mod-sidedock .workspace-tab-header-container .workspace-tab-header.is-active { background-color: transparent; }
+.workspace .mod-sidedock .workspace-tab-header.is-active { --icon-color: var(--text-accent); --icon-color-active: var(--text-accent); --icon-color-focused: var(--text-accent); }
+.workspace .mod-sidedock .workspace-tab-header .workspace-tab-header-inner { position: relative; }
+.workspace .mod-sidedock .workspace-tab-header.is-active .workspace-tab-header-inner::before {
+  content: "";
+  position: absolute;
+  inset: auto 25% 0;
+  height: 2px;
+  background: var(--text-accent);
+  box-shadow: 0 0 9px 1px var(--text-accent);
+}
+.theme-light .workspace .mod-sidedock .workspace-tab-header.is-active .workspace-tab-header-inner::before { box-shadow: none; }
+
+/* Sidebars: the studio wall. Acoustic foam at night, perforated tile by day. */
+.workspace-split:is(.mod-left-split, .mod-right-split) .workspace-leaf { background: transparent; }
+.workspace-split:is(.mod-left-split, .mod-right-split) .workspace-leaf-content { background: linear-gradient(200deg, transparent 40%, var(--vs-frame)), var(--vs-wall) var(--vs-frame); }
+.theme-dark .workspace-split:is(.mod-left-split, .mod-right-split) .workspace-leaf-content { background: radial-gradient(130% 46% at 100% 0, rgba(255, 158, 60, 0.13), transparent), linear-gradient(transparent 30%, rgba(11, 10, 10, 0.86)), var(--vs-wall) var(--vs-frame); }
+body.vs-plain-walls { --vs-wall: none; }
+
+/* A folder is the divider card in a record shop's bin; the files behind it are spines. */
+.nav-folder-title, .nav-file-title { position: relative; isolation: isolate; }
+.nav-folder-title-content { font-weight: 600; color: var(--text-normal); }
+.nav-folder-title::before {
+  content: "";
+  position: absolute;
+  z-index: -1;
+  inset: 1px 0;
+  background: var(--vs-stock);
+  clip-path: polygon(0 5px, 3px 0, 62% 0, calc(62% + 7px) 7px, 100% 7px, 100% 100%, 0 100%);
+}
+.nav-folder-title:hover::before { background: var(--background-modifier-border); }
+.nav-file-title::before {
+  content: "";
+  position: absolute;
+  z-index: -1;
+  inset: 1px 24px 1px 0;
+  opacity: 0;
+  background: var(--vs-stock);
+  box-shadow: inset 3px 0 0 var(--color-cyan);
+}
+.nav-file-title:hover::before { opacity: 1; }
+.nav-file-title.is-active::before { opacity: 1; background: var(--vs-card); box-shadow: inset 3px 0 0 #DE6B22; }
+.nav-file-title.is-active { font-weight: 600; }
+.nav-file-title.is-active::after {
+  content: "";
+  position: absolute;
+  z-index: -2;
+  inset: 50% 6px auto auto;
+  width: 32px;
+  height: 32px;
+  margin-top: -16px;
+  background: var(--vs-puck);
+  clip-path: circle(12.6px);
+}
+.nav-file-title:is(:hover, .is-active) .nav-file-title-content { transform: translateX(5px); }
+
+.workspace-drawer-vault-name,
+.modal-title,
+.vertical-tab-header-group-title,
+.setting-item-heading .setting-item-name,
+.metadata-properties-title { font-family: var(--vs-cover); font-weight: 700; color: var(--vs-bright); }
+.modal-title { font-size: 1.6em; line-height: 1.15; }
+.setting-item-heading .setting-item-name { font-size: 1.15em; }
+.vertical-tab-header-group-title, .metadata-properties-title { font-size: 1.05em; }
+
+/* Status bar: a VU meter. Section 8 moves the needle, and your typing drives it. */
+.status-bar { align-items: center; min-height: 32px; padding: 4px 12px 4px 10px; border-radius: 3px 0 0 0; background: var(--vs-frame); box-shadow: 0 0 0 1px var(--background-modifier-border); }
+body:not(.vs-no-meter) .status-bar { padding-inline-end: 140px; }
+body:not(.vs-no-meter) .status-bar::before,
+body:not(.vs-no-meter) .status-bar::after {
+  content: "";
+  position: absolute;
+  right: 9px;
+  bottom: 7px;
+  width: 120px;
+  height: 58px;
+  pointer-events: none;
+}
+body:not(.vs-no-meter) .status-bar::before {
+  border-radius: 2px;
+  background: linear-gradient(116deg, rgba(255, 255, 255, 0.3), rgba(255, 255, 255, 0.05) 36%, transparent 36.6%), var(--vs-face) center / 100% 100%;
+  box-shadow: inset 0 3px 7px rgba(60, 25, 0, 0.5), 0 0 0 1px #000000, 0 0 0 5px var(--vs-frame), 0 0 0 6px var(--vs-edge);
+}
+.theme-dark:not(.vs-no-meter) .status-bar::before { box-shadow: inset 0 3px 7px rgba(60, 25, 0, 0.6), 0 0 0 1px #000000, 0 0 0 5px #171411, 0 0 0 6px var(--vs-edge), 0 -4px 46px 4px rgba(255, 160, 50, 0.22); }
+body:not(.vs-no-meter) .status-bar::after {
+  background:
+    conic-gradient(from calc(var(--vs-needle) - 0.7deg) at 50% 127.6%, transparent, #160C05 0.3deg 1.1deg, transparent 1.4deg),
+    conic-gradient(from calc(var(--vs-needle) + 1.1deg) at 50% 131%, transparent, rgba(70, 30, 0, 0.32) 0.7deg 1.4deg, transparent 2.2deg);
+  -webkit-mask: radial-gradient(circle at 50% 127.6%, #000000 54px, transparent 54.8px);
+  mask: radial-gradient(circle at 50% 127.6%, #000000 54px, transparent 54.8px);
+}
+@media (max-width: 640px) {
+  body:not(.vs-no-meter) .status-bar { padding-inline-end: 12px; }
+  body:not(.vs-no-meter) .status-bar:is(*)::before, body:not(.vs-no-meter) .status-bar:is(*)::after { display: none; }
+}
+
+.modal, .prompt, .menu, .suggestion-container, .popover.hover-popover {
+  border: 1px solid var(--vs-edge);
+  box-shadow: 0 18px 60px rgba(0, 0, 0, 0.5);
+}
+.theme-light :is(.modal, .prompt, .menu, .suggestion-container, .popover.hover-popover) { box-shadow: 0 18px 50px rgba(80, 55, 20, 0.35); }
+
+/* The switcher is a jukebox: the title strip you are on is the one that lights. */
+.prompt .suggestion-item { border: 1px solid transparent; border-inline-width: 9px; }
+.suggestion-item.is-selected,
+.menu-item.selected:not(.is-warning) { background: #EFE1C2; color: #1C1713; --text-muted: #4A3E2F; --text-faint: #5E503D; --text-normal: #1C1713; --icon-color: #1C1713; }
+.menu-item.selected:not(.is-warning) .menu-item-icon { color: #1C1713; }
+.suggestion-item.is-selected .suggestion-highlight { color: #8F3C09; }
+.prompt .suggestion-item.is-selected { border-color: #B23A14; border-radius: 3px; }
+.prompt .suggestion-item.is-selected .suggestion-hotkey { background: #1C1713; color: #EFE1C2; }
+
+button:not(.clickable-icon) { font-weight: 600; box-shadow: inset 0 1px 0 rgba(255, 243, 220, 0.12), 0 0 0 1px var(--vs-edge), 0 2px 0 1px rgba(0, 0, 0, 0.28); }
+button:not(.clickable-icon):active { box-shadow: inset 0 2px 4px rgba(0, 0, 0, 0.35), 0 0 0 1px var(--vs-edge); }
+.checkbox-container { box-shadow: inset 0 1px 4px rgba(0, 0, 0, 0.55); }
+.theme-dark .checkbox-container.is-enabled { box-shadow: 0 0 12px rgba(242, 165, 58, 0.5); }
+
+:is(button, a, .clickable-icon, .tree-item-self, .workspace-tab-header, .nav-action-button, input[type="checkbox"]):focus-visible {
+  outline: 2px solid var(--text-accent);
+  outline-offset: 2px;
+  box-shadow: none;
+}
+
+/* --- 5 Deck ---------------------------------------------------------------------
+   One set of parts, measured in real millimetres: a 12 inch record, a pivot 215 mm
+   from the spindle and an arm 230 mm long. --vs-mm says how big a millimetre is, and
+   the arm's angles come from that triangle. The record turns; the light on it does not. */
+
+.mod-root .view-header { border-bottom: 0; }
+.mod-root .view-header-title { font-weight: 600; }
+.mod-root .workspace-leaf-content:is([data-type="markdown"], [data-type="empty"]) > .view-content { position: relative; isolation: isolate; container-type: size; }
+.mod-root .workspace-leaf-content[data-type="markdown"] > .view-content { background: var(--vs-grain), var(--vs-lamp), var(--vs-page); }
+.mod-root .workspace-leaf-content[data-type="markdown"] > .view-content > .markdown-source-view,
+.mod-root .workspace-leaf-content[data-type="markdown"] > .view-content > .markdown-source-view > .cm-editor > .cm-scroller,
+.mod-root .workspace-leaf-content[data-type="markdown"] > .view-content > .markdown-reading-view,
+.mod-root .workspace-leaf-content[data-type="markdown"] > .view-content > .markdown-reading-view > .markdown-preview-view { background: transparent; }
+
+/* Beside a note the record is half out of the sidebar, which is its sleeve. */
+body:not(.vs-no-record) .mod-root .workspace-leaf-content[data-type="markdown"] > .view-content:has(:is(.markdown-source-view:not([style*="none"]), .markdown-reading-view:not([style*="none"]) > .markdown-preview-view).is-readable-line-width) {
+  --vs-mm: calc(min(50cqw - var(--file-line-width) / 2 - 46px, 36cqh, 340px) / 147);
+  --vs-cx: 0px;
+  --vs-cy: 63cqh;
+  --vs-px: 55.6;                                            /* the pivot, right of the spindle and above it */
+  --vs-py: 207.7;
+}
+.mod-root .workspace-leaf-content[data-type="empty"] > .view-content {
+  --vs-mm: min(0.36cqh, 0.28cqw);
+  --vs-cx: 36cqw;
+  --vs-cy: 50cqh;
+  --vs-px: 194.9;
+  --vs-py: 90.9;
+}
+:is(body:not(.vs-no-record) .mod-root .workspace-leaf-content[data-type="markdown"] > .view-content:has(:is(.markdown-source-view:not([style*="none"]), .markdown-reading-view:not([style*="none"]) > .markdown-preview-view).is-readable-line-width), .mod-root .workspace-leaf-content[data-type="empty"] > .view-content)::before {
+  content: "";
+  position: absolute;
+  z-index: -1;
+  left: calc(var(--vs-cx) - 147 * var(--vs-mm));
+  top: calc(var(--vs-cy) - 147 * var(--vs-mm));
+  width: calc(294 * var(--vs-mm));
+  height: calc(294 * var(--vs-mm));
+  border-radius: 50%;
+  pointer-events: none;
+  background: var(--vs-label) center / 40.82% no-repeat, var(--vs-disc) center / 100% 100% no-repeat;
+}
+/* the light */
+.mod-root .workspace-leaf-content[data-type="markdown"] > .view-content > :is(.markdown-source-view, .markdown-reading-view)::before,
+.mod-root .workspace-leaf-content[data-type="empty"] .empty-state::before {
+  content: "";
+  position: absolute;
+  z-index: -1;
+  left: calc(var(--vs-cx) - 147 * var(--vs-mm));
+  top: calc(var(--vs-cy) - 147 * var(--vs-mm));
+  width: calc(294 * var(--vs-mm));
+  height: calc(294 * var(--vs-mm));
+  pointer-events: none;
+  mix-blend-mode: screen;
+  background: var(--vs-sheen) center / 100% 100% no-repeat;
+}
+/* the arm */
+body:not(.vs-no-record) .mod-root .workspace-leaf-content[data-type="markdown"] > .view-content:has(:is(.markdown-source-view:not([style*="none"]), .markdown-reading-view:not([style*="none"]) > .markdown-preview-view).is-readable-line-width)::after,
+.mod-root .workspace-leaf-content[data-type="empty"] .empty-state::after {
+  content: "";
+  position: absolute;
+  left: calc(var(--vs-cx) + (var(--vs-px) - 42) * var(--vs-mm));
+  top: calc(var(--vs-cy) - (var(--vs-py) + 78) * var(--vs-mm));
+  width: calc(100 * var(--vs-mm));
+  height: calc(345 * var(--vs-mm));
+  transform-origin: 42% 22.61%;
+  pointer-events: none;
+  background: var(--vs-arm) center / 100% 100% no-repeat;
+}
+.mod-root .workspace-leaf-content[data-type="markdown"] > .view-content::after { transform: rotate(-21.5deg); }
+@container (max-width: 960px) {
+  .mod-root .workspace-leaf-content[data-type="markdown"] > .view-content > :is(.markdown-source-view, .markdown-reading-view)::before { display: none; }
+}
+
+/* Scrolling plays the side. The arm runs from the lead-in to the run-out as you go from
+   the first line to the last, and the record turns only while you move. */
+@supports (timeline-scope: --a) {
+  .mod-root .workspace-leaf-content[data-type="markdown"] > .view-content { timeline-scope: --vs-side; }
+  .mod-root .workspace-leaf-content[data-type="markdown"] > .view-content :is(.markdown-source-view:not([style*="none"]) > .cm-editor > .cm-scroller, .markdown-reading-view:not([style*="none"]) > .markdown-preview-view) { scroll-timeline: --vs-side block; }
+  .mod-root .workspace-leaf-content[data-type="markdown"] > .view-content::after { animation: vs-track linear both; animation-timeline: --vs-side; }
+}
+@keyframes vs-track { from { transform: rotate(-21.5deg); } to { transform: rotate(-0.6deg); } }
+@keyframes vs-turn { to { transform: rotate(1800deg); } }
+
+/* New tab: the deck itself. Go near it and the arm swings over. The dots round the platter
+   are a strobe, and hold still because the speed is right. */
+.mod-root .workspace-leaf-content[data-type="empty"], .mod-root .workspace-leaf-content[data-type="empty"] .view-header { background: var(--vs-page); }
+.mod-root .workspace-leaf-content[data-type="empty"] > .view-content { overflow: hidden; background: var(--vs-grain), var(--vs-room); }
+.mod-root .empty-state {
+  --vs-shade: rgba(0, 0, 0, 0.6);
+  background:
+    var(--vs-strobe) calc(var(--vs-cx) - 160 * var(--vs-mm)) calc(var(--vs-cy) - 160 * var(--vs-mm)) / calc(320 * var(--vs-mm)) calc(320 * var(--vs-mm)) no-repeat,
+    radial-gradient(circle at calc(var(--vs-cx) + 8 * var(--vs-mm)) calc(var(--vs-cy) + 11 * var(--vs-mm)), transparent calc(144 * var(--vs-mm)), var(--vs-shade) calc(150 * var(--vs-mm)), transparent calc(186 * var(--vs-mm)));
+}
+.theme-light .mod-root .empty-state { --vs-shade: rgba(90, 60, 20, 0.42); }
+.mod-root .empty-state::before { opacity: 0.72; }
+.mod-root .empty-state:hover::before { opacity: 1; }
+.mod-root .empty-state::after { transform: rotate(18deg); }
+.mod-root .empty-state:hover::after { transform: rotate(30deg); }
+.mod-root .empty-state-container { position: absolute; z-index: 1; inset: auto 3.4cqw 96px auto; width: auto; max-width: 100%; max-height: none; margin: 0; }
+.empty-state-title:empty { display: none; }
+.mod-root .empty-state .empty-state-action-list { gap: 10px; margin-top: 0; }
+.mod-root .empty-state .empty-state-action-list > .text-icon-button { min-width: 170px; background: linear-gradient(var(--background-modifier-border), var(--vs-stock) 22%); color: var(--vs-bright); border-radius: 3px; box-shadow: inset 0 1px 0 rgba(255, 243, 220, 0.14), 0 0 0 1px var(--vs-edge), 0 3px 0 1px rgba(0, 0, 0, 0.35); }
+.theme-light .mod-root .empty-state .empty-state-action-list > .text-icon-button { background: #FCF8EE; }
+.mod-root .empty-state .empty-state-action-list > .text-icon-button:hover { background: var(--vs-card); color: var(--vs-card-ink); --icon-color: var(--vs-card-ink); }
+.mod-root .empty-state .empty-state-action-list > .text-icon-button:active { transform: translateY(2px); }
+@container (max-width: 820px) {
+  .mod-root .empty-state-container { inset: auto 0 96px; }
+  .mod-root .empty-state .empty-state-action-list { flex-flow: row wrap; justify-content: center; }
+  .mod-root .empty-state .empty-state-action-list > .text-icon-button { width: auto; }
+}
+
+/* Graph view: your notes are the dust on the record. */
+.workspace-leaf-content:is([data-type="graph"], [data-type="localgraph"]) > .view-content { position: relative; isolation: isolate; background: var(--vs-grain), var(--vs-lamp), var(--vs-page); }
+.workspace-leaf-content:is([data-type="graph"], [data-type="localgraph"]) > .view-content::before {
+  content: "";
+  position: absolute;
+  z-index: -1;
+  top: 3%;
+  left: 50%;
+  height: 94%;
+  aspect-ratio: 1;
+  translate: -50% 0;
+  border-radius: 50%;
+  pointer-events: none;
+  background: var(--vs-sheen) center / 100% 100%, var(--vs-disc) center / 100% 100%;
+  background-blend-mode: screen, normal;
+}
+.theme-dark .workspace-leaf-content:is([data-type="graph"], [data-type="localgraph"]) > .view-content::before { opacity: 0.6; }
+.theme-light .workspace-leaf-content:is([data-type="graph"], [data-type="localgraph"]) > .view-content::before { opacity: 0.2; }
+
+/* --- 6 Headings ------------------------------------------------------------------ */
+
+.inline-title,
+.markdown-rendered :is(h1, h2, h3, h4),
+.markdown-source-view.mod-cm6 .cm-line:is(.HyperMD-header-1, .HyperMD-header-2, .HyperMD-header-3, .HyperMD-header-4) { text-wrap: balance; }
+.inline-title { padding-bottom: 0.35em; }
+.mod-root .workspace-leaf-content .inline-title { font-size: min(var(--inline-title-size), 9cqw); }
+body.vs-plain-title { --inline-title-font: var(--vs-cover); --inline-title-size: 2.6em; }
+
+/* --- 7 Marks ------------------------------------------------------------------------ */
+
+/* A rule is one groove, magnified, on a loud passage. */
+.markdown-rendered hr,
+.markdown-source-view.mod-cm6 hr { height: 34px; border: none; background: var(--vs-groove) center / auto 34px no-repeat; }
+
+:is(.markdown-rendered, .markdown-source-view.mod-cm6) :is(a.internal-link, a.external-link, .cm-hmd-internal-link .cm-underline, .cm-link .cm-underline) {
+  text-decoration-line: underline;
+  text-underline-offset: 3px;
+}
+:is(.markdown-rendered, .markdown-source-view.mod-cm6) :is(a.internal-link, a.external-link, .cm-hmd-internal-link .cm-underline, .cm-link .cm-underline):hover { text-decoration-thickness: 2px; }
+
+/* A highlight is masking tape, the kind that names the channels on a desk. The torn ends are
+   part of the background: a clip-path would hide every line after the first. */
+.markdown-rendered mark,
+.markdown-source-view.mod-cm6 .cm-highlight {
+  --vs-tape: #EBCF8E;
+  color: #1C1713;
+  background:
+    conic-gradient(from 45deg at 0 50%, var(--vs-tape) 90deg, transparent 0) left center / 3px 5px repeat-y,
+    conic-gradient(from 225deg at 100% 50%, var(--vs-tape) 90deg, transparent 0) right center / 3px 5px repeat-y,
+    linear-gradient(var(--vs-tape), var(--vs-tape)) center / calc(100% - 5px) 100% no-repeat;
+  padding: 0.06em 0.4em;
+  border-radius: 0;
+  -webkit-box-decoration-break: clone;
+  box-decoration-break: clone;
+}
+:is(.markdown-rendered mark, .cm-highlight) a { color: #7A2F05; }
+
+/* Inline code is a strip from the label maker. */
+.markdown-rendered code:not(pre > code),
+.markdown-source-view.mod-cm6 .cm-inline-code:not(.cm-formatting) { color: #F6FFFC; background: var(--vs-dymo); border-radius: 1px; text-shadow: 0 0 1px rgba(246, 255, 252, 0.6); }
+
+.markdown-rendered blockquote,
+.markdown-source-view.mod-cm6 .HyperMD-quote { background: linear-gradient(var(--color-cyan), var(--color-cyan)) 0 0 / 1px 100% no-repeat, linear-gradient(var(--color-cyan), var(--color-cyan)) 4px 0 / 3px 100% no-repeat; }
+.markdown-rendered blockquote { font-style: italic; }
+.markdown-source-view.mod-cm6 .HyperMD-quote::before { border: 0 !important; }
+
+.markdown-rendered ul > li > .list-bullet::after,
+.markdown-source-view.mod-cm6 .cm-formatting-list-ul .list-bullet::after { width: 8px; height: 8px; border-radius: 50%; background: radial-gradient(circle, var(--vs-page) 1px, var(--text-accent) 1.7px); }
+
+/* Tags are price stickers, straight from the gun. */
+:is(a.tag, .cm-hashtag) {
+  --tag-color: #1C1713;
+  --tag-color-hover: #1C1713;
+  --tag-background: #F2A53A;
+  --tag-background-hover: #FFC062;
+  --tag-border-width: 0;
+  --tag-radius: 0;
+  --tag-padding-x: 0.62em;
+  --tag-padding-y: 0.14em;
+  font-family: var(--vs-panel);
+  font-weight: 600;
+  font-size: 0.84em;
+}
+a.tag { background-image: radial-gradient(circle at 50% 0, var(--vs-page) 1.8px, transparent 2.2px), radial-gradient(circle at 50% 100%, var(--vs-page) 1.8px, transparent 2.2px); background-size: 34% 50%; background-position: 50% 0, 50% 100%; background-repeat: no-repeat; }
+
+/* An open task is the big hole in a 45. Finish it and the adapter drops in. */
+input[type="checkbox"] { corner-shape: round; position: relative; overflow: visible; border-width: 1.5px; }
+input[type="checkbox"]:checked, input[type="checkbox"]:checked:hover { border-color: transparent; }
+input[type="checkbox"]:checked::after {
+  inset: -2px;
+  width: auto;
+  height: auto;
+  background: var(--text-accent);
+  -webkit-mask: var(--vs-adapter) center / 100% 100% no-repeat;
+  mask: var(--vs-adapter) center / 100% 100% no-repeat;
+}
+
+/* A callout is the back of a sleeve, and its kind is printed on the obi, the paper band
+   round a Japanese pressing. If the band is too short for the word, the word stays off. */
+{{OBI}}
+.callout { position: relative; min-height: 50px; background: var(--vs-stock); box-shadow: inset 0 0 0 1px color-mix(in srgb, var(--vs-tone) 26%, transparent); }
+.theme-light .callout { background: #FFFBF1; }
+.callout::before {
+  content: "\200B" attr(data-callout) / "";
+  position: absolute;
+  inset: 0 auto 0 0;
+  box-sizing: border-box;
+  width: 42px;
+  padding: 44px 0 10px;
+  overflow: hidden;
+  writing-mode: vertical-rl;
+  text-align: end;
+  white-space: normal;
+  font: 600 12.5px/42px var(--vs-panel);
+  color: var(--vs-on-tone);
+  background: linear-gradient(90deg, transparent 35px, rgba(255, 255, 255, 0.55) 35px 36px, transparent 36px), var(--vs-tone);
+  box-shadow: 3px 0 5px -2px rgba(0, 0, 0, 0.4);
+}
+.callout .callout-icon { position: absolute; top: 15px; left: 9px; }
+.callout .callout-icon .svg-icon { color: var(--vs-on-tone); }
+.callout .callout-title { font-family: var(--vs-cover); font-size: 1.08em; line-height: 1.35; color: var(--vs-tone); }
+
+.markdown-rendered pre { border: 1px solid var(--background-modifier-border); }
+.markdown-rendered table,
+.markdown-source-view.mod-cm6 .cm-table-widget table { font-variant-numeric: lining-nums tabular-nums; }
+
+/* --- 8 Motion ---------------------------------------------------------------------------
+   Beside a note nothing moves unless you do. The one thing that runs by itself is the
+   record on a new tab, at a true 33 and a third. All of it obeys "reduce motion". */
+
+@media (prefers-reduced-motion: no-preference) {
+  @supports (timeline-scope: --a) {
+    .mod-root .workspace-leaf-content[data-type="markdown"] > .view-content::before { animation: vs-turn linear both; animation-timeline: --vs-side; }
+  }
+
+  /* The editor swaps between two blinks each time the caret moves, so a pair of animations
+     starts again on every key. One peaks at 0 VU, the other goes into the red. */
+  body:not(.vs-mute):has(.cm-focused > .cm-scroller > .cm-cursorLayer[style*="cm-blink;"]) .status-bar::after { animation: vs-kick-a var(--vs-release) both; }
+  body:not(.vs-mute):has(.cm-focused > .cm-scroller > .cm-cursorLayer[style*="cm-blink2"]) .status-bar::after { animation: vs-kick-b var(--vs-release) both; }
+
+  /* The deck */
+  body:not(.vs-stop) .mod-root .workspace-leaf-content[data-type="empty"] > .view-content::before { animation: vs-spin 1.8s linear infinite; }
+  .mod-root .empty-state::before { transition: opacity 900ms ease-out; }
+  .mod-root .empty-state::after { transition: transform 900ms cubic-bezier(0.5, 0, 0.2, 1); }
+  .mod-root .empty-state:hover::after { transition: transform 1.5s cubic-bezier(0.6, 0, 0.15, 1) 200ms; animation: vs-play 1320s linear 1.7s forwards; }
+
+  /* Sleeves */
+  .mod-root .workspace-tab-header.is-active::after { animation: vs-pull 320ms cubic-bezier(0.2, 0.9, 0.3, 1.2) backwards; }
+  .mod-root .workspace-tab-header.is-active:hover::after { animation: vs-spin 1.8s linear infinite; }
+  .nav-file-title.is-active::after { animation: vs-pull 320ms cubic-bezier(0.2, 0.9, 0.3, 1.2) backwards; }
+  .nav-file-title-content { transition: transform 160ms ease-out; }
+  .nav-file-title::before { transition: opacity 120ms ease-out; }
+
+  input[type="checkbox"]:checked::after { animation: vs-drop 340ms cubic-bezier(0.2, 0.8, 0.3, 1.3); }
+  button:not(.clickable-icon) { transition: background-color 160ms ease-out, box-shadow 90ms ease-out; }
+}
+
+@keyframes vs-kick-a { 0% { --vs-needle: 1deg; } 5% { --vs-needle: 19deg; } 13% { --vs-needle: 6deg; } 24% { --vs-needle: -7deg; } 50% { --vs-needle: -29deg; } 74% { --vs-needle: -42deg; } 100% { --vs-needle: -47deg; } }
+@keyframes vs-kick-b { 0% { --vs-needle: 4deg; } 5% { --vs-needle: 33deg; } 13% { --vs-needle: 9deg; } 24% { --vs-needle: -6deg; } 50% { --vs-needle: -29deg; } 74% { --vs-needle: -42deg; } 100% { --vs-needle: -47deg; } }
+@keyframes vs-spin { to { transform: rotate(360deg); } }
+@keyframes vs-play { from { transform: rotate(30deg); } to { transform: rotate(49.4deg); } }
+@keyframes vs-pull { from { transform: translateX(-20px) rotate(-120deg); } }
+@keyframes vs-drop { from { transform: scale(1.7) rotate(-90deg); opacity: 0; } }
+
+@media print {
+  .view-content { container-type: normal !important; }
+  .view-content::before, .view-content::after, .markdown-reading-view::before { display: none !important; }
+}
+
+/* --- 9 Artwork: generated by source/VinylStudioSideA/build.py -------------------- */
+
+body {
+{{SHARED}}
+}
